@@ -78,8 +78,11 @@ def callback(request):
     visitor = get_visitor(request)
     if visitor is None or not smart.launch_matches(launch, request.query_params.get("state")):
         return back_to_app("expired")
-    if request.query_params.get("error"):
-        return back_to_app("declined")
+    if error := request.query_params.get("error"):
+        if error == "access_denied":
+            return back_to_app("declined")
+        logger.warning("The SMART provider returned an error: %.100r", error)
+        return back_to_app("failed")
     code = request.query_params.get("code")
     if not code:
         return back_to_app("failed")

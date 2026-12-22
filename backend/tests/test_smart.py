@@ -1,11 +1,15 @@
 import base64
 import hashlib
 import json
+import os
+import subprocess
+import sys
 from datetime import timedelta
 from urllib.parse import parse_qs, urlsplit
 
 import httpx2
 import pytest
+from django.conf import settings
 from django.db import connection as db_connection
 from django.test import Client
 from django.utils import timezone
@@ -14,7 +18,7 @@ from records import smart
 from records.crypto import decrypt
 from records.models import Patient, Record, SmartGrant
 
-BASE = "https://launch.smarthealthit.org/v/r4/fhir"
+BASE = settings.SMART_PROVIDERS["smart-health-it"]["base_url"]
 AUTH = "https://launch.smarthealthit.org/v/r4/auth"
 
 
@@ -167,6 +171,12 @@ def test_an_old_launch_is_refused(client, demo_patients, sandbox, monkeypatch):
     assert come_back(client, code="the-code", state=start(client)["state"]) == "expired"
 
 
+def test_a_provider_error_is_not_reported_as_declining(maya, sandbox):
+    state = start(maya)["state"]
+
+    assert come_back(maya, error="invalid_request", state=state) == "failed"
+
+
 def test_declining_keeps_the_current_patient(maya, sandbox):
     state = start(maya)["state"]
 
@@ -292,3 +302,20 @@ def test_json_is_the_only_accepted_body(client, demo_patients, sandbox):
 
     response = client.post("/api/connections/authorize/", data, content_type="text/plain")
     assert response.status_code == 415
+
+
+def test_a_key_in_standard_base64_works():
+    """Render generates keys with + and /, which Fernet refuses."""
+    code = "from records.crypto import decrypt, encrypt; print(decrypt(encrypt('secret')))"
+    env = os.environ | {
+        "DJANGO_SETTINGS_MODULE": "config.settings",
+        "TOKEN_ENCRYPTION_KEYS": base64.b64encode(b"\xfb\xff" * 16).decode(),
+    }
+    result = subprocess.run(
+        [sys.executable, "-c", f"import django; django.setup(); {code}"],
+        env=env,
+        cwd=settings.BASE_DIR,
+        capture_output=True,
+        text=True,
+    )
+    assert result.stdout.strip() == "secret", result.stderr

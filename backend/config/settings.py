@@ -96,8 +96,11 @@ REST_FRAMEWORK = {
 PUBLIC_URL = os.environ.get("PUBLIC_URL", "http://localhost:8000").rstrip("/")
 
 # Comma-separated Fernet keys. The first one encrypts, and all of them decrypt.
+# Fernet needs URL-safe base64, but hosts such as Render generate standard base64.
 TOKEN_ENCRYPTION_KEYS = [
-    key.strip() for key in os.environ.get("TOKEN_ENCRYPTION_KEYS", "").split(",") if key.strip()
+    key.strip().replace("+", "-").replace("/", "_")
+    for key in os.environ.get("TOKEN_ENCRYPTION_KEYS", "").split(",")
+    if key.strip()
 ]
 if not TOKEN_ENCRYPTION_KEYS:
     if not DEBUG:
@@ -111,7 +114,13 @@ SMART_PROVIDERS = {
     "smart-health-it": {
         "name": "SMART Health IT",
         "description": "Public sandbox with synthetic patients",
-        "base_url": "https://launch.smarthealthit.org/v/r4/fhir",
+        # The middle part holds the launcher's options as base64 JSON: a patient standalone
+        # launch (3) for a public client (0) that must use PKCE (2). Without it, the launcher
+        # refuses the launch. https://launch.smarthealthit.org shows the same URL.
+        "base_url": (
+            "https://launch.smarthealthit.org/v/r4/sim/"
+            "WzMsIiIsIiIsIkFVVE8iLDAsMCwwLCIiLCIiLCIiLCIiLCIiLCIiLCIiLDAsMl0/fhir"
+        ),
         # This sandbox accepts any client id.
         "client_id": "havenchart-demo",
     },
