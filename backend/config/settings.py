@@ -1,3 +1,5 @@
+import base64
+import hashlib
 import os
 from pathlib import Path
 
@@ -69,12 +71,63 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
 
+# Shared by every worker process, so that rate limits count all requests.
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "cache",
+        "OPTIONS": {"MAX_ENTRIES": 5000},
+    }
+}
+
 REST_FRAMEWORK = {
+    "DEFAULT_THROTTLE_RATES": {"connect": "30/hour"},
+    # The number of proxies in front of the app, used to find the visitor's address.
+    "NUM_PROXIES": int(os.environ.get("NUM_PROXIES", "0")),
     # There are no user accounts, so nothing authenticates by default.
     "DEFAULT_AUTHENTICATION_CLASSES": [],
     "UNAUTHENTICATED_USER": None,
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+}
+
+# Where visitors reach the app. SMART providers send them back to this address.
+PUBLIC_URL = os.environ.get("PUBLIC_URL", "http://localhost:8000").rstrip("/")
+
+# Comma-separated Fernet keys. The first one encrypts, and all of them decrypt.
+TOKEN_ENCRYPTION_KEYS = [
+    key.strip() for key in os.environ.get("TOKEN_ENCRYPTION_KEYS", "").split(",") if key.strip()
+]
+if not TOKEN_ENCRYPTION_KEYS:
+    if not DEBUG:
+        raise ImproperlyConfigured("Set TOKEN_ENCRYPTION_KEYS when DJANGO_DEBUG is off.")
+    TOKEN_ENCRYPTION_KEYS = [
+        base64.urlsafe_b64encode(hashlib.sha256(SECRET_KEY.encode()).digest()).decode()
+    ]
+
+# Sandboxes only. Epic and Oracle Health become available when their settings are filled in.
+SMART_PROVIDERS = {
+    "smart-health-it": {
+        "name": "SMART Health IT",
+        "description": "Public sandbox with synthetic patients",
+        "base_url": "https://launch.smarthealthit.org/v/r4/fhir",
+        # This sandbox accepts any client id.
+        "client_id": "havenchart-demo",
+    },
+    "epic": {
+        "name": "Epic",
+        "description": "Epic on FHIR sandbox",
+        "base_url": os.environ.get("EPIC_SANDBOX_URL", "").rstrip("/"),
+        "client_id": os.environ.get("EPIC_SANDBOX_CLIENT_ID", ""),
+        "client_secret": os.environ.get("EPIC_SANDBOX_CLIENT_SECRET", ""),
+    },
+    "oracle-health": {
+        "name": "Oracle Health",
+        "description": "Oracle Health developer sandbox",
+        "base_url": os.environ.get("ORACLE_HEALTH_SANDBOX_URL", "").rstrip("/"),
+        "client_id": os.environ.get("ORACLE_HEALTH_SANDBOX_CLIENT_ID", ""),
+        "client_secret": os.environ.get("ORACLE_HEALTH_SANDBOX_CLIENT_SECRET", ""),
+    },
 }
 
 # The AI features stay off until a key is set.

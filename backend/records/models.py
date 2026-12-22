@@ -124,3 +124,19 @@ class Record(models.Model):
 
     def __str__(self):
         return f"{self.resource_type}/{self.fhir_id}"
+
+
+class SmartGrant(models.Model):
+    """Access that a visitor gave through SMART on FHIR. Tokens are encrypted."""
+
+    connection = models.OneToOneField(
+        Connection, on_delete=models.CASCADE, related_name="smart_grant"
+    )
+    provider = models.CharField(max_length=40)
+    fhir_patient_id = models.CharField(max_length=64)
+    access_token_encrypted = models.TextField()
+    refresh_token_encrypted = models.TextField(blank=True)
+    expires_at = models.DateTimeField()
+
+    def __str__(self):
+        return f"{self.provider} grant"

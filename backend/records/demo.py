@@ -47,13 +47,14 @@ def load_demo_patient(data, today=None):
     )
     now = timezone.now()
     names = []
-    for source in data["connections"]:
+    for position, source in enumerate(data["connections"]):
         connection, _ = Connection.objects.update_or_create(
             patient=patient,
             name=source["name"],
             defaults={
                 "specialty": source["specialty"],
-                "connected_at": now,
+                # Keeps the order of the file.
+                "connected_at": now + timedelta(microseconds=position),
                 "last_synced_at": now,
             },
         )

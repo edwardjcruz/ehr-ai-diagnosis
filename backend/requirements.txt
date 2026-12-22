@@ -3,4 +3,7 @@ djangorestframework>=3.18,<3.19
 dj-database-url>=3,<4
 psycopg[binary]>=3.2,<4
 gunicorn>=23
+httpx2>=2.18,<3
+cryptography>=46
+anthropic>=2.24,<3
 whitenoise>=6.9,<7
