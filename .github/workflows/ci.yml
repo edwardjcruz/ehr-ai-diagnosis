@@ -57,7 +57,7 @@ jobs:
         working-directory: e2e
         run: |
           npm ci
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
           npm test
       - name: Show the app's log
         if: failure()
