@@ -1,4 +1,4 @@
-"""Rebuild backend/demo_data from the public SMART Health IT sandbox.
+"""Rebuild data/demo from the public SMART Health IT sandbox.
 
 The sandbox publishes patients made by Synthea, a synthetic patient generator. Anyone can
 write to that server, so this script keeps only resources with the original Synthea tag that
@@ -15,7 +15,7 @@ import urllib.request
 from pathlib import Path
 
 SANDBOX = "https://r4.smarthealthit.org"
-OUTPUT = Path(__file__).resolve().parent.parent / "backend" / "demo_data"
+OUTPUT = Path(__file__).resolve().parent.parent / "data" / "demo"
 SYNTHEA_TAG = "synthea-5-2019"
 # Every date is stored relative to this day. The loader moves it to today.
 ANCHOR = "2021-08-20"
