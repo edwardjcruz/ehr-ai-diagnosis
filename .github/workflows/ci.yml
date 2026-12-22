@@ -56,11 +56,18 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  image:
+  end-to-end:
     runs-on: ubuntu-latest
+    env:
+      COMPOSE_FILE: docker-compose.yml:e2e/compose.yml
     steps:
       - uses: actions/checkout@v4
-      - name: Build and start the app
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - name: Build and start the app with a stand-in for the Claude API
         run: docker compose up --build --detach
       - name: Wait for the app
         run: |
@@ -70,5 +77,12 @@ jobs:
           done
           docker compose logs
           exit 1
-      - name: The built frontend is served
-        run: curl --fail --silent http://localhost:8000/ | grep --quiet '<div id="root">'
+      - name: Run the demo flow in a browser
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm test
+      - name: Show the app's log
+        if: failure()
+        run: docker compose logs web claude

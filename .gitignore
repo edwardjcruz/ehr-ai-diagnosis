@@ -16,3 +16,7 @@ frontend/dist/
 .env.*
 !.env.example
 .DS_Store
+
+# End-to-end tests
+test-results/
+playwright-report/
