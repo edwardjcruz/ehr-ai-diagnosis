@@ -1,0 +1,7305 @@
+{
+ "key": "maya-patel",
+ "anchor": "2021-08-20",
+ "patient": {
+  "resourceType": "Patient",
+  "id": "maya-patel",
+  "name": [
+   {
+    "use": "official",
+    "given": [
+     "Maya"
+    ],
+    "family": "Patel"
+   }
+  ],
+  "gender": "female",
+  "birthDate": "1980-07-30"
+ },
+ "connections": [
+  {
+   "name": "Maple Clinic",
+   "specialty": "Primary care",
+   "resources": [
+    {
+     "resourceType": "Immunization",
+     "id": "9f95858f-7640-445d-9343-9b8893fbd9c2",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "113",
+        "display": "Td (adult) preservative free"
+       }
+      ],
+      "text": "Td (adult) preservative free"
+     },
+     "occurrenceDateTime": "2011-08-10T08:59:28+00:00",
+     "patient": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "9ea5fcbc-6c17-4767-b510-8a638ae5b1b1",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "55284-4",
+        "display": "Blood Pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "effectiveDateTime": "2011-08-10T08:59:28+00:00",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic Blood Pressure"
+         }
+        ],
+        "text": "Diastolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 80.3,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic Blood Pressure"
+         }
+        ],
+        "text": "Systolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 128.7,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ],
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "30d215b4-2d12-4feb-bb1f-7f927c90e81a",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "39156-5",
+        "display": "Body Mass Index"
+       }
+      ],
+      "text": "Body Mass Index"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 27.8,
+      "unit": "kg/m2",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg/m2"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "58352557-4954-4a83-9385-0a0a1445b87a",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "survey",
+         "display": "survey"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "72166-2",
+        "display": "Tobacco smoking status NHIS"
+       }
+      ],
+      "text": "Tobacco smoking status NHIS"
+     },
+     "effectiveDateTime": "2011-08-10T08:59:28+00:00",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "266919005",
+        "display": "Never smoker"
+       }
+      ],
+      "text": "Never smoker"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "538e946f-e931-479f-b9b4-f8c17b471960",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8302-2",
+        "display": "Body Height"
+       }
+      ],
+      "text": "Body Height"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 155.1,
+      "unit": "cm",
+      "system": "http://unitsofmeasure.org",
+      "code": "cm"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "MedicationRequest",
+     "id": "3eba524a-61a1-4f9c-a542-5df316e83246",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "stopped",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "834102",
+        "display": "Penicillin V Potassium 500 MG Oral Tablet"
+       }
+      ],
+      "text": "Penicillin V Potassium 500 MG Oral Tablet"
+     },
+     "authoredOn": "2013-05-22T08:59:28+00:00",
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Condition",
+     "id": "a1513907-0d12-49d2-b00b-522e89c2d273",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "active"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "428251008",
+        "display": "History of appendectomy"
+       }
+      ],
+      "text": "History of appendectomy"
+     },
+     "onsetDateTime": "2019-07-23T08:59:28+00:00",
+     "recordedDate": "2019-07-23T08:59:28+00:00",
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Condition",
+     "id": "f7f13475-ba28-4007-a473-09f50d1ff6d9",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "resolved"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "43878008",
+        "display": "Streptococcal sore throat (disorder)"
+       }
+      ],
+      "text": "Streptococcal sore throat (disorder)"
+     },
+     "onsetDateTime": "2013-05-22T08:59:28+00:00",
+     "abatementDateTime": "2013-06-03T08:59:28+00:00",
+     "recordedDate": "2013-05-22T08:59:28+00:00",
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "AllergyIntolerance",
+     "id": "8baa60a5-c5f7-48b4-8719-035f94660222",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+        "code": "active"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "criticality": "low",
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "419474003",
+        "display": "Allergy to mould"
+       }
+      ],
+      "text": "Allergy to mould"
+     },
+     "recordedDate": "1984-08-24T08:59:28+00:00",
+     "patient": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "b0221fe0-3bd8-4867-823f-e45c24aca9aa",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "57698-3",
+        "display": "Lipid Panel"
+       }
+      ],
+      "text": "Lipid Panel"
+     },
+     "effectiveDateTime": "2011-08-10T08:59:28+00:00",
+     "result": [
+      {
+       "reference": "Observation/4f7df61d-c1c3-427c-aa62-b565afa75b0e",
+       "display": "Total Cholesterol"
+      },
+      {
+       "reference": "Observation/52cc5abe-0bd0-43c0-87c1-d56624df1e33",
+       "display": "Triglycerides"
+      },
+      {
+       "reference": "Observation/e454aa50-7ed5-4a72-bc04-0db34401156d",
+       "display": "Low Density Lipoprotein Cholesterol"
+      },
+      {
+       "reference": "Observation/215a133f-6c6e-437d-b1bf-e75b6f51afb6",
+       "display": "High Density Lipoprotein Cholesterol"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "AllergyIntolerance",
+     "id": "988f8376-a2d3-4a88-b406-c293d0519d17",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+        "code": "active"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "criticality": "low",
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "418689008",
+        "display": "Allergy to grass pollen"
+       }
+      ],
+      "text": "Allergy to grass pollen"
+     },
+     "recordedDate": "1984-08-24T08:59:28+00:00",
+     "patient": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "251076cd-00f0-4e25-a708-09685680050f",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "308335008",
+         "display": "Patient encounter procedure"
+        }
+       ],
+       "text": "Patient encounter procedure"
+      }
+     ],
+     "period": {
+      "start": "2011-07-06T08:59:28+00:00",
+      "end": "2011-07-06T09:24:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "29883550-bbee-4679-9b1b-e42566315c7c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "140",
+        "display": "Influenza, seasonal, injectable, preservative free"
+       }
+      ],
+      "text": "Influenza, seasonal, injectable, preservative free"
+     },
+     "occurrenceDateTime": "2017-08-16T08:59:28+00:00",
+     "patient": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "4f7df61d-c1c3-427c-aa62-b565afa75b0e",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2093-3",
+        "display": "Total Cholesterol"
+       }
+      ],
+      "text": "Total Cholesterol"
+     },
+     "effectiveDateTime": "2011-08-10T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 172.8,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "6cce378a-2c86-4e76-be93-716658ec85a4",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "698314001",
+         "display": "Consultation for treatment"
+        }
+       ],
+       "text": "Consultation for treatment"
+      }
+     ],
+     "period": {
+      "start": "2018-02-28T08:59:28+00:00",
+      "end": "2018-02-28T09:14:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "5487b6c3-934f-4ccf-af49-5113e5c0062e",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "survey",
+         "display": "survey"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "72166-2",
+        "display": "Tobacco smoking status NHIS"
+       }
+      ],
+      "text": "Tobacco smoking status NHIS"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "266919005",
+        "display": "Never smoker"
+       }
+      ],
+      "text": "Never smoker"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cc193eab-5c58-4326-a1e0-52d23dc7565c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "39156-5",
+        "display": "Body Mass Index"
+       }
+      ],
+      "text": "Body Mass Index"
+     },
+     "effectiveDateTime": "2011-08-10T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 28.8,
+      "unit": "kg/m2",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg/m2"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "AllergyIntolerance",
+     "id": "48a9b32f-532b-4c42-a701-f295fc096683",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+        "code": "active"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "criticality": "low",
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "300916003",
+        "display": "Latex allergy"
+       }
+      ],
+      "text": "Latex allergy"
+     },
+     "recordedDate": "1984-08-24T08:59:28+00:00",
+     "patient": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "1f49a4f6-4cf5-4370-ac64-b9559b6553a7",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Body Weight"
+       }
+      ],
+      "text": "Body Weight"
+     },
+     "effectiveDateTime": "2017-08-16T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 66.8,
+      "unit": "kg",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "97f76c6b-1690-4f0c-a6dd-eb6cd43809d8",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "58410-2",
+        "display": "Complete blood count (hemogram) panel - Blood by Automated count"
+       }
+      ],
+      "text": "Complete blood count (hemogram) panel - Blood by Automated count"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "result": [
+      {
+       "reference": "Observation/2ab0c9c3-ecf2-42af-a546-71e87f220bb0",
+       "display": "Leukocytes [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/e3237a4c-9755-46f5-8b65-242ea26d33e9",
+       "display": "Erythrocytes [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/87c1ad6c-2568-441b-877b-c1caad8c3a1a",
+       "display": "Hemoglobin [Mass/volume] in Blood"
+      },
+      {
+       "reference": "Observation/5779faeb-c68c-499a-95bd-415c9ffb670e",
+       "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+      },
+      {
+       "reference": "Observation/eccdfdbe-3e2e-487a-a308-d573cf0c2950",
+       "display": "MCV [Entitic volume] by Automated count"
+      },
+      {
+       "reference": "Observation/7c6bc2cf-2602-40b2-be83-c3ca7b693b58",
+       "display": "MCH [Entitic mass] by Automated count"
+      },
+      {
+       "reference": "Observation/52189d99-395d-4d42-a02a-0bfb3a5214a6",
+       "display": "MCHC [Mass/volume] by Automated count"
+      },
+      {
+       "reference": "Observation/b2b95165-0620-4d13-81b8-fd00f7ec2f79",
+       "display": "Erythrocyte distribution width [Entitic volume] by Automated count"
+      },
+      {
+       "reference": "Observation/fd141a23-5fe7-4304-b8a4-2bb9c31de074",
+       "display": "Platelets [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/2b759add-1d09-4cdb-9584-561bad0608bb",
+       "display": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/51721427-7cd6-4cfe-95bd-5da856006b44",
+       "display": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "51721427-7cd6-4cfe-95bd-5da856006b44",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "32623-1",
+        "display": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 10.4,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "2b759add-1d09-4cdb-9584-561bad0608bb",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "32207-3",
+        "display": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 363.3,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "2ab0c9c3-ecf2-42af-a546-71e87f220bb0",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "6690-2",
+        "display": "Leukocytes [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Leukocytes [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 9.9,
+      "unit": "10*3/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*3/uL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "f84c9232-d789-42c3-94e0-3ad1b7fb5e5c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "55284-4",
+        "display": "Blood Pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic Blood Pressure"
+         }
+        ],
+        "text": "Diastolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 74.0,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic Blood Pressure"
+         }
+        ],
+        "text": "Systolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 118.3,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ],
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "b9cb6df5-4ee1-4bcc-b3bc-34510a193118",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "308335008",
+         "display": "Patient encounter procedure"
+        }
+       ],
+       "text": "Patient encounter procedure"
+      }
+     ],
+     "period": {
+      "start": "2012-01-04T08:59:28+00:00",
+      "end": "2012-01-04T09:24:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "5779faeb-c68c-499a-95bd-415c9ffb670e",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "4544-3",
+        "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+       }
+      ],
+      "text": "Hematocrit [Volume Fraction] of Blood by Automated count"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 37.2,
+      "unit": "%",
+      "system": "http://unitsofmeasure.org",
+      "code": "%"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "e3237a4c-9755-46f5-8b65-242ea26d33e9",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "789-8",
+        "display": "Erythrocytes [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Erythrocytes [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 5.4,
+      "unit": "10*6/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*6/uL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "e454aa50-7ed5-4a72-bc04-0db34401156d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "18262-6",
+        "display": "Low Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "Low Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2011-08-10T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 90.0,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "2b591740-3e0a-47de-a792-b9e5b2ae9f68",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "EMER"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "50849002",
+         "display": "Emergency Room Admission"
+        }
+       ],
+       "text": "Emergency Room Admission"
+      }
+     ],
+     "period": {
+      "start": "2019-07-23T08:59:28+00:00",
+      "end": "2019-07-23T09:59:28+00:00"
+     },
+     "reasonCode": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "74400008",
+         "display": "Appendicitis"
+        }
+       ]
+      }
+     ],
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "612371a4-2539-4ffb-9c73-cf23bf19ca3c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "140",
+        "display": "Influenza, seasonal, injectable, preservative free"
+       }
+      ],
+      "text": "Influenza, seasonal, injectable, preservative free"
+     },
+     "occurrenceDateTime": "2011-08-10T08:59:28+00:00",
+     "patient": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "fd141a23-5fe7-4304-b8a4-2bb9c31de074",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "777-3",
+        "display": "Platelets [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelets [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 323.5,
+      "unit": "10*3/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*3/uL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "30d3b409-a30f-419e-a109-8cb9ba1e1759",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Body Weight"
+       }
+      ],
+      "text": "Body Weight"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 66.8,
+      "unit": "kg",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "dc664ead-74ec-4b28-b692-a789a028bd14",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8302-2",
+        "display": "Body Height"
+       }
+      ],
+      "text": "Body Height"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 155.1,
+      "unit": "cm",
+      "system": "http://unitsofmeasure.org",
+      "code": "cm"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "028eb6d1-b074-4283-b4dc-c91b2bb878cd",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Body Weight"
+       }
+      ],
+      "text": "Body Weight"
+     },
+     "effectiveDateTime": "2011-08-10T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 69.4,
+      "unit": "kg",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "AllergyIntolerance",
+     "id": "e12981af-5237-459d-86e9-14aa51fe10d3",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+        "code": "active"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "criticality": "low",
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "232350006",
+        "display": "House dust mite allergy"
+       }
+      ],
+      "text": "House dust mite allergy"
+     },
+     "recordedDate": "1984-08-24T08:59:28+00:00",
+     "patient": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "9fc48e2e-1fbd-49a0-ac10-60844daf3fc3",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "IMP"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "183452005",
+         "display": "Encounter Inpatient"
+        }
+       ],
+       "text": "Encounter Inpatient"
+      }
+     ],
+     "period": {
+      "start": "2019-07-23T08:59:28+00:00",
+      "end": "2019-07-24T09:55:28+00:00"
+     },
+     "reasonCode": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "74400008",
+         "display": "Appendicitis"
+        }
+       ]
+      }
+     ],
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "08c3270c-0c06-4aee-9773-f7ac822d1e47",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "4548-4",
+        "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+       }
+      ],
+      "text": "Hemoglobin A1c/Hemoglobin.total in Blood"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 5.3,
+      "unit": "%",
+      "system": "http://unitsofmeasure.org",
+      "code": "%"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "a1b0f67c-780a-4981-a2b3-ac6d167ef05c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "698314001",
+         "display": "Consultation for treatment"
+        }
+       ],
+       "text": "Consultation for treatment"
+      }
+     ],
+     "period": {
+      "start": "2011-04-06T08:59:28+00:00",
+      "end": "2011-04-06T09:26:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "dd46264c-22da-49a4-b866-da2a83798b2d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "55284-4",
+        "display": "Blood Pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "effectiveDateTime": "2017-08-16T08:59:28+00:00",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic Blood Pressure"
+         }
+        ],
+        "text": "Diastolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 82.1,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic Blood Pressure"
+         }
+        ],
+        "text": "Systolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 118.5,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ],
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "7a06d40d-c65a-4529-9ce9-b3a2c1aa56ea",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "308335008",
+         "display": "Patient encounter procedure"
+        }
+       ],
+       "text": "Patient encounter procedure"
+      }
+     ],
+     "period": {
+      "start": "2012-04-04T08:59:28+00:00",
+      "end": "2012-04-04T09:33:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "c8e8fb27-125d-4afd-9db6-8c368dd73eca",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "140",
+        "display": "Influenza, seasonal, injectable, preservative free"
+       }
+      ],
+      "text": "Influenza, seasonal, injectable, preservative free"
+     },
+     "occurrenceDateTime": "2020-08-05T08:59:28+00:00",
+     "patient": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "6a00b570-224a-4834-8ff6-3b00cd2b49c0",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "survey",
+         "display": "survey"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "72166-2",
+        "display": "Tobacco smoking status NHIS"
+       }
+      ],
+      "text": "Tobacco smoking status NHIS"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "266919005",
+        "display": "Never smoker"
+       }
+      ],
+      "text": "Never smoker"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "f29c810b-5083-4973-9448-33fb7dec508b",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "308335008",
+         "display": "Patient encounter procedure"
+        }
+       ],
+       "text": "Patient encounter procedure"
+      }
+     ],
+     "period": {
+      "start": "2017-03-29T08:59:28+00:00",
+      "end": "2017-03-29T09:40:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "b2b95165-0620-4d13-81b8-fd00f7ec2f79",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "21000-5",
+        "display": "Erythrocyte distribution width [Entitic volume] by Automated count"
+       }
+      ],
+      "text": "Erythrocyte distribution width [Entitic volume] by Automated count"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 40.1,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "1eb14fdb-c66f-4629-a8ef-758d8fe32c97",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "57698-3",
+        "display": "Lipid Panel"
+       }
+      ],
+      "text": "Lipid Panel"
+     },
+     "effectiveDateTime": "2017-08-16T08:59:28+00:00",
+     "result": [
+      {
+       "reference": "Observation/0dfc5ed2-7611-4ad3-bb1c-64cb2c2a5c6d",
+       "display": "Total Cholesterol"
+      },
+      {
+       "reference": "Observation/1bd87745-80d0-466f-a959-d3553311d1fe",
+       "display": "Triglycerides"
+      },
+      {
+       "reference": "Observation/fb49ea09-8e37-42ad-b42d-18501bd326b4",
+       "display": "Low Density Lipoprotein Cholesterol"
+      },
+      {
+       "reference": "Observation/08219791-9f30-4422-b9e8-ff1d4afd90ee",
+       "display": "High Density Lipoprotein Cholesterol"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "08219791-9f30-4422-b9e8-ff1d4afd90ee",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2085-9",
+        "display": "High Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "High Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2017-08-16T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 69.0,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "fb49ea09-8e37-42ad-b42d-18501bd326b4",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "18262-6",
+        "display": "Low Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "Low Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2017-08-16T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 81.3,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "1bd87745-80d0-466f-a959-d3553311d1fe",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2571-8",
+        "display": "Triglycerides"
+       }
+      ],
+      "text": "Triglycerides"
+     },
+     "effectiveDateTime": "2017-08-16T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 119.7,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "040394a1-af66-4f82-9dc1-41dca204c033",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "39156-5",
+        "display": "Body Mass Index"
+       }
+      ],
+      "text": "Body Mass Index"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 27.8,
+      "unit": "kg/m2",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg/m2"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "MedicationRequest",
+     "id": "179f59ad-a565-4b6f-b95d-bf1c93016f5f",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1049630",
+        "display": "diphenhydrAMINE Hydrochloride 25 MG Oral Tablet"
+       }
+      ],
+      "text": "diphenhydrAMINE Hydrochloride 25 MG Oral Tablet"
+     },
+     "authoredOn": "1984-08-19T08:59:28+00:00",
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "ba328caf-f954-4994-80c6-b85949b57963",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8331-1",
+        "display": "Oral temperature"
+       }
+      ],
+      "text": "Oral temperature"
+     },
+     "effectiveDateTime": "2013-05-22T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 37.8,
+      "unit": "Cel",
+      "system": "http://unitsofmeasure.org",
+      "code": "Cel"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "f860cb65-d047-478f-bfcf-b5cfa9cb857d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185345009",
+         "display": "Encounter for symptom"
+        }
+       ],
+       "text": "Encounter for symptom"
+      }
+     ],
+     "period": {
+      "start": "2013-05-22T08:59:28+00:00",
+      "end": "2013-05-22T09:29:28+00:00"
+     },
+     "reasonCode": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "43878008",
+         "display": "Streptococcal sore throat (disorder)"
+        }
+       ]
+      }
+     ],
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "67f7c4f5-09b5-4a2c-b193-eb0db214a573",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "survey",
+         "display": "survey"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "72166-2",
+        "display": "Tobacco smoking status NHIS"
+       }
+      ],
+      "text": "Tobacco smoking status NHIS"
+     },
+     "effectiveDateTime": "2017-08-16T08:59:28+00:00",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "266919005",
+        "display": "Never smoker"
+       }
+      ],
+      "text": "Never smoker"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "MedicationRequest",
+     "id": "d994ea61-fba6-484f-87ab-f64ef104b4ac",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "stopped",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "849574",
+        "display": "Naproxen sodium 220 MG Oral Tablet"
+       }
+      ],
+      "text": "Naproxen sodium 220 MG Oral Tablet"
+     },
+     "authoredOn": "2021-01-26T08:59:28+00:00",
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "191c6e82-7ab2-4038-993c-708fbd429b5d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8302-2",
+        "display": "Body Height"
+       }
+      ],
+      "text": "Body Height"
+     },
+     "effectiveDateTime": "2017-08-16T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 155.1,
+      "unit": "cm",
+      "system": "http://unitsofmeasure.org",
+      "code": "cm"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "08549cbf-6959-4cb3-ad87-d88eea6c9909",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "39156-5",
+        "display": "Body Mass Index"
+       }
+      ],
+      "text": "Body Mass Index"
+     },
+     "effectiveDateTime": "2017-08-16T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 27.8,
+      "unit": "kg/m2",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg/m2"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "AllergyIntolerance",
+     "id": "0d4cbb8d-9223-4c19-963e-2fb8748e24ea",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+        "code": "active"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "criticality": "low",
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "232347008",
+        "display": "Dander (animal) allergy"
+       }
+      ],
+      "text": "Dander (animal) allergy"
+     },
+     "recordedDate": "1984-08-24T08:59:28+00:00",
+     "patient": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "52cc5abe-0bd0-43c0-87c1-d56624df1e33",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2571-8",
+        "display": "Triglycerides"
+       }
+      ],
+      "text": "Triglycerides"
+     },
+     "effectiveDateTime": "2011-08-10T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 117.8,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "7c6bc2cf-2602-40b2-be83-c3ca7b693b58",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "785-6",
+        "display": "MCH [Entitic mass] by Automated count"
+       }
+      ],
+      "text": "MCH [Entitic mass] by Automated count"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 29.3,
+      "unit": "pg",
+      "system": "http://unitsofmeasure.org",
+      "code": "pg"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "fc6a9a85-79d9-42a7-a9a0-bcfc9618bdae",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "698314001",
+         "display": "Consultation for treatment"
+        }
+       ],
+       "text": "Consultation for treatment"
+      }
+     ],
+     "period": {
+      "start": "2021-02-12T08:59:28+00:00",
+      "end": "2021-02-12T09:14:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "87c1ad6c-2568-441b-877b-c1caad8c3a1a",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "718-7",
+        "display": "Hemoglobin [Mass/volume] in Blood"
+       }
+      ],
+      "text": "Hemoglobin [Mass/volume] in Blood"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 16.6,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "92b90845-a2b7-4870-9f64-20a713eab893",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "57698-3",
+        "display": "Lipid Panel"
+       }
+      ],
+      "text": "Lipid Panel"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "result": [
+      {
+       "reference": "Observation/1da86ecc-7465-439c-ba1b-79bd3ffb2746",
+       "display": "Total Cholesterol"
+      },
+      {
+       "reference": "Observation/3097642b-8602-41ba-ae0c-444e23a19277",
+       "display": "Triglycerides"
+      },
+      {
+       "reference": "Observation/e0267e84-2505-4c3b-ac2d-6be7d98ef35c",
+       "display": "Low Density Lipoprotein Cholesterol"
+      },
+      {
+       "reference": "Observation/0af127d5-7247-4ec1-baa1-586be92d38f0",
+       "display": "High Density Lipoprotein Cholesterol"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "0af127d5-7247-4ec1-baa1-586be92d38f0",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2085-9",
+        "display": "High Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "High Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 63.3,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "e0267e84-2505-4c3b-ac2d-6be7d98ef35c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "18262-6",
+        "display": "Low Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "Low Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 107.9,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "3097642b-8602-41ba-ae0c-444e23a19277",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2571-8",
+        "display": "Triglycerides"
+       }
+      ],
+      "text": "Triglycerides"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 128.3,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "1da86ecc-7465-439c-ba1b-79bd3ffb2746",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2093-3",
+        "display": "Total Cholesterol"
+       }
+      ],
+      "text": "Total Cholesterol"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 196.8,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "8d30ca4a-288f-46d1-b8e1-3975d5ebf1eb",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "55284-4",
+        "display": "Blood Pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic Blood Pressure"
+         }
+        ],
+        "text": "Diastolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 79.4,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic Blood Pressure"
+         }
+        ],
+        "text": "Systolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 128.3,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ],
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "AllergyIntolerance",
+     "id": "d338a520-fd53-403e-a920-719d1ff1bb58",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+        "code": "active"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "criticality": "low",
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "419263009",
+        "display": "Allergy to tree pollen"
+       }
+      ],
+      "text": "Allergy to tree pollen"
+     },
+     "recordedDate": "1984-08-24T08:59:28+00:00",
+     "patient": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "4aae9374-c99d-483b-8321-0c01b9a74401",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "308335008",
+         "display": "Patient encounter procedure"
+        }
+       ],
+       "text": "Patient encounter procedure"
+      }
+     ],
+     "period": {
+      "start": "2019-03-20T08:59:28+00:00",
+      "end": "2019-03-20T09:35:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "1e44c4cb-b579-45a6-9e4b-841395490cbe",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "308335008",
+         "display": "Patient encounter procedure"
+        }
+       ],
+       "text": "Patient encounter procedure"
+      }
+     ],
+     "period": {
+      "start": "2011-10-05T08:59:28+00:00",
+      "end": "2011-10-05T09:32:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "0dfc5ed2-7611-4ad3-bb1c-64cb2c2a5c6d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2093-3",
+        "display": "Total Cholesterol"
+       }
+      ],
+      "text": "Total Cholesterol"
+     },
+     "effectiveDateTime": "2017-08-16T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 174.3,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "a78b1c50-e460-4b13-86f6-873b3df650b9",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185349003",
+         "display": "Encounter for check up (procedure)"
+        }
+       ],
+       "text": "Encounter for check up (procedure)"
+      }
+     ],
+     "period": {
+      "start": "2017-08-16T08:59:28+00:00",
+      "end": "2017-08-16T09:29:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "8e1cad13-7360-4558-847f-ed32b9624329",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "140",
+        "display": "Influenza, seasonal, injectable, preservative free"
+       }
+      ],
+      "text": "Influenza, seasonal, injectable, preservative free"
+     },
+     "occurrenceDateTime": "2014-08-13T08:59:28+00:00",
+     "patient": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "ac004b13-ddd6-4a13-9dc1-06876895c311",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "58410-2",
+        "display": "Complete blood count (hemogram) panel - Blood by Automated count"
+       }
+      ],
+      "text": "Complete blood count (hemogram) panel - Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "result": [
+      {
+       "reference": "Observation/90a9cfb5-bf2a-45f5-9928-51f36adc48c6",
+       "display": "Leukocytes [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/b428d3a4-e3eb-4022-9b54-efb0544f0b6b",
+       "display": "Erythrocytes [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/392f4dd6-61b7-403a-8283-84f317ac70b4",
+       "display": "Hemoglobin [Mass/volume] in Blood"
+      },
+      {
+       "reference": "Observation/94f9feca-b3d4-42ac-ab22-4b46d3fe3075",
+       "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+      },
+      {
+       "reference": "Observation/c1e30702-2eb6-4ff5-b465-7c1bed310ec3",
+       "display": "MCV [Entitic volume] by Automated count"
+      },
+      {
+       "reference": "Observation/4a070d44-0699-4824-9198-ebd452db8159",
+       "display": "MCH [Entitic mass] by Automated count"
+      },
+      {
+       "reference": "Observation/8eb34f03-882d-4a5b-8e08-b47eb8c4eb8b",
+       "display": "MCHC [Mass/volume] by Automated count"
+      },
+      {
+       "reference": "Observation/131884a1-ee8e-454e-b383-8cd2f6a7be01",
+       "display": "Erythrocyte distribution width [Entitic volume] by Automated count"
+      },
+      {
+       "reference": "Observation/1dfd0187-de6d-41d8-9af3-c7c27c80d387",
+       "display": "Platelets [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/1e1e5f69-b5b1-4419-8ce7-7cc38086abb6",
+       "display": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/f915441f-b6dd-4403-977d-6684fd757ea1",
+       "display": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "f915441f-b6dd-4403-977d-6684fd757ea1",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "32623-1",
+        "display": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 10.9,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "1dfd0187-de6d-41d8-9af3-c7c27c80d387",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "777-3",
+        "display": "Platelets [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelets [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 159.8,
+      "unit": "10*3/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*3/uL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "131884a1-ee8e-454e-b383-8cd2f6a7be01",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "21000-5",
+        "display": "Erythrocyte distribution width [Entitic volume] by Automated count"
+       }
+      ],
+      "text": "Erythrocyte distribution width [Entitic volume] by Automated count"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 41.4,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "8eb34f03-882d-4a5b-8e08-b47eb8c4eb8b",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "786-4",
+        "display": "MCHC [Mass/volume] by Automated count"
+       }
+      ],
+      "text": "MCHC [Mass/volume] by Automated count"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 35.7,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "4a070d44-0699-4824-9198-ebd452db8159",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "785-6",
+        "display": "MCH [Entitic mass] by Automated count"
+       }
+      ],
+      "text": "MCH [Entitic mass] by Automated count"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 29.3,
+      "unit": "pg",
+      "system": "http://unitsofmeasure.org",
+      "code": "pg"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "c1e30702-2eb6-4ff5-b465-7c1bed310ec3",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "787-2",
+        "display": "MCV [Entitic volume] by Automated count"
+       }
+      ],
+      "text": "MCV [Entitic volume] by Automated count"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 82.7,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "94f9feca-b3d4-42ac-ab22-4b46d3fe3075",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "4544-3",
+        "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+       }
+      ],
+      "text": "Hematocrit [Volume Fraction] of Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 43.9,
+      "unit": "%",
+      "system": "http://unitsofmeasure.org",
+      "code": "%"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "392f4dd6-61b7-403a-8283-84f317ac70b4",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "718-7",
+        "display": "Hemoglobin [Mass/volume] in Blood"
+       }
+      ],
+      "text": "Hemoglobin [Mass/volume] in Blood"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 14.4,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "b428d3a4-e3eb-4022-9b54-efb0544f0b6b",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "789-8",
+        "display": "Erythrocytes [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Erythrocytes [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 4.2,
+      "unit": "10*6/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*6/uL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "90a9cfb5-bf2a-45f5-9928-51f36adc48c6",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "6690-2",
+        "display": "Leukocytes [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Leukocytes [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 7.8,
+      "unit": "10*3/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*3/uL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Condition",
+     "id": "a27887de-c13a-4c75-a049-ac0284bee28a",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "resolved"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "44465007",
+        "display": "Sprain of ankle"
+       }
+      ],
+      "text": "Sprain of ankle"
+     },
+     "onsetDateTime": "2021-01-26T08:59:28+00:00",
+     "abatementDateTime": "2021-02-09T08:59:28+00:00",
+     "recordedDate": "2021-01-26T08:59:28+00:00",
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "94a51ff1-0394-4f6b-b47e-f3d2a97f90d0",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "EMER"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "50849002",
+         "display": "Emergency room admission (procedure)"
+        }
+       ],
+       "text": "Emergency room admission (procedure)"
+      }
+     ],
+     "period": {
+      "start": "2021-01-26T08:59:28+00:00",
+      "end": "2021-01-26T09:59:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "76ab301b-6ace-460a-a864-e324eb38d11d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "52",
+        "display": "Hep A, adult"
+       }
+      ],
+      "text": "Hep A, adult"
+     },
+     "occurrenceDateTime": "2020-08-05T08:59:28+00:00",
+     "patient": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "58101da3-a240-42af-aec3-177372015c0e",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8302-2",
+        "display": "Body Height"
+       }
+      ],
+      "text": "Body Height"
+     },
+     "effectiveDateTime": "2011-08-10T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 155.1,
+      "unit": "cm",
+      "system": "http://unitsofmeasure.org",
+      "code": "cm"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "75b4366a-92ba-4041-926b-27b470c10b61",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "698314001",
+         "display": "Consultation for treatment"
+        }
+       ],
+       "text": "Consultation for treatment"
+      }
+     ],
+     "period": {
+      "start": "2013-03-26T08:59:28+00:00",
+      "end": "2013-03-26T09:36:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "215a133f-6c6e-437d-b1bf-e75b6f51afb6",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2085-9",
+        "display": "High Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "High Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2011-08-10T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 59.3,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "807c54e0-0322-42cb-a903-e19bb343f892",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185349003",
+         "display": "Encounter for check up (procedure)"
+        }
+       ],
+       "text": "Encounter for check up (procedure)"
+      }
+     ],
+     "period": {
+      "start": "2011-08-10T08:59:28+00:00",
+      "end": "2011-08-10T09:29:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "993887b3-b9a3-48a0-b893-4875cfe7cbed",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Body Weight"
+       }
+      ],
+      "text": "Body Weight"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 66.8,
+      "unit": "kg",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "52189d99-395d-4d42-a02a-0bfb3a5214a6",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "786-4",
+        "display": "MCHC [Mass/volume] by Automated count"
+       }
+      ],
+      "text": "MCHC [Mass/volume] by Automated count"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 34.1,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Condition",
+     "id": "8592b6ef-ae32-4b0f-ba7e-4302fc1e9357",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "active"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "232353008",
+        "display": "Perennial allergic rhinitis with seasonal variation"
+       }
+      ],
+      "text": "Perennial allergic rhinitis with seasonal variation"
+     },
+     "onsetDateTime": "1984-08-05T08:59:28+00:00",
+     "recordedDate": "1984-08-05T08:59:28+00:00",
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "eccdfdbe-3e2e-487a-a308-d573cf0c2950",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "787-2",
+        "display": "MCV [Entitic volume] by Automated count"
+       }
+      ],
+      "text": "MCV [Entitic volume] by Automated count"
+     },
+     "effectiveDateTime": "2014-08-13T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 89.9,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "ca4eed0a-992a-4d4a-b375-708173517434",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185349003",
+         "display": "Encounter for check up (procedure)"
+        }
+       ],
+       "text": "Encounter for check up (procedure)"
+      }
+     ],
+     "period": {
+      "start": "2014-08-13T08:59:28+00:00",
+      "end": "2014-08-13T09:29:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "1e1e5f69-b5b1-4419-8ce7-7cc38086abb6",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "32207-3",
+        "display": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-08-05T08:59:28+00:00",
+     "valueQuantity": {
+      "value": 385.4,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "1d180e3f-5d66-48a0-b6ff-f63396db8aa8",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185349003",
+         "display": "Encounter for check up (procedure)"
+        }
+       ],
+       "text": "Encounter for check up (procedure)"
+      }
+     ],
+     "period": {
+      "start": "2020-08-05T08:59:28+00:00",
+      "end": "2020-08-05T09:29:28+00:00"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "cmp-1",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "24323-8",
+        "display": "Comprehensive metabolic panel"
+       }
+      ],
+      "text": "Comprehensive metabolic panel"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "performer": [
+      {
+       "display": "Maple Clinic Laboratory"
+      }
+     ],
+     "result": [
+      {
+       "reference": "Observation/cmp-1-glucose"
+      },
+      {
+       "reference": "Observation/cmp-1-urea"
+      },
+      {
+       "reference": "Observation/cmp-1-creatinine"
+      },
+      {
+       "reference": "Observation/cmp-1-sodium"
+      },
+      {
+       "reference": "Observation/cmp-1-potassium"
+      },
+      {
+       "reference": "Observation/cmp-1-calcium"
+      },
+      {
+       "reference": "Observation/cmp-1-albumin"
+      },
+      {
+       "reference": "Observation/cmp-1-alt"
+      },
+      {
+       "reference": "Observation/cmp-1-ast"
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-1-glucose",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2345-7",
+        "display": "Glucose"
+       }
+      ],
+      "text": "Glucose"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "valueQuantity": {
+      "value": 88,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 70,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       },
+       "high": {
+        "value": 99,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-1-urea",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "3094-0",
+        "display": "Urea nitrogen"
+       }
+      ],
+      "text": "Urea nitrogen"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "valueQuantity": {
+      "value": 13,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 7,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       },
+       "high": {
+        "value": 20,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-1-creatinine",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2160-0",
+        "display": "Creatinine"
+       }
+      ],
+      "text": "Creatinine"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "valueQuantity": {
+      "value": 0.7,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 0.5,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       },
+       "high": {
+        "value": 1.1,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-1-sodium",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2951-2",
+        "display": "Sodium"
+       }
+      ],
+      "text": "Sodium"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "valueQuantity": {
+      "value": 139,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 135,
+        "unit": "mmol/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L"
+       },
+       "high": {
+        "value": 145,
+        "unit": "mmol/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-1-potassium",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2823-3",
+        "display": "Potassium"
+       }
+      ],
+      "text": "Potassium"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "valueQuantity": {
+      "value": 4.2,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 3.5,
+        "unit": "mmol/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L"
+       },
+       "high": {
+        "value": 5.1,
+        "unit": "mmol/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-1-calcium",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "17861-6",
+        "display": "Calcium"
+       }
+      ],
+      "text": "Calcium"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "valueQuantity": {
+      "value": 9.4,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 8.5,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       },
+       "high": {
+        "value": 10.2,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-1-albumin",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "1751-7",
+        "display": "Albumin"
+       }
+      ],
+      "text": "Albumin"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "valueQuantity": {
+      "value": 4.4,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 3.5,
+        "unit": "g/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "g/dL"
+       },
+       "high": {
+        "value": 5.0,
+        "unit": "g/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "g/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-1-alt",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "1742-6",
+        "display": "Alanine aminotransferase (ALT)"
+       }
+      ],
+      "text": "Alanine aminotransferase (ALT)"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "valueQuantity": {
+      "value": 24,
+      "unit": "U/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "U/L"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 7,
+        "unit": "U/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "U/L"
+       },
+       "high": {
+        "value": 35,
+        "unit": "U/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "U/L"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-1-ast",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "1920-8",
+        "display": "Aspartate aminotransferase (AST)"
+       }
+      ],
+      "text": "Aspartate aminotransferase (AST)"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "valueQuantity": {
+      "value": 21,
+      "unit": "U/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "U/L"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 8,
+        "unit": "U/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "U/L"
+       },
+       "high": {
+        "value": 33,
+        "unit": "U/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "U/L"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "cmp-2",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "24323-8",
+        "display": "Comprehensive metabolic panel"
+       }
+      ],
+      "text": "Comprehensive metabolic panel"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-02-12",
+     "performer": [
+      {
+       "display": "Maple Clinic Laboratory"
+      }
+     ],
+     "result": [
+      {
+       "reference": "Observation/cmp-2-glucose"
+      },
+      {
+       "reference": "Observation/cmp-2-urea"
+      },
+      {
+       "reference": "Observation/cmp-2-creatinine"
+      },
+      {
+       "reference": "Observation/cmp-2-sodium"
+      },
+      {
+       "reference": "Observation/cmp-2-potassium"
+      },
+      {
+       "reference": "Observation/cmp-2-calcium"
+      },
+      {
+       "reference": "Observation/cmp-2-albumin"
+      },
+      {
+       "reference": "Observation/cmp-2-alt"
+      },
+      {
+       "reference": "Observation/cmp-2-ast"
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-2-glucose",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2345-7",
+        "display": "Glucose"
+       }
+      ],
+      "text": "Glucose"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-02-12",
+     "valueQuantity": {
+      "value": 90,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 70,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       },
+       "high": {
+        "value": 99,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-2-urea",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "3094-0",
+        "display": "Urea nitrogen"
+       }
+      ],
+      "text": "Urea nitrogen"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-02-12",
+     "valueQuantity": {
+      "value": 13,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 7,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       },
+       "high": {
+        "value": 20,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-2-creatinine",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2160-0",
+        "display": "Creatinine"
+       }
+      ],
+      "text": "Creatinine"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-02-12",
+     "valueQuantity": {
+      "value": 0.8,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 0.5,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       },
+       "high": {
+        "value": 1.1,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-2-sodium",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2951-2",
+        "display": "Sodium"
+       }
+      ],
+      "text": "Sodium"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-02-12",
+     "valueQuantity": {
+      "value": 139,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 135,
+        "unit": "mmol/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L"
+       },
+       "high": {
+        "value": 145,
+        "unit": "mmol/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-2-potassium",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2823-3",
+        "display": "Potassium"
+       }
+      ],
+      "text": "Potassium"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-02-12",
+     "valueQuantity": {
+      "value": 4.2,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 3.5,
+        "unit": "mmol/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L"
+       },
+       "high": {
+        "value": 5.1,
+        "unit": "mmol/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-2-calcium",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "17861-6",
+        "display": "Calcium"
+       }
+      ],
+      "text": "Calcium"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-02-12",
+     "valueQuantity": {
+      "value": 9.4,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 8.5,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       },
+       "high": {
+        "value": 10.2,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-2-albumin",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "1751-7",
+        "display": "Albumin"
+       }
+      ],
+      "text": "Albumin"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-02-12",
+     "valueQuantity": {
+      "value": 4.4,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 3.5,
+        "unit": "g/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "g/dL"
+       },
+       "high": {
+        "value": 5.0,
+        "unit": "g/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "g/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-2-alt",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "1742-6",
+        "display": "Alanine aminotransferase (ALT)"
+       }
+      ],
+      "text": "Alanine aminotransferase (ALT)"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-02-12",
+     "valueQuantity": {
+      "value": 31,
+      "unit": "U/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "U/L"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 7,
+        "unit": "U/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "U/L"
+       },
+       "high": {
+        "value": 35,
+        "unit": "U/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "U/L"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-2-ast",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "1920-8",
+        "display": "Aspartate aminotransferase (AST)"
+       }
+      ],
+      "text": "Aspartate aminotransferase (AST)"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-02-12",
+     "valueQuantity": {
+      "value": 24,
+      "unit": "U/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "U/L"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 8,
+        "unit": "U/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "U/L"
+       },
+       "high": {
+        "value": 33,
+        "unit": "U/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "U/L"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "cmp-3",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "24323-8",
+        "display": "Comprehensive metabolic panel"
+       }
+      ],
+      "text": "Comprehensive metabolic panel"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "performer": [
+      {
+       "display": "Maple Clinic Laboratory"
+      }
+     ],
+     "result": [
+      {
+       "reference": "Observation/cmp-3-glucose"
+      },
+      {
+       "reference": "Observation/cmp-3-urea"
+      },
+      {
+       "reference": "Observation/cmp-3-creatinine"
+      },
+      {
+       "reference": "Observation/cmp-3-sodium"
+      },
+      {
+       "reference": "Observation/cmp-3-potassium"
+      },
+      {
+       "reference": "Observation/cmp-3-calcium"
+      },
+      {
+       "reference": "Observation/cmp-3-albumin"
+      },
+      {
+       "reference": "Observation/cmp-3-alt"
+      },
+      {
+       "reference": "Observation/cmp-3-ast"
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-3-glucose",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2345-7",
+        "display": "Glucose"
+       }
+      ],
+      "text": "Glucose"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "valueQuantity": {
+      "value": 92,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 70,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       },
+       "high": {
+        "value": 99,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-3-urea",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "3094-0",
+        "display": "Urea nitrogen"
+       }
+      ],
+      "text": "Urea nitrogen"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "valueQuantity": {
+      "value": 13,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 7,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       },
+       "high": {
+        "value": 20,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-3-creatinine",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2160-0",
+        "display": "Creatinine"
+       }
+      ],
+      "text": "Creatinine"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "valueQuantity": {
+      "value": 0.8,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 0.5,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       },
+       "high": {
+        "value": 1.1,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-3-sodium",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2951-2",
+        "display": "Sodium"
+       }
+      ],
+      "text": "Sodium"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "valueQuantity": {
+      "value": 139,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 135,
+        "unit": "mmol/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L"
+       },
+       "high": {
+        "value": 145,
+        "unit": "mmol/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-3-potassium",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2823-3",
+        "display": "Potassium"
+       }
+      ],
+      "text": "Potassium"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "valueQuantity": {
+      "value": 4.2,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 3.5,
+        "unit": "mmol/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L"
+       },
+       "high": {
+        "value": 5.1,
+        "unit": "mmol/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-3-calcium",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "17861-6",
+        "display": "Calcium"
+       }
+      ],
+      "text": "Calcium"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "valueQuantity": {
+      "value": 9.4,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 8.5,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       },
+       "high": {
+        "value": 10.2,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-3-albumin",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "1751-7",
+        "display": "Albumin"
+       }
+      ],
+      "text": "Albumin"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "valueQuantity": {
+      "value": 4.4,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 3.5,
+        "unit": "g/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "g/dL"
+       },
+       "high": {
+        "value": 5.0,
+        "unit": "g/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "g/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-3-alt",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "1742-6",
+        "display": "Alanine aminotransferase (ALT)"
+       }
+      ],
+      "text": "Alanine aminotransferase (ALT)"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "valueQuantity": {
+      "value": 48,
+      "unit": "U/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "U/L"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 7,
+        "unit": "U/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "U/L"
+       },
+       "high": {
+        "value": 35,
+        "unit": "U/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "U/L"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cmp-3-ast",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "1920-8",
+        "display": "Aspartate aminotransferase (AST)"
+       }
+      ],
+      "text": "Aspartate aminotransferase (AST)"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "valueQuantity": {
+      "value": 30,
+      "unit": "U/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "U/L"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 8,
+        "unit": "U/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "U/L"
+       },
+       "high": {
+        "value": 33,
+        "unit": "U/L",
+        "system": "http://unitsofmeasure.org",
+        "code": "U/L"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "lipids-1",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "57698-3",
+        "display": "Lipid Panel"
+       }
+      ],
+      "text": "Lipid Panel"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "performer": [
+      {
+       "display": "Maple Clinic Laboratory"
+      }
+     ],
+     "result": [
+      {
+       "reference": "Observation/lipids-1-total"
+      },
+      {
+       "reference": "Observation/lipids-1-hdl"
+      },
+      {
+       "reference": "Observation/lipids-1-triglycerides"
+      },
+      {
+       "reference": "Observation/lipids-1-ldl"
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "lipids-1-total",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2093-3",
+        "display": "Total Cholesterol"
+       }
+      ],
+      "text": "Total Cholesterol"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "valueQuantity": {
+      "value": 188,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "high": {
+        "value": 199,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "lipids-1-hdl",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2085-9",
+        "display": "High Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "High Density Lipoprotein Cholesterol"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "valueQuantity": {
+      "value": 56,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 50,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "lipids-1-triglycerides",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2571-8",
+        "display": "Triglycerides"
+       }
+      ],
+      "text": "Triglycerides"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "valueQuantity": {
+      "value": 90,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "high": {
+        "value": 149,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "lipids-1-ldl",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "18262-6",
+        "display": "Low Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "Low Density Lipoprotein Cholesterol"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-08-05",
+     "valueQuantity": {
+      "value": 114,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "high": {
+        "value": 129,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "lipids-2",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "57698-3",
+        "display": "Lipid Panel"
+       }
+      ],
+      "text": "Lipid Panel"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "performer": [
+      {
+       "display": "Maple Clinic Laboratory"
+      }
+     ],
+     "result": [
+      {
+       "reference": "Observation/lipids-2-total"
+      },
+      {
+       "reference": "Observation/lipids-2-hdl"
+      },
+      {
+       "reference": "Observation/lipids-2-triglycerides"
+      },
+      {
+       "reference": "Observation/lipids-2-ldl"
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "lipids-2-total",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2093-3",
+        "display": "Total Cholesterol"
+       }
+      ],
+      "text": "Total Cholesterol"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "valueQuantity": {
+      "value": 198,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "high": {
+        "value": 199,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "lipids-2-hdl",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2085-9",
+        "display": "High Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "High Density Lipoprotein Cholesterol"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "valueQuantity": {
+      "value": 50,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "low": {
+        "value": 50,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "lipids-2-triglycerides",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2571-8",
+        "display": "Triglycerides"
+       }
+      ],
+      "text": "Triglycerides"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "valueQuantity": {
+      "value": 70,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "high": {
+        "value": 149,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "lipids-2-ldl",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "laboratory",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "18262-6",
+        "display": "Low Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "Low Density Lipoprotein Cholesterol"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-18",
+     "valueQuantity": {
+      "value": 134,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "referenceRange": [
+      {
+       "high": {
+        "value": 129,
+        "unit": "mg/dL",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "bp-1",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "vital-signs",
+         "display": "Vital signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "85354-9",
+        "display": "Blood pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-11-17",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic"
+         }
+        ]
+       },
+       "valueQuantity": {
+        "value": 124,
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic"
+         }
+        ]
+       },
+       "valueQuantity": {
+        "value": 80,
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "hr-1",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "vital-signs",
+         "display": "Vital signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8867-4",
+        "display": "Heart rate"
+       }
+      ],
+      "text": "Heart rate"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2020-11-17",
+     "valueQuantity": {
+      "value": 76,
+      "unit": "bpm",
+      "system": "http://unitsofmeasure.org",
+      "code": "/min"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "bp-2",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "vital-signs",
+         "display": "Vital signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "85354-9",
+        "display": "Blood pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-02-12",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic"
+         }
+        ]
+       },
+       "valueQuantity": {
+        "value": 121,
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic"
+         }
+        ]
+       },
+       "valueQuantity": {
+        "value": 78,
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "hr-2",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "vital-signs",
+         "display": "Vital signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8867-4",
+        "display": "Heart rate"
+       }
+      ],
+      "text": "Heart rate"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-02-12",
+     "valueQuantity": {
+      "value": 74,
+      "unit": "bpm",
+      "system": "http://unitsofmeasure.org",
+      "code": "/min"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "bp-3",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "vital-signs",
+         "display": "Vital signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "85354-9",
+        "display": "Blood pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-05-14",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic"
+         }
+        ]
+       },
+       "valueQuantity": {
+        "value": 123,
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic"
+         }
+        ]
+       },
+       "valueQuantity": {
+        "value": 79,
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "hr-3",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "vital-signs",
+         "display": "Vital signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8867-4",
+        "display": "Heart rate"
+       }
+      ],
+      "text": "Heart rate"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-05-14",
+     "valueQuantity": {
+      "value": 73,
+      "unit": "bpm",
+      "system": "http://unitsofmeasure.org",
+      "code": "/min"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "bp-4",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "vital-signs",
+         "display": "Vital signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "85354-9",
+        "display": "Blood pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-13",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic"
+         }
+        ]
+       },
+       "valueQuantity": {
+        "value": 118,
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic"
+         }
+        ]
+       },
+       "valueQuantity": {
+        "value": 76,
+        "unit": "mmHg",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Observation",
+     "id": "hr-4",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "code": "vital-signs",
+         "display": "Vital signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8867-4",
+        "display": "Heart rate"
+       }
+      ],
+      "text": "Heart rate"
+     },
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "effectiveDateTime": "2021-08-13",
+     "valueQuantity": {
+      "value": 72,
+      "unit": "bpm",
+      "system": "http://unitsofmeasure.org",
+      "code": "/min"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "visit-physical",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "finished",
+     "type": [
+      {
+       "text": "Annual physical"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "participant": [
+      {
+       "individual": {
+        "display": "Dr. Sarah Chen"
+       }
+      }
+     ],
+     "period": {
+      "start": "2021-08-13"
+     },
+     "reasonCode": [
+      {
+       "text": "Routine check-up"
+      }
+     ]
+    },
+    {
+     "resourceType": "DocumentReference",
+     "id": "note-physical",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "current",
+     "type": {
+      "text": "Clinical note"
+     },
+     "description": "Annual physical visit summary",
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "date": "2021-08-13",
+     "author": [
+      {
+       "display": "Dr. Sarah Chen"
+      }
+     ],
+     "content": [
+      {
+       "attachment": {
+        "contentType": "text/plain",
+        "data": "UmVhc29uIGZvciB2aXNpdDogYW5udWFsIHBoeXNpY2FsLgoKTWF5YSBmZWVscyB3ZWxsIG92ZXJhbGwuIFBhbHBpdGF0aW9ucyBmcm9tIGVhcmxpZXIgdGhpcyB5ZWFyIGhhdmUgbm90IGNvbWUgYmFjay4gU2hlIHRha2VzIGEKZGFpbHkgd2FsayBvZiBhYm91dCAzMCBtaW51dGVzIGFuZCBoYXMgbmV2ZXIgc21va2VkLiBTZWFzb25hbCBhbGxlcmdpZXMgYXJlIGNvbnRyb2xsZWQgd2l0aApkaXBoZW5oeWRyYW1pbmUgYXMgbmVlZGVkLgoKQmxvb2QgcHJlc3N1cmUgd2FzIDExOC83NiBhbmQgaGVhcnQgcmF0ZSB3YXMgNzIuCgpQbGFuOiByZXBlYXQgYSBjb21wcmVoZW5zaXZlIG1ldGFib2xpYyBwYW5lbCBhbmQgYSBsaXBpZCBwYW5lbC4gUmV2aWV3IHRoZSByZXN1bHRzIHRvZ2V0aGVyIGF0CnRoZSBmb2xsb3ctdXAgdmlzaXQu"
+       }
+      }
+     ]
+    },
+    {
+     "resourceType": "Appointment",
+     "id": "appointment-follow-up",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "booked",
+     "description": "Follow-up visit",
+     "start": "2021-09-03T10:30:00",
+     "participant": [
+      {
+       "actor": {
+        "display": "Dr. Sarah Chen"
+       },
+       "status": "accepted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Allied Health",
+   "specialty": "Cardiology",
+   "resources": [
+    {
+     "resourceType": "Encounter",
+     "id": "visit-cardiology",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "finished",
+     "type": [
+      {
+       "text": "Cardiology follow-up"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "participant": [
+      {
+       "individual": {
+        "display": "Dr. Daniel Okafor"
+       }
+      }
+     ],
+     "period": {
+      "start": "2021-07-28"
+     },
+     "reasonCode": [
+      {
+       "text": "Palpitations"
+      }
+     ]
+    },
+    {
+     "resourceType": "DocumentReference",
+     "id": "note-cardiology",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://havenchart.example/tags",
+        "code": "handwritten"
+       }
+      ]
+     },
+     "status": "current",
+     "type": {
+      "text": "Clinical note"
+     },
+     "description": "Cardiology follow-up note",
+     "subject": {
+      "reference": "Patient/maya-patel"
+     },
+     "date": "2021-07-28",
+     "author": [
+      {
+       "display": "Dr. Daniel Okafor"
+      }
+     ],
+     "content": [
+      {
+       "attachment": {
+        "contentType": "text/plain",
+        "data": "UmVhc29uIGZvciB2aXNpdDogZm9sbG93LXVwIGZvciBwYWxwaXRhdGlvbnMuCgpNYXlhIHJlcG9ydHMgbm8gcGFscGl0YXRpb25zIGluIHRoZSBwYXN0IHR3byBtb250aHMuIFNoZSBoYXMgaGFkIG5vIGNoZXN0IHBhaW4gYW5kIG5vIGZhaW50aW5nLgpBIDEyLWxlYWQgRUNHIHRvZGF5IHNob3dlZCBub3JtYWwgc2ludXMgcmh5dGhtLiBBIDQ4LWhvdXIgaGVhcnQgbW9uaXRvciB3b3JuIGxhc3QgbW9udGggc2hvd2VkCm9jY2FzaW9uYWwgZXh0cmEgYmVhdHMgYW5kIG5vIHN1c3RhaW5lZCByaHl0aG0gcHJvYmxlbS4KClBsYW46IG5vIG5ldyBtZWRpY2F0aW9uLiBSZXR1cm4gdG8gY2FyZGlvbG9neSBvbmx5IGlmIHBhbHBpdGF0aW9ucyBjb21lIGJhY2suIENvbnRpbnVlIHJvdXRpbmUKY2FyZSB3aXRoIERyLiBDaGVuLg=="
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
