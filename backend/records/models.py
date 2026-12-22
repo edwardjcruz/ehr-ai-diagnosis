@@ -140,3 +140,18 @@ class SmartGrant(models.Model):
 
     def __str__(self):
         return f"{self.provider} grant"
+
+
+class AiCall(models.Model):
+    """One request to Claude, kept to enforce the monthly spending cap. Holds no content."""
+
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    kind = models.CharField(max_length=20)
+    model = models.CharField(max_length=60)
+    input_tokens = models.PositiveIntegerField(default=0)
+    output_tokens = models.PositiveIntegerField(default=0)
+    # The highest possible cost until the call ends, then the actual cost.
+    cost_usd = models.DecimalField(max_digits=10, decimal_places=6)
+
+    def __str__(self):
+        return f"{self.kind} ${self.cost_usd}"

@@ -1,6 +1,7 @@
 import base64
 import hashlib
 import os
+from decimal import Decimal
 from pathlib import Path
 
 import dj_database_url
@@ -81,7 +82,7 @@ CACHES = {
 }
 
 REST_FRAMEWORK = {
-    "DEFAULT_THROTTLE_RATES": {"connect": "30/hour"},
+    "DEFAULT_THROTTLE_RATES": {"connect": "30/hour", "ai": "20/hour"},
     # The number of proxies in front of the app, used to find the visitor's address.
     "NUM_PROXIES": int(os.environ.get("NUM_PROXIES", "0")),
     # There are no user accounts, so nothing authenticates by default.
@@ -132,3 +133,5 @@ SMART_PROVIDERS = {
 
 # The AI features stay off until a key is set.
 AI_ENABLED = bool(os.environ.get("ANTHROPIC_API_KEY"))
+AI_MODEL = os.environ.get("AI_MODEL", "claude-opus-5-6")
+AI_MONTHLY_BUDGET_USD = Decimal(os.environ.get("AI_MONTHLY_BUDGET_USD", "20"))
