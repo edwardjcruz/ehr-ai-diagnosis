@@ -1,9 +1,8 @@
 .git
 .github
-**/__pycache__
-**/.venv
+.next
+.amplify
 **/node_modules
-frontend/dist
-backend/staticfiles
+docs
 .env
 .env.*

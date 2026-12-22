@@ -2,10 +2,10 @@
 #   docker compose -f docker-compose.yml -f e2e/compose.yml up --build --detach
 services:
   claude:
-    image: python:3.13-slim
-    command: python /stub_claude.py
+    image: node:24-slim
+    command: node /stub-claude.mjs
     volumes:
-      - ./e2e/stub_claude.py:/stub_claude.py:ro
+      - ./e2e/stub-claude.mjs:/stub-claude.mjs:ro
 
   web:
     environment:

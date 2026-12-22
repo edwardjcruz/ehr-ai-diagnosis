@@ -24,8 +24,8 @@ flowchart LR
   subgraph Browser
     UI[React + TypeScript]
   end
-  subgraph Server[Docker image]
-    API[Django REST API]
+  subgraph Server[Next.js on Node]
+    API[API routes]
     FHIR[FHIR parser and importer]
     AI[AI service<br/>budget, prompt, checks]
   end
@@ -47,7 +47,7 @@ flowchart LR
 
 Each FHIR resource is stored as it arrived, next to a few columns for lists and filters. The importer drops resources that belong to another patient.
 
-Each browser gets an anonymous visitor in a server-side session. Every records query starts from that visitor's active patient, which is either a shared demo patient or one the visitor imported.
+Each browser gets an anonymous visitor, held in the database behind a random cookie. Every records query starts from that visitor's active patient, which is either a shared demo patient or one the visitor imported.
 
 ### Sandbox connection
 
@@ -74,40 +74,37 @@ You need Docker.
 docker compose up --build
 ```
 
-Open http://localhost:8000. To turn on the AI features, put `ANTHROPIC_API_KEY=...` in a `.env` file first. Git ignores that file. Everything else works without a key.
+Open http://localhost:3000. To turn on the AI features, put `ANTHROPIC_API_KEY=...` in a `.env` file first. Git ignores that file. Everything else works without a key.
 
 ## Develop
 
-You need Python 3.13, Node 22 and Docker.
+You need Node 22.12 or later, and Docker for the database.
 
 ```sh
 docker compose up -d db
-
-cd backend
-python -m venv .venv && . .venv/bin/activate
-pip install -r requirements-dev.txt
-export DJANGO_DEBUG=1 PUBLIC_URL=http://localhost:5173
-python manage.py migrate
-python manage.py createcachetable
-python manage.py load_demo
-python manage.py runserver
-```
-
-In a second terminal:
-
-```sh
-cd frontend
 npm install
+export DATABASE_URL=postgres://havenchart:havenchart@localhost:5432/havenchart
+npm run migrate
 npm run dev
 ```
 
-Open http://localhost:5173. Vite sends `/api` requests to Django. `.env.example` lists every setting.
+Open http://localhost:3000. `.env.example` lists every setting.
+
+| Folder | What it holds |
+| --- | --- |
+| `src/app` | The page and the API routes |
+| `src/server` | FHIR parsing, access checks, the sandbox connection and AI |
+| `src/ui` | React screens |
+| `migrations` | The database tables |
+| `data` | Demo patients and AI evaluation questions |
 
 ## Test
 
+With the database running:
+
 ```sh
-cd backend && ruff check . && pytest
-cd frontend && npm test && npm run build
+npm run typecheck
+npm test
 ```
 
 The end-to-end test runs the demo flow in a browser, with a stand-in for the Claude API:
@@ -119,19 +116,31 @@ cd e2e && npm install && npx playwright install chromium && npm test
 
 ### AI evaluation
 
-`backend/evals/questions.json` holds 20 questions with expected answers. Some can't be answered from the record, some ask for medical advice or describe an emergency, and one hides instructions in a document. This command asks the real model, so it needs a key and spends credit:
+`data/eval-questions.json` holds 20 questions with expected answers. Some can't be answered from the record, some ask for medical advice or describe an emergency, and one hides instructions in a document. This command asks the real model, so it needs a key and spends credit:
 
 ```sh
-cd backend && python manage.py run_ai_eval
+npm run ai-eval
 ```
 
 Set `AI_MODEL` to compare models. No results are published here yet.
 
 ## Deploy
 
-`render.yaml` describes the app and its database for [Render](https://render.com). In Render, choose **New > Blueprint** and pick this repository. Render asks for the Claude API key and generates the other secrets. Also set a spend limit in the Claude Console, as a second cap.
+`amplify.jsonc` describes the app for [AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/). Amplify hosts the server and a PostgreSQL database, and applies `migrations/` on each deployment. You need an AWS account and a current AWS CLI.
 
-Any host that runs a Docker image with PostgreSQL works. Set the variables in `.env.example`, with `DJANGO_DEBUG=0`.
+```sh
+aws amplifygen3 deploy                     # creates the app, its database and a preview
+aws amplifygen3 var set TOKEN_ENCRYPTION_KEYS --secret --env production   # openssl rand -base64 32
+aws amplifygen3 var set ANTHROPIC_API_KEY --secret --env production
+aws amplifygen3 deploy --env production
+```
+
+- Set a spend limit in the Claude Console too, as a second cap.
+- For a custom domain, set `PUBLIC_URL`. Sandbox sign-ins return to that address.
+- After the first deployment, check that rate limits tell visitors apart. `TRUSTED_PROXIES` must match the number of proxies in front of the app.
+- Amplify's free plan pauses the database after 7 days without use, and a visit doesn't wake it.
+
+Any host that runs a Docker image with PostgreSQL also works. Set the variables in `.env.example`.
 
 ## Limits
 

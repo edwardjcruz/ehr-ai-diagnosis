@@ -18,14 +18,15 @@ services:
   web:
     build: .
     environment:
-      DJANGO_DEBUG: "1"
       DATABASE_URL: postgres://havenchart:havenchart@db:5432/havenchart
+      PUBLIC_URL: http://localhost:3000
+      TOKEN_ENCRYPTION_KEYS: local-use-only-this-is-not-a-secret
       # Optional. Compose reads these from your shell or from a .env file.
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       AI_MODEL: ${AI_MODEL:-claude-opus-5-6}
       AI_MONTHLY_BUDGET_USD: ${AI_MONTHLY_BUDGET_USD:-20}
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:3000:3000"
     depends_on:
       db:
         condition: service_healthy

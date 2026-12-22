@@ -1,19 +1,18 @@
-FROM node:22-slim AS frontend
-WORKDIR /app/frontend
-COPY frontend/package.json frontend/package-lock.json ./
+# For running the app locally, or on any host other than Amplify.
+FROM node:24-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
 RUN npm ci
-COPY frontend/ ./
-RUN npm run build
+COPY . .
+RUN BUILD_STANDALONE=1 npm run build
 
-FROM python:3.13-slim
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 FRONTEND_DIST=/app/frontend/dist
-WORKDIR /app/backend
-COPY backend/requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
-COPY backend/ ./
-COPY --from=frontend /app/frontend/dist /app/frontend/dist
-RUN DJANGO_DEBUG=1 python manage.py collectstatic --noinput
-RUN useradd --system app
-USER app
-EXPOSE 8000
-CMD ["./start.sh"]
+FROM node:24-slim
+ENV NODE_ENV=production HOSTNAME=0.0.0.0
+WORKDIR /app
+COPY --from=build /app/.next/standalone ./
+COPY --from=build /app/.next/static ./.next/static
+COPY migrations ./migrations
+COPY scripts/migrate.mjs ./scripts/
+USER node
+EXPOSE 3000
+CMD ["sh", "-c", "node scripts/migrate.mjs && exec node server.js"]
