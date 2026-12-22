@@ -1,0 +1,30 @@
+# Local use only. The password below protects nothing but synthetic data on your machine.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: havenchart
+      POSTGRES_PASSWORD: havenchart
+      POSTGRES_DB: havenchart
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U havenchart"]
+      interval: 3s
+      retries: 10
+
+  web:
+    build: .
+    environment:
+      DJANGO_DEBUG: "1"
+      DATABASE_URL: postgres://havenchart:havenchart@db:5432/havenchart
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db:

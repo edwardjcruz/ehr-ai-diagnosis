@@ -1,18 +1,53 @@
-# Harbor Health EHR prototype
+# Havenchart
 
-A responsive, patient-facing EHR web application prototype. It demonstrates a unified record dashboard, provider-connection flow, patient-controlled data access, and an AI insights interface.
+A demo app that brings a patient's health records together in one place. It uses synthetic data only and is not for medical use.
 
-## Run it
+The app is being built in small steps. The original static prototype (`index.html`, `styles.css` and `app.js`) stays at the root of this repository until the new app launches.
 
-Open `index.html` in a browser, or serve the folder with any static HTTP server.
+## Stack
 
-## Production implementation notes
+- `frontend/`: React and TypeScript, built with Vite
+- `backend/`: Django REST Framework and PostgreSQL
+- Docker for local runs, GitHub Actions for tests
 
-This prototype intentionally contains mock data only. A real deployment should include:
+## Run it with Docker
 
-- A HIPAA-eligible backend and signed Business Associate Agreements for every vendor handling PHI.
-- OAuth 2.0 / OpenID Connect with SMART on FHIR authorization; tokens stored server-side and encrypted at rest.
-- A FHIR normalization pipeline (R4/R5 as appropriate), tenant isolation, audit logs, consent management, and data-retention controls.
-- Server-side authorization checks for every record and model request; never place provider credentials or access tokens in client code.
-- An AI service limited to the minimum authorized data, with provenance, clear uncertainty, safety controls, human-review workflows, and no diagnostic or treatment claims.
-- Security validation including threat modeling, penetration testing, monitoring, backups, incident response, and accessibility review before handling real health data.
+```sh
+docker compose up --build
+```
+
+Then open http://localhost:8000.
+
+## Develop
+
+You need Python 3.13, Node 22 and Docker.
+
+```sh
+docker compose up -d db
+
+cd backend
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt
+export DJANGO_DEBUG=1
+python manage.py migrate
+python manage.py runserver
+```
+
+In a second terminal:
+
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. Vite sends `/api` requests to Django.
+
+`.env.example` lists the settings the backend reads from environment variables.
+
+## Test
+
+```sh
+cd backend && ruff check . && pytest
+cd frontend && npm test && npm run build
+```
