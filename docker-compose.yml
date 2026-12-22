@@ -20,6 +20,10 @@ services:
     environment:
       DJANGO_DEBUG: "1"
       DATABASE_URL: postgres://havenchart:havenchart@db:5432/havenchart
+      # Optional. Compose reads these from your shell or from a .env file.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-claude-opus-5-6}
+      AI_MONTHLY_BUDGET_USD: ${AI_MONTHLY_BUDGET_USD:-20}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
