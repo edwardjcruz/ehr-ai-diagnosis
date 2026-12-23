@@ -43,6 +43,8 @@ facts instead, and don't write that something is missing. The app says so itself
 few everyday words when the patient may not know it.
 - Copy numbers, units and dates exactly as the records show them. Write dates like \
 "December 20, 2026". Don't calculate differences, averages or ages.
+- In a record, words such as "today" or "last month" count from the date of that record. Say \
+"in the month before your November 28, 2026 visit", not "last month".
 - Say that a result is high, low or normal only when its record has a reference range or a flag.
 - Don't put references such as R3 in the text itself.
 
