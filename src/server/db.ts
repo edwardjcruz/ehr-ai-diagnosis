@@ -1,5 +1,6 @@
 import { createDatabaseConnector } from '@aws-amplifygen3/db-js';
 import pg from 'pg';
+import { onAmplify } from './config';
 
 export type Row = Record<string, any>;
 export type Database = Pick<pg.ClientBase, 'query'>;
@@ -15,7 +16,7 @@ const types = {
 
 async function createPool(): Promise<pg.Pool> {
   // On Amplify, the app signs in to its database with short-lived tokens from its own role.
-  const config = process.env.AMPLIFY_BACKEND_URL
+  const config = onAmplify()
     ? await createDatabaseConnector().pgConfig()
     : { connectionString: process.env.DATABASE_URL, max: 5 };
   const pool = new pg.Pool({ ...config, types });

@@ -151,7 +151,8 @@ aws amplifygen3 deploy --env production
 
 - Set a spend limit in the Claude Console too, as a second cap.
 - For a custom domain, set `PUBLIC_URL`. Sandbox sign-ins return to that address.
-- After the first deployment, check that rate limits tell visitors apart. `TRUSTED_PROXIES` must match the number of proxies in front of the app.
+- On Amplify, rate limits use the visitor address that CloudFront provides. On other hosts, `TRUSTED_PROXIES` must match the number of proxies in front of the app.
+- A preview has no address of its own for sandbox sign-ins. Set `PUBLIC_URL` in the `preview` environment to try them there.
 - Amplify's free plan pauses the database after 7 days without use, and a visit doesn't wake it.
 
 Any host that runs a Docker image with PostgreSQL also works. Set the variables in `.env.example`.

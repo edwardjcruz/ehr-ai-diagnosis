@@ -1,7 +1,7 @@
 /** What every API route shares: visitors, access checks, rate limits and errors. */
 
 import { createHash, randomBytes } from 'node:crypto';
-import { publicUrl, trustedProxies } from './config';
+import { onAmplify, publicUrl, trustedProxies } from './config';
 import { db } from './db';
 import type { PatientRow } from './presenters';
 
@@ -120,10 +120,15 @@ export class Context {
 }
 
 /**
- * Each proxy appends the address it received the request from. Only the entries that our own
- * proxies added can be trusted, so count from the end.
+ * The visitor's address. On Amplify, CloudFront sets it as "address:port" and replaces any value
+ * that the visitor sent. Amplify's own proxies fill the end of X-Forwarded-For there.
+ *
+ * On other hosts, each proxy appends the address it received the request from to X-Forwarded-For.
+ * Only the entries that our own proxies added can be trusted, so count from the end.
  */
 function clientAddress(request: Request): string {
+  const viewer = onAmplify() && request.headers.get('cloudfront-viewer-address');
+  if (viewer) return viewer.replace(/:\d+$/, '');
   const chain = (request.headers.get('x-forwarded-for') ?? '').split(',').map((entry) => entry.trim());
   return chain.at(-trustedProxies()) ?? chain[0]!;
 }

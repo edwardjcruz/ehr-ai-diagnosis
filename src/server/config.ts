@@ -23,7 +23,10 @@ export function encryptionSecrets(): string[] {
   return secrets;
 }
 
-/** How many proxies add an address to X-Forwarded-For before a request reaches the app. */
+/** Amplify gives every deployment the address of its backend. */
+export const onAmplify = () => text('AMPLIFY_BACKEND_URL') !== '';
+
+/** How many proxies add an address to X-Forwarded-For before a request reaches the app. Not used on Amplify. */
 export const trustedProxies = () => Number(text('TRUSTED_PROXIES') || 1);
 
 /** The AI features stay off until a key is set. */

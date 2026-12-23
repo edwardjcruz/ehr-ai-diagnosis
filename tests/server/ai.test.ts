@@ -265,6 +265,43 @@ describe('spending', () => {
     expect((await from('192.0.2.1')).status).toBe(429);
     expect((await from('192.0.2.2')).status).toBe(200);
   });
+
+  test('tells visitors apart on Amplify', async () => {
+    const from = (viewer: string) =>
+      maya.send('POST', '/api/ai/ask', {
+        body: JSON.stringify({ question: 'What is my LDL?' }),
+        headers: {
+          'content-type': 'application/json',
+          'cloudfront-viewer-address': viewer,
+          // Amplify's own proxy comes last, and is the same for every visitor.
+          'x-forwarded-for': `${viewer}, 192.0.2.200`,
+        },
+      });
+    await from('192.0.2.1:1000');
+    // The tests' database connection is already open, so this only changes how addresses are read.
+    vi.stubEnv('AMPLIFY_BACKEND_URL', 'https://backend.example');
+    for (let request = 0; request < 20; request += 1) {
+      expect((await from(`2001:db8::1:${2000 + request}`)).status).toBe(200);
+    }
+
+    expect((await from('2001:db8::1:3000')).status).toBe(429);
+    expect((await from('2001:db8::2:3000')).status).toBe(200);
+  });
+
+  test("doesn't trust the CloudFront header on other hosts", async () => {
+    const from = (viewer: string) =>
+      maya.send('POST', '/api/ai/ask', {
+        body: JSON.stringify({ question: 'What is my LDL?' }),
+        headers: {
+          'content-type': 'application/json',
+          'cloudfront-viewer-address': viewer,
+          'x-forwarded-for': '192.0.2.1',
+        },
+      });
+    for (let request = 0; request < 20; request += 1) await from(`198.51.100.${request}:1`);
+
+    expect((await from('198.51.100.99:1')).status).toBe(429);
+  });
 });
 
 test.each(['refusal', 'max_tokens', 'schema_enforcement_failed'])(
