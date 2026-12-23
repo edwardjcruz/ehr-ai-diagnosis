@@ -15,7 +15,7 @@ import { BudgetReached, reserve, settle } from './budget';
 import { mentionsEmergency, supportedStatements, type SupportedStatement } from './checks';
 import { buildContext, withoutTags } from './context';
 
-const PROMPT_VERSION = 3;
+const PROMPT_VERSION = 4;
 const MAX_OUTPUT_TOKENS = 4_000;
 // Amplify stops a request after 60 seconds, so give up earlier and tell the visitor.
 const TIMEOUT_MS = 45_000;
