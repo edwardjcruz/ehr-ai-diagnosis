@@ -62,11 +62,19 @@ const codings = (concept: unknown): Json[] => asList(asObject(concept).coding).m
 
 function conceptText(concept: unknown): string {
   const text = asText(asObject(concept).text);
-  return text || codings(concept).map((coding) => asText(coding.display)).find(Boolean) || '';
+  return (
+    text ||
+    codings(concept)
+      .map((coding) => asText(coding.display))
+      .find(Boolean) ||
+    ''
+  );
 }
 
 const conceptCode = (concept: unknown): string =>
-  codings(concept).map((coding) => asText(coding.code)).find(Boolean) ?? '';
+  codings(concept)
+    .map((coding) => asText(coding.code))
+    .find(Boolean) ?? '';
 
 /** Every code in a list of CodeableConcepts. */
 const codes = (concepts: unknown): string[] =>

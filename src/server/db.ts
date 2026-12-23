@@ -8,7 +8,9 @@ export type Database = Pick<pg.ClientBase, 'query'>;
 const DATE = 1082;
 const types = {
   getTypeParser: ((id: number, format?: 'text' | 'binary') =>
-    id === DATE ? (value: string) => value : pg.types.getTypeParser(id, format as 'text')) as typeof pg.types.getTypeParser,
+    id === DATE
+      ? (value: string) => value
+      : pg.types.getTypeParser(id, format as 'text')) as typeof pg.types.getTypeParser,
 };
 
 async function createPool(): Promise<pg.Pool> {

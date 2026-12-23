@@ -25,6 +25,15 @@ const FULL_DATE = /^(\d{4}-\d{2}-\d{2})(T.*)?$/s;
 
 export const today = (): string => new Date().toISOString().slice(0, 10);
 
+/**
+ * The day that the demo records are dated around: Monday of this week. Moving them once a week
+ * keeps them recent, and lets visitors share AI answers for the rest of the week.
+ */
+export function demoDay(now = Date.now()): string {
+  const daysSinceMonday = (new Date(now).getUTCDay() + 6) % 7;
+  return new Date(now - daysSinceMonday * DAY).toISOString().slice(0, 10);
+}
+
 /** Move every full date in a FHIR resource by a number of days. */
 export function shiftDates<T>(value: T, days: number): T {
   if (Array.isArray(value)) return value.map((item) => shiftDates(item, days)) as T;
@@ -65,8 +74,8 @@ export async function loadDemoPatient(client: Database, original: DemoPatient, d
   }
 }
 
-/** Load the demo patients on the first visit of each day, so their dates always look current. */
-export async function ensureDemoPatients(day = today()): Promise<void> {
+/** Load the demo patients on the first visit of each week, so their dates always look recent. */
+export async function ensureDemoPatients(day = demoDay()): Promise<void> {
   const isCurrent = async (client: Database) => {
     const { rows } = await client.query('select count(*)::int as count from app.patient where demo_day = $1', [day]);
     return rows[0].count === DEMO_PATIENTS.length;

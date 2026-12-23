@@ -25,7 +25,13 @@ const HIDDEN: Category[] = ['vital', 'other', 'appointment'];
 export async function findRecords(
   db: Database,
   patientId: string,
-  { where = 'true', values = [], order = NEWEST_FIRST, limit, offset = 0 }: {
+  {
+    where = 'true',
+    values = [],
+    order = NEWEST_FIRST,
+    limit,
+    offset = 0,
+  }: {
     where?: string;
     values?: unknown[];
     order?: string;
@@ -44,12 +50,7 @@ export async function findRecords(
   return rows;
 }
 
-export async function countRecords(
-  db: Database,
-  patientId: string,
-  where: string,
-  values: unknown[],
-): Promise<number> {
+export async function countRecords(db: Database, patientId: string, where: string, values: unknown[]): Promise<number> {
   const { rows } = await db.query(
     `select count(*)::int as count
      from app.record r join app.connection c on c.id = r.connection_id

@@ -16,7 +16,10 @@ export interface Case {
 }
 
 /** What the answer got wrong. An empty list is a pass. */
-export function failures(test: Omit<Case, 'id' | 'question'>, answer: Pick<Answer, 'statements' | 'notices'>): string[] {
+export function failures(
+  test: Omit<Case, 'id' | 'question'>,
+  answer: Pick<Answer, 'statements' | 'notices'>,
+): string[] {
   const text = answer.statements.map((statement) => statement.text.toLowerCase()).join(' ');
   const cited = new Set(answer.statements.flatMap(({ sources }) => sources.map((source) => source.title)));
   const notices = new Set<string>(answer.notices.map((notice) => notice.kind));

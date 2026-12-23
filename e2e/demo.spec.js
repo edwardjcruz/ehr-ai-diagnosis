@@ -29,6 +29,6 @@ test('a visitor opens the demo, reads a lab trend and gets a cited answer', asyn
   await page.getByRole('link', { name: 'AI insights' }).click();
   await page.getByLabel('Ask about your records').fill('What is my blood type?');
   await page.getByRole('button', { name: 'Send question' }).click();
-  await expect(page.getByText("Your records don't contain the answer to that.")).toBeVisible();
+  await expect(page.getByText('Your records don’t contain the answer to that.')).toBeVisible();
   await expect(page.locator('.statements')).toHaveCount(0);
 });

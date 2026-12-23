@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { db } from '@/server/db';
-import { DEMO_PATIENTS, ensureDemoPatients, loadDemoPatient, shiftDates } from '@/server/demo';
+import { DEMO_PATIENTS, demoDay, ensureDemoPatients, loadDemoPatient, shiftDates } from '@/server/demo';
 import { asText, resultIds } from '@/server/fhir';
 import { count, demoRecords } from './browser';
 
@@ -15,7 +15,15 @@ test('shifts dates at any depth and leaves other text', () => {
   expect(shiftDates(before, 1)).toEqual({ a: ['2021-08-21T10:30:00Z', '2021-08-21'], b: 'Seen 2021-08-20', c: 3 });
 });
 
-test('moves the dates each day and keeps every id, so links keep working', async () => {
+test.each([
+  ['2026-12-20T23:59:59Z', '2026-12-14'],
+  ['2026-12-21T00:00:00Z', '2026-12-21'],
+  ['2026-12-27T12:00:00Z', '2026-12-21'],
+])('on %s the demo is dated around %s', (now, day) => {
+  expect(demoDay(Date.parse(now))).toBe(day);
+});
+
+test('moves the dates and keeps every id, so links keep working', async () => {
   await ensureDemoPatients('2027-03-10');
   const first = await recordIds();
   await ensureDemoPatients('2027-03-11');

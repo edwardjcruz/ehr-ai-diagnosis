@@ -27,7 +27,10 @@ const RESOURCE_TYPES = [
 const SEARCHES: { type: string; filter: Record<string, string> }[] = [
   { type: 'Observation', filter: { category: 'laboratory' } },
   { type: 'Observation', filter: { category: 'vital-signs' } },
-  ...RESOURCE_TYPES.filter((type) => type !== 'Patient' && type !== 'Observation').map((type) => ({ type, filter: {} })),
+  ...RESOURCE_TYPES.filter((type) => type !== 'Patient' && type !== 'Observation').map((type) => ({
+    type,
+    filter: {},
+  })),
 ];
 const PAGE_SIZE = 100;
 const MAX_PAGES = 5;

@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 
 function reply(prompt) {
   const question = prompt.split('<question>').at(-1);
-  const match = /\[(R\d+)\] .*Low Density.*? result: ([\d.]+)/.exec(prompt);
+  const match = /\[(R\d+)\] Low Density[^|]*: ([\d.]+)/.exec(prompt);
   const found = Boolean(match) && question.includes('LDL');
   const statements = found
     ? [
@@ -27,7 +27,7 @@ createServer(async (request, response) => {
       type: 'message',
       role: 'assistant',
       model,
-      content: [{ type: 'text', text: JSON.stringify(reply(messages.at(-1).content)) }],
+      content: [{ type: 'text', text: JSON.stringify(reply(messages.at(-1).content.map((block) => block.text).join('\n'))) }],
       stop_reason: 'end_turn',
       stop_sequence: null,
       usage: { input_tokens: 1000, output_tokens: 100 },

@@ -37,7 +37,7 @@ export function supportedStatements(
     const sources = [...new Set(statement.sources)].map((reference) => context.sources.get(reference));
     if (!text || sources.length === 0) return [];
     if (!sources.every((source) => source !== undefined)) return [];
-    const evidence = new Set(sources.flatMap((source) => numbers(source.line)));
+    const evidence = new Set(sources.flatMap((source) => numbers(source.evidence)));
     if (!numbers(text).every((number) => evidence.has(number))) return [];
     return [{ text, sources: sources.map((source) => source.record) }];
   });

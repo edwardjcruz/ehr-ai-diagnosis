@@ -8,9 +8,9 @@ import { AiUnavailable, answer, EMERGENCY, type Task } from './service';
 const REQUESTS_PER_HOUR = 20;
 
 const UNAVAILABLE = {
-  off: "AI answers aren't set up on this copy of the demo.",
+  off: 'AI answers aren’t set up on this copy of the demo.',
   budget: 'The demo has reached its AI budget for this month. Everything else still works.',
-  error: "The AI service didn't respond. Please try again.",
+  error: 'The AI service didn’t respond. Please try again.',
 };
 
 /** The patient for an AI request, after the rate limit. */

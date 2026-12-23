@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
-import { spentThisMonth } from '@/server/ai/budget';
+import { spentThisMonth, type Usage } from '@/server/ai/budget';
 import { mentionsEmergency } from '@/server/ai/checks';
 import { db } from '@/server/db';
 import { saveRecords } from '@/server/records';
@@ -7,16 +7,19 @@ import { Browser, openMaya } from './browser';
 
 interface ModelRequest {
   system: string;
-  messages: { content: string }[];
+  messages: { content: { text: string; cache_control?: unknown }[] }[];
   tools?: unknown;
 }
 type Reply = Record<string, unknown>;
+
+const promptText = (request: ModelRequest) => request.messages[0]!.content.map((block) => block.text).join('\n');
 
 /** Answers like the Claude API and keeps the requests it received. */
 class FakeClaude {
   requests: ModelRequest[] = [];
   stopReason = 'end_turn';
   errorStatus = 0;
+  usage: Usage = { input_tokens: 10_000, output_tokens: 1_000 };
   reply: (prompt: string) => Reply = () => ({});
 
   fetch = async (url: string | URL, options: RequestInit): Promise<Response> => {
@@ -33,15 +36,15 @@ class FakeClaude {
       type: 'message',
       role: 'assistant',
       model: 'claude-opus-5-6',
-      content: [{ type: 'text', text: JSON.stringify({ ...flags, ...this.reply(request.messages[0]!.content) }) }],
+      content: [{ type: 'text', text: JSON.stringify({ ...flags, ...this.reply(promptText(request)) }) }],
       stop_reason: this.stopReason,
       stop_sequence: null,
-      usage: { input_tokens: 10_000, output_tokens: 1_000 },
+      usage: this.usage,
     });
   };
 
   get prompt() {
-    return this.requests[0]!.messages[0]!.content;
+    return promptText(this.requests[0]!);
   }
 }
 
@@ -51,6 +54,7 @@ beforeEach(async () => {
   claude = new FakeClaude();
   vi.stubGlobal('fetch', claude.fetch);
   vi.stubEnv('ANTHROPIC_API_KEY', 'test-key');
+  vi.stubEnv('AI_MODEL', 'claude-opus-5-6');
   maya = await openMaya();
 });
 
@@ -209,6 +213,29 @@ describe('spending', () => {
     expect(await spentThisMonth()).toBeCloseTo(0.06, 6);
   });
 
+  test('counts cached tokens at their own prices', async () => {
+    claude.usage = {
+      input_tokens: 100,
+      cache_creation_input_tokens: 4_000,
+      cache_read_input_tokens: 10_000,
+      output_tokens: 0,
+    };
+    await ask();
+
+    // (100 + 4,000 x 1.25) at $4 and 10,000 at $0.20 per million.
+    expect(await spentThisMonth()).toBeCloseTo(0.0224, 6);
+  });
+
+  test('sends the records first and unchanged, so that Claude can cache them', async () => {
+    await ask('What is my LDL?');
+    await ask('What is my glucose?');
+    await maya.post('/api/ai/visit-questions');
+
+    const [records, ...others] = claude.requests.map((request) => request.messages[0]!.content[0]);
+    expect(records!.cache_control).toEqual({ type: 'ephemeral' });
+    expect(others).toEqual([records, records]);
+  });
+
   test('stops before the monthly budget is passed, also for simultaneous requests', async () => {
     vi.stubEnv('AI_MONTHLY_BUDGET_USD', '0.30');
     const responses = await Promise.all([1, 2, 3, 4, 5, 6].map((number) => ask(`Question ${number}`)));
@@ -218,10 +245,12 @@ describe('spending', () => {
   });
 
   test('answers the same demo question once', async () => {
-    await ask();
-    await ask();
-
+    await ask('What is my LDL?');
+    await ask('what is my  LDL');
     expect(claude.requests).toHaveLength(1);
+
+    await ask('What is my HDL?');
+    expect(claude.requests).toHaveLength(2);
   });
 
   test('limits the requests from one address', async () => {
@@ -238,11 +267,14 @@ describe('spending', () => {
   });
 });
 
-test.each(['refusal', 'max_tokens', 'schema_enforcement_failed'])('hides an answer that ended with %s', async (reason) => {
-  claude.stopReason = reason;
+test.each(['refusal', 'max_tokens', 'schema_enforcement_failed'])(
+  'hides an answer that ended with %s',
+  async (reason) => {
+    claude.stopReason = reason;
 
-  expect((await ask()).status).toBe(503);
-});
+    expect((await ask()).status).toBe(503);
+  },
+);
 
 test("API errors don't reach the visitor or the bill", async () => {
   claude.errorStatus = 401;

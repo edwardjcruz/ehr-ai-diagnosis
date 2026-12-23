@@ -151,8 +151,7 @@ describe('documents', () => {
   });
 
   test('HTML becomes plain text', () => {
-    const html =
-      '<style>p{}</style><p>Feels <b>well</b> &amp; rested.</p><script>alert(1)</script><p>No pain.</p>';
+    const html = '<style>p{}</style><p>Feels <b>well</b> &amp; rested.</p><script>alert(1)</script><p>No pain.</p>';
 
     expect(documentText(attachment('text/html; charset=utf-8', html))).toBe('Feels well & rested.\nNo pain.');
   });
