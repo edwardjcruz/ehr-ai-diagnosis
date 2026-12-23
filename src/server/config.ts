@@ -28,7 +28,7 @@ export const trustedProxies = () => Number(text('TRUSTED_PROXIES') || 1);
 
 /** The AI features stay off until a key is set. */
 export const aiEnabled = () => text('ANTHROPIC_API_KEY') !== '';
-export const aiModel = () => text('AI_MODEL') || 'claude-sonnet-5-6';
+export const aiModel = () => text('AI_MODEL') || 'claude-haiku-5-5';
 
 export function aiMonthlyBudget(): number {
   const budget = Number(text('AI_MONTHLY_BUDGET_USD') || 20);

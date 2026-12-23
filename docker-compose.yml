@@ -23,7 +23,7 @@ services:
       TOKEN_ENCRYPTION_KEYS: local-use-only-this-is-not-a-secret
       # Optional. Compose reads these from your shell or from a .env file.
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      AI_MODEL: ${AI_MODEL:-claude-sonnet-5-6}
+      AI_MODEL: ${AI_MODEL:-claude-haiku-5-5}
       AI_MONTHLY_BUDGET_USD: ${AI_MONTHLY_BUDGET_USD:-20}
     ports:
       - "127.0.0.1:3000:3000"

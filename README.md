@@ -129,7 +129,14 @@ To compare models on cost and accuracy, name them. Then set `AI_MODEL` to the on
 npm run ai-eval -- claude-opus-5-6 claude-sonnet-5-6 claude-haiku-5-5
 ```
 
-No results are published here yet.
+Results on December 23, 2026, one run each:
+
+| Model | Passed | Cost of 20 questions |
+| --- | --- | --- |
+| Claude Haiku 5.5 (default) | 20 of 20 | $0.0044 |
+| Claude Sonnet 5.6 | 19 of 20 | $0.0788 |
+
+Sonnet's one miss was wording: it wrote "extra heartbeats" where the check wanted "extra beats". The check now accepts both.
 
 ## Deploy
 
