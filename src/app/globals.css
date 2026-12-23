@@ -10,8 +10,7 @@
   --banner: 34px;
   --sidebar: 252px;
   --gap: 18px;
-  --serif: Fraunces, Georgia, serif;
-  --sans: 'DM Sans', system-ui, sans-serif;
+  --sans: Figtree, system-ui, sans-serif;
   --mono: 'DM Mono', monospace;
 }
 
@@ -36,18 +35,17 @@ p {
 }
 h1,
 h2 {
-  font-family: var(--serif);
   font-weight: 600;
   line-height: 1.2;
   text-wrap: balance;
 }
 h1 {
-  font-size: 40px;
-  letter-spacing: -1.3px;
+  font-size: 38px;
+  letter-spacing: -0.9px;
 }
 h2 {
-  font-size: 21px;
-  letter-spacing: -0.4px;
+  font-size: 20px;
+  letter-spacing: -0.2px;
 }
 a {
   color: var(--link);
@@ -111,9 +109,9 @@ button:disabled {
   gap: 9px;
   padding: 0 12px;
   color: var(--green);
-  font-size: 25px;
-  font-weight: 700;
-  line-height: 1;
+  font:
+    700 25px/1 'DM Sans',
+    sans-serif;
   letter-spacing: -1.4px;
   text-decoration: none;
 }
@@ -124,7 +122,9 @@ button:disabled {
   border-radius: 9px 9px 9px 2px;
   background: var(--green);
   color: #fff;
-  font: 600 20px/27px var(--serif);
+  font:
+    600 20px/27px Fraunces,
+    serif;
   text-align: center;
 }
 .sidebar nav {
@@ -307,8 +307,9 @@ button:disabled {
 .eyebrow {
   margin-bottom: 10px;
   color: var(--muted);
-  font: 500 11px/1.4 var(--mono);
-  letter-spacing: 1px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
 }
 .subhead {
   margin-top: 8px;
@@ -536,7 +537,7 @@ button:disabled {
   height: 30px;
 }
 .stat-card strong {
-  font: 600 32px/1.2 var(--serif);
+  font: 600 32px/1.2 var(--sans);
   letter-spacing: -0.8px;
 }
 .stat-card strong span {
@@ -760,7 +761,7 @@ button:disabled {
 }
 .record-value strong {
   color: var(--ink);
-  font: 600 26px var(--serif);
+  font: 600 26px var(--sans);
 }
 .record-value .tag {
   margin-left: 6px;
