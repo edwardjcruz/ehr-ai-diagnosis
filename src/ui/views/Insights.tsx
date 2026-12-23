@@ -1,3 +1,4 @@
+import { ArrowUp, Info } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { api } from '../api';
 import { AiAnswer } from '../components/AiAnswer';
@@ -12,7 +13,7 @@ const EXAMPLES = [
   'What is my blood type?',
 ];
 
-function Ask() {
+function Ask({ enabled }: { enabled: boolean }) {
   const [question, setQuestion] = useState('');
   const [asked, setAsked] = useState('');
   const answer = useAction(api.ask);
@@ -25,41 +26,36 @@ function Ask() {
   }
 
   return (
-    <section className="ask-card ask-stack">
-      <div className="ask-row">
-        <div>
-          <span className="ask-star" aria-hidden="true">
-            ✦
-          </span>
-          <h2>Ask about your records</h2>
-          <p>Answers use only this patient’s records.</p>
-        </div>
-        <form
-          className="ask-input"
-          onSubmit={(event: FormEvent) => {
-            event.preventDefault();
-            submit(question);
-          }}
-        >
-          <input
-            aria-label="Ask about your records"
-            placeholder="Ask a question about your records…"
-            maxLength={500}
-            value={question}
-            onChange={(event) => setQuestion(event.target.value)}
-          />
-          <button aria-label="Send question" disabled={answer.busy || !question.trim()}>
-            ↑
-          </button>
-        </form>
-      </div>
+    <section className="panel ask">
+      <h2>Ask about your records</h2>
+      <p className="panel-copy">Answers use only this patient’s records.</p>
+      <form
+        className="ask-input"
+        onSubmit={(event: FormEvent) => {
+          event.preventDefault();
+          submit(question);
+        }}
+      >
+        <input
+          aria-label="Ask about your records"
+          placeholder="Ask a question about your records…"
+          maxLength={500}
+          value={question}
+          disabled={!enabled}
+          onChange={(event) => setQuestion(event.target.value)}
+        />
+        <button aria-label="Send question" disabled={!enabled || answer.busy || !question.trim()}>
+          <ArrowUp />
+        </button>
+      </form>
       <div className="examples">
         {EXAMPLES.map((example) => (
-          <button key={example} onClick={() => submit(example)} disabled={answer.busy}>
+          <button key={example} onClick={() => submit(example)} disabled={!enabled || answer.busy}>
             {example}
           </button>
         ))}
       </div>
+      {!enabled && <p className="notice">AI answers aren’t set up on this copy of the demo. Everything else works.</p>}
       {asked && (answer.busy || answer.data || answer.error) && <p className="asked">{asked}</p>}
       <AiAnswer busy={answer.busy} error={answer.error} answer={answer.data} />
     </section>
@@ -82,20 +78,17 @@ export function Insights({ aiEnabled }: { aiEnabled: boolean }) {
         </div>
       </div>
       <div className="ai-notice">
-        <span aria-hidden="true">✦</span>
+        <Info />
         <p>
           Havenchart helps you prepare for conversations with your clinician. It doesn’t diagnose, treat or replace
           medical advice. For urgent symptoms, call 911 or your local emergency number.
         </p>
       </div>
-      {!aiEnabled && (
-        <p className="notice">AI answers aren’t set up on this copy of the demo. Everything else works.</p>
-      )}
       {error && <ErrorState error={error} onRetry={reload} />}
       {!error && !data && <Loading />}
       {data && (
         <div className="insight-grid">
-          <article className="insight-card featured">
+          <article className="panel insight-card featured">
             <p className="eyebrow">LAB REVIEW</p>
             <h2>{reviewHeadline(data.lab_review)}</h2>
             {data.lab_review.outside_range.length > 0 && (
@@ -125,10 +118,7 @@ export function Insights({ aiEnabled }: { aiEnabled: boolean }) {
             )}
             <AiAnswer busy={summary.busy} error={summary.error} answer={summary.data} />
           </article>
-          <article className="insight-card">
-            <span className="record-icon yellow" aria-hidden="true">
-              ☼
-            </span>
+          <article className="panel insight-card">
             <p className="eyebrow">PREPARE FOR YOUR VISIT</p>
             <h2>Questions to bring to your next visit</h2>
             <p>AI can draft a short list from your recent results and visit notes.</p>
@@ -141,7 +131,7 @@ export function Insights({ aiEnabled }: { aiEnabled: boolean }) {
           </article>
         </div>
       )}
-      <Ask />
+      <Ask enabled={aiEnabled} />
     </>
   );
 }

@@ -64,6 +64,7 @@ These checks catch invented sources and numbers. They can't prove that the wordi
 
 - Record text is passed to the model as data, and the model is told not to follow instructions in it. It has no tools, and its output is limited to statements with sources.
 - The app gives no diagnosis or treatment advice. Notices about advice and urgent symptoms are fixed text.
+- To keep costs down, records are sent in a short format, and Claude caches them between questions about the same patient. Visitors who ask the same thing about a demo patient share one answer for up to a week.
 - Each visitor's address is limited to 20 AI requests an hour. A monthly cap (`AI_MONTHLY_BUDGET_USD`) reserves the highest possible cost before each call.
 
 ## Run it
@@ -122,7 +123,13 @@ cd e2e && npm install && npx playwright install chromium && npm test
 npm run ai-eval
 ```
 
-Set `AI_MODEL` to compare models. No results are published here yet.
+To compare models on cost and accuracy, name them. Then set `AI_MODEL` to the one you want:
+
+```sh
+npm run ai-eval -- claude-opus-5-6 claude-sonnet-5-6 claude-haiku-5-5
+```
+
+No results are published here yet.
 
 ## Deploy
 
@@ -150,6 +157,6 @@ Any host that runs a Docker image with PostgreSQL also works. Set the variables 
 
 ## Data
 
-Two patients come from [Synthea](https://github.com/synthetichealth/synthea), through the SMART Health IT sandbox. Maya Patel combines Synthea data with handwritten synthetic records. `tools/build_demo_data.py` builds the files, and the app shifts their dates so they look recent.
+Two patients come from [Synthea](https://github.com/synthetichealth/synthea), through the SMART Health IT sandbox. Maya Patel combines Synthea data with handwritten synthetic records. `tools/build_demo_data.py` builds the files, and the app shifts their dates each week so they look recent.
 
 The original static prototype (`index.html`, `styles.css`, `app.js`) stays at the root until the new app launches.

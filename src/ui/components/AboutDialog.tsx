@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 
 export function AboutDialog({ onClose }: { onClose: () => void }) {
@@ -10,7 +11,7 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
     <dialog ref={dialog} onClose={onClose} aria-labelledby="about-title">
       <form method="dialog">
         <button className="dialog-close" aria-label="Close">
-          ×
+          <X />
         </button>
         <p className="eyebrow">ABOUT</p>
         <h2 id="about-title">This is a portfolio demo</h2>

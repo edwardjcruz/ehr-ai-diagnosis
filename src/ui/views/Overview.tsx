@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { ArrowRight, CalendarDays, Check, Heart, HeartPulse, Plus, Sparkles, type LucideIcon } from 'lucide-react';
 import { api, type LabReview, type Vital } from '../api';
+import { CategoryIcon } from '../components/CategoryIcon';
 import { ErrorState, Loading } from '../components/States';
 import {
   categoryStyle,
@@ -13,7 +14,14 @@ import {
 } from '../format';
 import { useLoad } from '../hooks';
 
-function VitalCard({ vital, label, icon, tone }: { vital: Vital | null; label: string; icon: ReactNode; tone: string }) {
+interface VitalCardProps {
+  vital: Vital | null;
+  label: string;
+  icon: LucideIcon;
+  tone: string;
+}
+
+function VitalCard({ vital, label, icon: Icon, tone }: VitalCardProps) {
   const highest = Math.max(...(vital?.history ?? [0]));
   const lowest = Math.min(...(vital?.history ?? [0]));
   const height = (value: number) => 40 + (highest === lowest ? 30 : ((value - lowest) / (highest - lowest)) * 60);
@@ -21,8 +29,8 @@ function VitalCard({ vital, label, icon, tone }: { vital: Vital | null; label: s
   return (
     <article className="stat-card">
       <div className="stat-label">
-        <span className={`icon ${tone}`} aria-hidden="true">
-          {icon}
+        <span className={`icon ${tone}`}>
+          <Icon />
         </span>
         {label}
       </div>
@@ -39,7 +47,7 @@ function VitalCard({ vital, label, icon, tone }: { vital: Vital | null; label: s
             ))}
           </div>
           <a className="link-button" href={`#records/${vital.id}`}>
-            View trend →
+            View trend <ArrowRight />
           </a>
         </>
       ) : (
@@ -51,10 +59,10 @@ function VitalCard({ vital, label, icon, tone }: { vital: Vital | null; label: s
 
 function changeText(vital: Vital): string {
   if (vital.change === null) return `Recorded ${formatDate(vital.date)}`;
-  if (vital.change === 0) return 'Same as the previous reading';
-  const size = Math.abs(vital.change);
-  const part = vital.value_text.includes('/') ? 'Systolic is' : 'It is';
-  return `${part} ${size} ${vital.change < 0 ? 'lower' : 'higher'} than the previous reading`;
+  if (vital.change === 0) return 'Same as the last reading';
+  const direction = vital.change < 0 ? 'down' : 'up';
+  const text = `${direction} ${Math.abs(vital.change)} from the last reading`;
+  return vital.value_text.includes('/') ? `Systolic ${text}` : text[0]!.toUpperCase() + text.slice(1);
 }
 
 export function reviewHeadline(review: LabReview): string {
@@ -84,43 +92,43 @@ export function Overview({ onConnect }: { onConnect: () => void }) {
           <p className="subhead">Here’s a clear view of your records today.</p>
         </div>
         <button className="primary" onClick={onConnect}>
-          Connect a provider <span aria-hidden="true">→</span>
+          Connect a provider <ArrowRight />
         </button>
       </div>
 
       <div className="attention-card">
-        <div className="attention-icon" aria-hidden="true">
-          ✦
-        </div>
+        <span className="attention-icon">
+          <Sparkles />
+        </span>
         <div>
           <p className="eyebrow">LAB REVIEW</p>
           <h2>{reviewHeadline(review)}</h2>
           {review.outside_range.length > 0 && <p>Your care team can tell you what they mean for you.</p>}
         </div>
-        <a className="text-button" href="#insights">
-          View insights →
+        <a className="link-button" href="#insights">
+          View insights <ArrowRight />
         </a>
       </div>
 
       <div className="stat-grid">
-        <VitalCard vital={data.blood_pressure} label="Blood pressure" icon="♡" tone="lavender" />
-        <VitalCard vital={data.heart_rate} label="Heart rate" icon="◌" tone="peach" />
+        <VitalCard vital={data.blood_pressure} label="Blood pressure" icon={Heart} tone="purple" />
+        <VitalCard vital={data.heart_rate} label="Heart rate" icon={HeartPulse} tone="peach" />
         <article className="stat-card">
           <div className="stat-label">
-            <span className="icon yellow" aria-hidden="true">
-              ☼
+            <span className="icon yellow">
+              <CalendarDays />
             </span>
             Next appointment
           </div>
           {appointment ? (
             <>
-              <strong className="appointment">{formatDate(appointment.date, { year: false })}</strong>
+              <strong>{formatDate(appointment.date, { year: false })}</strong>
               <p>
                 {appointment.title}
                 {time && ` · ${time}`}
               </p>
               <a className="link-button" href={`#records/${appointment.id}`}>
-                View details →
+                View details <ArrowRight />
               </a>
             </>
           ) : (
@@ -137,24 +145,22 @@ export function Overview({ onConnect }: { onConnect: () => void }) {
               <h2>Recent activity</h2>
             </div>
             <a className="link-button" href="#records">
-              View all →
+              View all <ArrowRight />
             </a>
           </div>
           <div className="timeline">
             {data.recent.length === 0 && <p className="stat-empty">Nothing here yet.</p>}
             {data.recent.map((record) => {
-              const style = categoryStyle(record.category);
+              const { label } = categoryStyle(record.category);
               return (
                 <article key={record.id}>
-                  <span className={`timeline-dot ${style.color}`} aria-hidden="true">
-                    {style.icon}
-                  </span>
+                  <CategoryIcon category={record.category} />
                   <div>
                     <a className="row-link" href={`#records/${record.id}`}>
                       <b>{record.title}</b>
                     </a>
                     <p>
-                      {style.label} · {record.source}
+                      {label} · {record.source}
                       {isOutsideRange(record) && (
                         <>
                           {' '}
@@ -176,7 +182,7 @@ export function Overview({ onConnect }: { onConnect: () => void }) {
               <h2>Connected providers</h2>
             </div>
             <a className="link-button" href="#connections">
-              Manage →
+              Manage <ArrowRight />
             </a>
           </div>
           {data.connections.map((connection, index) => (
@@ -190,13 +196,13 @@ export function Overview({ onConnect }: { onConnect: () => void }) {
                   {connection.specialty} · {connection.is_demo ? 'Sample data' : 'Sandbox'}
                 </p>
               </div>
-              <span className="check" aria-hidden="true">
-                ✓
+              <span className="check">
+                <Check />
               </span>
             </div>
           ))}
           <button className="add-provider" onClick={onConnect}>
-            <span aria-hidden="true">+</span> Add another provider
+            <Plus /> Add another provider
           </button>
         </section>
       </div>

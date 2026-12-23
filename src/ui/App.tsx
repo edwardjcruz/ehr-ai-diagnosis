@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Check, ChevronsUpDown, CircleHelp, FileText, House, Menu, Plug, Sparkles, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, type Session } from './api';
 import { AboutDialog } from './components/AboutDialog';
+import { Brand } from './components/Brand';
 import { ConnectDialog } from './components/ConnectDialog';
 import { ErrorState, Loading } from './components/States';
 import { DemoBanner } from './DemoBanner';
@@ -14,10 +16,10 @@ import { Records } from './views/Records';
 import { Footer, Welcome } from './views/Welcome';
 
 const NAV = [
-  { view: 'overview', label: 'Overview', icon: '⌂' },
-  { view: 'records', label: 'Health records', icon: '▤' },
-  { view: 'connections', label: 'Connections', icon: '⌁' },
-  { view: 'insights', label: 'AI insights', icon: '✦' },
+  { view: 'overview', label: 'Overview', icon: House },
+  { view: 'records', label: 'Health records', icon: FileText },
+  { view: 'connections', label: 'Connections', icon: Plug },
+  { view: 'insights', label: 'AI insights', icon: Sparkles },
 ] as const;
 
 const CONNECTION_RESULTS: Record<string, string> = {
@@ -35,12 +37,31 @@ function takeConnectionResult(): string {
   return CONNECTION_RESULTS[result] ?? '';
 }
 
-function Profile({ session, onSwitch, onLeave }: { session: Session; onSwitch: (key: string) => void; onLeave: () => void }) {
+function Profile({
+  session,
+  onSwitch,
+  onLeave,
+}: {
+  session: Session;
+  onSwitch: (key: string) => void;
+  onLeave: () => void;
+}) {
   const [open, setOpen] = useState(false);
+  const area = useRef<HTMLDivElement>(null);
   const patient = session.patient!;
   const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOutside = (event: PointerEvent) => {
+      if (!area.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, [open]);
+
   return (
-    <div className="profile-area" onKeyDown={(event) => event.key === 'Escape' && close()}>
+    <div className="profile-area" ref={area} onKeyDown={(event) => event.key === 'Escape' && close()}>
       {open && (
         <div className="profile-menu">
           <p>Sample patients</p>
@@ -54,7 +75,7 @@ function Profile({ session, onSwitch, onLeave }: { session: Session; onSwitch: (
               }}
             >
               {demo.name}
-              {demo.key === patient.demo_key && <span aria-hidden="true"> ✓</span>}
+              {demo.key === patient.demo_key && <Check />}
             </button>
           ))}
           <hr />
@@ -69,7 +90,7 @@ function Profile({ session, onSwitch, onLeave }: { session: Session; onSwitch: (
           <strong>{patient.full_name}</strong>
           <small>{patient.demo_key ? 'Synthetic patient' : 'Sandbox patient'}</small>
         </span>
-        <b aria-hidden="true">⌄</b>
+        <ChevronsUpDown />
       </button>
     </div>
   );
@@ -96,13 +117,17 @@ function Shell({ session, route, onConnect, onAbout, onSwitch, onLeave, onDiscon
     return () => window.removeEventListener('keydown', close);
   }, [menuOpen]);
 
+  const title = NAV.find((item) => item.view === route.view)?.label;
+  useEffect(() => {
+    document.title = `${title} | Havenchart`;
+  }, [title]);
+
   const patient = session.patient!;
   return (
     <div className="app-shell">
       <aside id="sidebar" className={menuOpen ? 'sidebar open' : 'sidebar'}>
         <a className="brand" href="#overview" aria-label="Havenchart home">
-          <span className="brand-mark">h</span>
-          <span>havenchart</span>
+          <Brand />
         </a>
         <nav aria-label="Main navigation">
           {NAV.map((item) => (
@@ -114,7 +139,7 @@ function Shell({ session, route, onConnect, onAbout, onSwitch, onLeave, onDiscon
               href={`#${item.view}`}
               onClick={() => setMenuOpen(false)}
             >
-              <span aria-hidden="true">{item.icon}</span>
+              <item.icon />
               <span className="nav-label">{item.label}</span>
               {item.view === 'insights' && <i>Beta</i>}
             </a>
@@ -122,7 +147,7 @@ function Shell({ session, route, onConnect, onAbout, onSwitch, onLeave, onDiscon
         </nav>
         <div className="sidebar-bottom">
           <button className="nav-link" onClick={onAbout} aria-label="About this demo">
-            <span aria-hidden="true">?</span>
+            <CircleHelp />
             <span className="nav-label">About this demo</span>
           </button>
           <Profile session={session} onSwitch={onSwitch} onLeave={onLeave} />
@@ -139,9 +164,9 @@ function Shell({ session, route, onConnect, onAbout, onSwitch, onLeave, onDiscon
             aria-controls="sidebar"
             onClick={() => setMenuOpen(!menuOpen)}
           >
-            ☰
+            {menuOpen ? <X /> : <Menu />}
           </button>
-          <div className="secure-note">
+          <div className="viewing">
             Viewing <b>{patient.full_name}</b>, a synthetic {patient.demo_key ? '' : 'sandbox '}patient
           </div>
         </header>

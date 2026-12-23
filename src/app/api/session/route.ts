@@ -23,9 +23,7 @@ export const POST = route(async (context) => {
   const { patient: key = DEFAULT_DEMO_KEY } = await context.body();
   await ensureDemoPatients();
   const { rows } =
-    typeof key === 'string'
-      ? await db.query('select * from app.patient where demo_key = $1', [key])
-      : { rows: [] };
+    typeof key === 'string' ? await db.query('select * from app.patient where demo_key = $1', [key]) : { rows: [] };
   if (!rows[0]) throw new ApiError(400, 'That demo patient is not available.');
   const visitor = await context.getOrCreateVisitor();
   await db.query('update app.visitor set active_patient_id = $2 where id = $1', [visitor.id, rows[0].id]);

@@ -9,15 +9,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "migrate": "node scripts/migrate.mjs",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "format": "prettier --write src scripts tests",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "ai-eval": "tsx scripts/ai-eval.ts"
+    "ai-eval": "tsx --env-file-if-exists=.env scripts/ai-eval.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
     "@aws-amplifygen3/db-js": "^1.0.0",
     "htmlparser2": "^12.0.0",
+    "lucide-react": "^1.96.0",
     "next": "^16.5.3",
     "pg": "^8.23.1",
     "react": "^19.3.1",

@@ -21,7 +21,8 @@ export function AiAnswer({ busy, error, answer }: Props) {
     <div className="answer" aria-live="polite">
       {busy && (
         <p className="answer-busy">
-          <span className="spinner" aria-hidden="true" /> Reading the records. This can take up to a minute.
+          <span className="spinner" aria-hidden="true" />
+          Reading the records. This can take up to a minute.
         </p>
       )}
       {!busy && error && (

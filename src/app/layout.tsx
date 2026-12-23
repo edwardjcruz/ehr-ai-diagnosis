@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import './styles.css';
-import './additions.css';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Havenchart demo: your health records in one place',
+  title: 'Havenchart | Your health records in one place',
   description: 'A portfolio demo with synthetic data. Not for medical use.',
 };
 

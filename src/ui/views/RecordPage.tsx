@@ -1,3 +1,4 @@
+import { ArrowLeft } from 'lucide-react';
 import { api, type RecordDetail } from '../api';
 import { AiAnswer } from '../components/AiAnswer';
 import { Flag } from '../components/Flag';
@@ -97,7 +98,7 @@ export function RecordPage({ id, aiEnabled }: { id: string; aiEnabled: boolean }
   const { data: record, error, reload } = useLoad(() => api.record(id), id);
   const back = (
     <a className="back-link" href="#records">
-      ← All records
+      <ArrowLeft /> All records
     </a>
   );
   if (error) {

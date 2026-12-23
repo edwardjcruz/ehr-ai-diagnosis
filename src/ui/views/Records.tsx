@@ -1,8 +1,10 @@
+import { ArrowRight, ChevronRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api, type RecordItem } from '../api';
+import { CategoryIcon } from '../components/CategoryIcon';
 import { Flag } from '../components/Flag';
 import { Empty, ErrorState, Loading } from '../components/States';
-import { categoryStyle, formatDate } from '../format';
+import { formatDate } from '../format';
 import { useLoad } from '../hooks';
 
 const TABS = [
@@ -14,22 +16,24 @@ const TABS = [
 ];
 
 export function RecordRow({ record }: { record: RecordItem }) {
-  const style = categoryStyle(record.category);
   return (
     <div className="record-row">
-      <span className={`record-icon ${style.color}`} aria-hidden="true">
-        {style.icon}
-      </span>
+      <CategoryIcon category={record.category} />
       <div>
         <b>{record.title}</b>
         <p>
           {record.source} · {record.date ? formatDate(record.date) : 'No date'}
-          {record.category === 'medication' && record.status && ` · ${record.status}`}
+          {record.category === 'medication' && record.status && (
+            <>
+              {' · '}
+              <span className="capitalized">{record.status}</span>
+            </>
+          )}
         </p>
       </div>
       <Flag flag={record.flag} />
       <a className="row-action" href={`#records/${record.id}`} aria-label={`View ${record.title}`}>
-        View →
+        <ChevronRight />
       </a>
     </div>
   );
@@ -89,7 +93,7 @@ export function Records({ onConnect }: { onConnect: () => void }) {
           <p className="subhead">A unified, read-only view of the connected records.</p>
         </div>
         <button className="primary" onClick={onConnect}>
-          Connect a provider <span aria-hidden="true">→</span>
+          Connect a provider <ArrowRight />
         </button>
       </div>
       <div className="record-tabs" role="group" aria-label="Filter records">

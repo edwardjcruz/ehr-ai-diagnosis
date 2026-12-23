@@ -80,9 +80,7 @@ test('links each AI statement to its source and shows what is missing', async ()
     'GET /api/overview': { body: emptyOverview },
     'POST /api/ai/ask': {
       body: {
-        statements: [
-          { text: 'Your LDL was 134 mg/dL.', sources: [{ id: 'abc', title: 'LDL', date: '2026-12-20' }] },
-        ],
+        statements: [{ text: 'Your LDL was 134 mg/dL.', sources: [{ id: 'abc', title: 'LDL', date: '2026-12-20' }] }],
         notices: [{ kind: 'missing', text: 'Not everything was found.' }],
         records_used: 5,
         records_total: 5,

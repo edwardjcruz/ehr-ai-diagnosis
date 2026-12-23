@@ -1,3 +1,15 @@
+import {
+  CalendarDays,
+  CircleAlert,
+  FileText,
+  FlaskConical,
+  HeartPulse,
+  Pill,
+  ShieldAlert,
+  Stethoscope,
+  Syringe,
+  type LucideIcon,
+} from 'lucide-react';
 import type { RecordItem } from './api';
 
 /** Format a FHIR date, which can be "2026-08-02", "2026-08" or "2026", without a time zone shift. */
@@ -59,20 +71,19 @@ const FLAGS: Record<string, string> = {
 
 export const flagLabel = (flag: string) => FLAGS[flag] ?? '';
 
-export const isOutsideRange = (record: Pick<RecordItem, 'flag'>) =>
-  record.flag !== '' && record.flag !== 'normal';
+export const isOutsideRange = (record: Pick<RecordItem, 'flag'>) => record.flag !== '' && record.flag !== 'normal';
 
-const CATEGORIES: Record<string, { label: string; icon: string; color: string }> = {
-  lab: { label: 'Lab', icon: '⌁', color: 'teal' },
-  visit: { label: 'Visit', icon: '▤', color: 'blue' },
-  medication: { label: 'Medication', icon: '◈', color: 'purple' },
-  document: { label: 'Document', icon: '▤', color: 'yellow' },
-  condition: { label: 'Condition', icon: '◌', color: 'peach' },
-  allergy: { label: 'Allergy', icon: '◌', color: 'peach' },
-  immunization: { label: 'Immunization', icon: '◈', color: 'teal' },
-  vital: { label: 'Vital sign', icon: '♡', color: 'purple' },
-  appointment: { label: 'Appointment', icon: '☼', color: 'yellow' },
+const CATEGORIES: Record<string, { label: string; icon: LucideIcon; color: string }> = {
+  lab: { label: 'Lab', icon: FlaskConical, color: 'teal' },
+  visit: { label: 'Visit', icon: Stethoscope, color: 'blue' },
+  medication: { label: 'Medication', icon: Pill, color: 'purple' },
+  document: { label: 'Document', icon: FileText, color: 'yellow' },
+  condition: { label: 'Condition', icon: CircleAlert, color: 'peach' },
+  allergy: { label: 'Allergy', icon: ShieldAlert, color: 'peach' },
+  immunization: { label: 'Immunization', icon: Syringe, color: 'teal' },
+  vital: { label: 'Vital sign', icon: HeartPulse, color: 'purple' },
+  appointment: { label: 'Appointment', icon: CalendarDays, color: 'yellow' },
 };
 
 export const categoryStyle = (category: string) =>
-  CATEGORIES[category] ?? { label: 'Record', icon: '▤', color: 'blue' };
+  CATEGORIES[category] ?? { label: 'Record', icon: FileText, color: 'blue' };

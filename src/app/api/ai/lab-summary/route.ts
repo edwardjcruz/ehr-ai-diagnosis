@@ -28,8 +28,6 @@ export const POST = route(async (context) => {
   const patient = await aiPatient(context);
   const { record } = await context.body();
   if (record !== undefined && !isUuid(record)) throw new ApiError(400, 'Unknown record.');
-  const labs = record
-    ? await panelHistory(patient.id, record)
-    : await findRecords(db, patient.id, { where: LABS });
+  const labs = record ? await panelHistory(patient.id, record) : await findRecords(db, patient.id, { where: LABS });
   return aiJson('labs', patient, labs);
 });

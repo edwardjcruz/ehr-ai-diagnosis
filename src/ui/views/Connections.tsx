@@ -1,3 +1,4 @@
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { api, type Connection } from '../api';
 import { Notice } from '../components/Notice';
@@ -72,18 +73,16 @@ export function Connections({ onConnect, onDisconnected }: Props) {
           <p className="subhead">See where these records come from, and connect a sandbox.</p>
         </div>
         <button className="primary" onClick={onConnect}>
-          Connect a provider <span aria-hidden="true">→</span>
+          Connect a provider <ArrowRight />
         </button>
       </div>
       <section className="panel permission-panel">
-        <span className="shield" aria-hidden="true">
-          ⌑
-        </span>
+        <ShieldCheck />
         <div>
           <h2>Read-only access</h2>
           <p>
-            Havenchart asks sandboxes for read access only. Disconnecting deletes the access tokens and the records
-            you imported. Use synthetic patients only.
+            Havenchart asks sandboxes for read access only. Disconnecting deletes the access tokens and the records you
+            imported. Use synthetic patients only.
           </p>
         </div>
       </section>
@@ -99,15 +98,15 @@ export function Connections({ onConnect, onDisconnected }: Props) {
               <div>
                 <b>{connection.name}</b>
                 <p>
-                  {connection.specialty} ·{' '}
-                  {connection.is_demo ? 'Sample data included with the demo' : `Synced ${when(connection.last_synced_at)}`}
+                  {connection.specialty}
+                  {!connection.is_demo && ` · Synced ${when(connection.last_synced_at)}`}
                 </p>
               </div>
               {connection.is_demo ? (
-                <span className="connected">● Sample</span>
+                <span className="tag tag-normal">Sample data</span>
               ) : (
                 <>
-                  <span className="connected">● Connected</span>
+                  <span className="tag tag-normal">Connected</span>
                   <SandboxActions connection={connection} onSynced={reload} onDisconnected={onDisconnected} />
                 </>
               )}

@@ -17,3 +17,7 @@ playwright-report/
 .secrets/
 amplify.local.json
 .DS_Store
+
+# Written by `next dev`
+AGENTS.md
+CLAUDE.md

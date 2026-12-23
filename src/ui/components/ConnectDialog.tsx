@@ -1,3 +1,4 @@
+import { ArrowRight, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import { useAction, useLoad } from '../hooks';
@@ -23,17 +24,17 @@ export function ConnectDialog({ onClose }: { onClose: () => void }) {
     <dialog ref={dialog} onClose={onClose} aria-labelledby="connect-title">
       <form method="dialog">
         <button className="dialog-close" aria-label="Close">
-          ×
+          <X />
         </button>
         <p className="eyebrow">SANDBOX CONNECTION</p>
         <h2 id="connect-title">Connect a sandbox EHR</h2>
         <p className="dialog-copy">
-          You’ll go to the sandbox, sign in as a test user, choose a synthetic patient and approve read-only
-          access. Never enter real health information.
+          You’ll go to the sandbox, sign in as a test user, choose a synthetic patient and approve read-only access.
+          Never enter real health information.
         </p>
         <label htmlFor="provider-search">Provider</label>
         <div className="search">
-          <span aria-hidden="true">⌕</span>
+          <Search />
           <input
             id="provider-search"
             placeholder="Search providers"
@@ -57,9 +58,9 @@ export function ConnectDialog({ onClose }: { onClose: () => void }) {
               </span>
               <span>
                 <b>{provider.name}</b>
-                <small>{provider.available ? provider.description : 'Not set up in this demo yet'}</small>
+                <small>{provider.available ? provider.description : 'Not available in this demo'}</small>
               </span>
-              {provider.available && <em aria-hidden="true">→</em>}
+              {provider.available && <ArrowRight />}
             </button>
           ))}
           {providers.data && matches.length === 0 && <p className="dialog-copy">No provider matches that name.</p>}
@@ -69,7 +70,7 @@ export function ConnectDialog({ onClose }: { onClose: () => void }) {
             {(connect.error ?? providers.error)?.message}
           </p>
         )}
-        <p className="consent">⌑ You’ll review what is shared before connecting.</p>
+        <p className="consent">You’ll review what is shared before connecting.</p>
       </form>
     </dialog>
   );
