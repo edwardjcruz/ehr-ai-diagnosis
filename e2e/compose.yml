@@ -1,0 +1,15 @@
+# Adds a stand-in for the Claude API. Use it together with the main file:
+#   docker compose -f docker-compose.yml -f e2e/compose.yml up --build --detach
+services:
+  claude:
+    image: node:24-slim
+    command: node /stub-claude.mjs
+    volumes:
+      - ./e2e/stub-claude.mjs:/stub-claude.mjs:ro
+
+  web:
+    environment:
+      ANTHROPIC_API_KEY: stand-in
+      ANTHROPIC_BASE_URL: http://claude:9000
+    depends_on:
+      - claude

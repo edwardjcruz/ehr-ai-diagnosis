@@ -1,0 +1,8 @@
+.git
+.github
+.next
+.amplify
+**/node_modules
+docs
+.env
+.env.*

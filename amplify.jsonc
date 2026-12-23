@@ -1,0 +1,10 @@
+{
+  "name": "havenchart",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  // Creates the PostgreSQL database and applies migrations/ on each deployment.
+  "backend": {}
+}

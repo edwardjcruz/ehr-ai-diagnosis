@@ -1,0 +1,23 @@
+node_modules/
+*.tsbuildinfo
+next-env.d.ts
+
+# Builds
+.next/
+.amplify/
+
+# End-to-end tests
+test-results/
+playwright-report/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+.secrets/
+amplify.local.json
+.DS_Store
+
+# Written by `next dev`
+AGENTS.md
+CLAUDE.md

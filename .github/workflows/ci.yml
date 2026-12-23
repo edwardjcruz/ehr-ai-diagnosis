@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: havenchart
+          POSTGRES_PASSWORD: havenchart
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx prettier --check src scripts tests
+      - run: npm run typecheck
+      - run: npm test
+      - name: Build for Amplify
+        run: npx @aws-amplifygen3/adapter-nextjs
+
+  end-to-end:
+    runs-on: ubuntu-latest
+    env:
+      COMPOSE_FILE: docker-compose.yml:e2e/compose.yml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - name: Build and start the app with a stand-in for the Claude API
+        run: docker compose up --build --detach
+      - name: Wait for the app
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://localhost:3000/api/health; then exit 0; fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - name: Run the demo flow in a browser
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install chromium
+          npm test
+      - name: Show the app's log
+        if: failure()
+        run: docker compose logs web claude

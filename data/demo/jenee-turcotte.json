@@ -1,0 +1,4284 @@
+{
+ "key": "jenee-turcotte",
+ "anchor": "2021-08-20",
+ "patient": {
+  "resourceType": "Patient",
+  "id": "jenee-turcotte",
+  "name": [
+   {
+    "use": "official",
+    "given": [
+     "Jenee"
+    ],
+    "family": "Turcotte"
+   }
+  ],
+  "gender": "female",
+  "birthDate": "1979-12-30"
+ },
+ "connections": [
+  {
+   "name": "Lakeside Family Practice",
+   "specialty": "Primary care",
+   "resources": [
+    {
+     "resourceType": "Condition",
+     "id": "4a838d88-bed3-473e-91fc-24482fff2ce5",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "resolved"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "444814009",
+        "display": "Viral sinusitis (disorder)"
+       }
+      ],
+      "text": "Viral sinusitis (disorder)"
+     },
+     "onsetDateTime": "2013-01-19T04:10:15+00:00",
+     "abatementDateTime": "2013-02-09T04:10:15+00:00",
+     "recordedDate": "2013-01-19T04:10:15+00:00",
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "fe653f06-3884-44d1-855d-b9418972fa66",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "39156-5",
+        "display": "Body Mass Index"
+       }
+      ],
+      "text": "Body Mass Index"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 30.3,
+      "unit": "kg/m2",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg/m2"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "9c4c469e-eb49-4832-8dbb-868fae70e8ba",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Body Weight"
+       }
+      ],
+      "text": "Body Weight"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 85.1,
+      "unit": "kg",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "ca5dd4c2-3a57-4d56-a54f-8bafb6dbd335",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Body Weight"
+       }
+      ],
+      "text": "Body Weight"
+     },
+     "effectiveDateTime": "2012-01-02T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 81.7,
+      "unit": "kg",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "29f38224-eeed-452f-90a8-2d9fb508ad57",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8302-2",
+        "display": "Body Height"
+       }
+      ],
+      "text": "Body Height"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 167.5,
+      "unit": "cm",
+      "system": "http://unitsofmeasure.org",
+      "code": "cm"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "35d89b59-3526-4111-a26c-8865ef04a13d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "survey",
+         "display": "survey"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "72166-2",
+        "display": "Tobacco smoking status NHIS"
+       }
+      ],
+      "text": "Tobacco smoking status NHIS"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "8517006",
+        "display": "Former smoker"
+       }
+      ],
+      "text": "Former smoker"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "8cb5e8d3-fd27-4d8d-8caa-06ef37f665dd",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "698314001",
+         "display": "Consultation for treatment"
+        }
+       ],
+       "text": "Consultation for treatment"
+      }
+     ],
+     "period": {
+      "start": "2013-04-04T04:10:15+00:00",
+      "end": "2013-04-04T04:25:15+00:00"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "3b1b5c71-7673-4d9b-802e-f92171b80763",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "39156-5",
+        "display": "Body Mass Index"
+       }
+      ],
+      "text": "Body Mass Index"
+     },
+     "effectiveDateTime": "2018-05-07T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 30.3,
+      "unit": "kg/m2",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg/m2"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Condition",
+     "id": "cc4b7821-e767-485f-a4e4-c207763d1731",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "active"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "162864005",
+        "display": "Body mass index 30+ - obesity (finding)"
+       }
+      ],
+      "text": "Body mass index 30+ - obesity (finding)"
+     },
+     "onsetDateTime": "2015-05-04T04:10:15+00:00",
+     "recordedDate": "2015-05-04T04:10:15+00:00",
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Condition",
+     "id": "0421c375-f30c-4bee-8010-3e5919a274db",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "resolved"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "195662009",
+        "display": "Acute viral pharyngitis (disorder)"
+       }
+      ],
+      "text": "Acute viral pharyngitis (disorder)"
+     },
+     "onsetDateTime": "2012-04-25T04:10:15+00:00",
+     "abatementDateTime": "2012-05-03T04:10:15+00:00",
+     "recordedDate": "2012-04-25T04:10:15+00:00",
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "e272050e-2cf4-43df-b94c-bab1de0942ca",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "52",
+        "display": "Hep A, adult"
+       }
+      ],
+      "text": "Hep A, adult"
+     },
+     "occurrenceDateTime": "2020-05-11T04:10:15+00:00",
+     "patient": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "cb975d29-a268-4435-ac05-74fe69eac707",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "57698-3",
+        "display": "Lipid Panel"
+       }
+      ],
+      "text": "Lipid Panel"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "result": [
+      {
+       "reference": "Observation/123b91b0-7132-49c2-91bb-538384c6b6c4",
+       "display": "Total Cholesterol"
+      },
+      {
+       "reference": "Observation/63d9c4bc-c5af-4b59-a7e1-94ee34d15dcf",
+       "display": "Triglycerides"
+      },
+      {
+       "reference": "Observation/9775b30f-45d4-45d9-8292-0d26cce42026",
+       "display": "Low Density Lipoprotein Cholesterol"
+      },
+      {
+       "reference": "Observation/f3cbe636-ea85-4214-b0bb-c6463e608e82",
+       "display": "High Density Lipoprotein Cholesterol"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "63d9c4bc-c5af-4b59-a7e1-94ee34d15dcf",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2571-8",
+        "display": "Triglycerides"
+       }
+      ],
+      "text": "Triglycerides"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 132.4,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "4b6eff2d-1345-4a3e-a1cc-5262e25d4bb3",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "33914-3",
+        "display": "Estimated Glomerular Filtration Rate"
+       }
+      ],
+      "text": "Estimated Glomerular Filtration Rate"
+     },
+     "effectiveDateTime": "2018-05-07T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 131.3,
+      "unit": "mL/min/{1.73_m2}",
+      "system": "http://unitsofmeasure.org",
+      "code": "mL/min/{1.73_m2}"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "d2950d49-f352-43fc-a897-d52c6385bdee",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "140",
+        "display": "Influenza, seasonal, injectable, preservative free"
+       }
+      ],
+      "text": "Influenza, seasonal, injectable, preservative free"
+     },
+     "occurrenceDateTime": "2012-01-02T04:10:15+00:00",
+     "patient": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "63f34522-47c7-4bcc-9ee0-bf893cd0f045",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "survey",
+         "display": "survey"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "72166-2",
+        "display": "Tobacco smoking status NHIS"
+       }
+      ],
+      "text": "Tobacco smoking status NHIS"
+     },
+     "effectiveDateTime": "2012-01-02T04:10:15+00:00",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "8517006",
+        "display": "Former smoker"
+       }
+      ],
+      "text": "Former smoker"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "3a45cf90-381e-4544-b239-9d3dc828abec",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185345009",
+         "display": "Encounter for symptom"
+        }
+       ],
+       "text": "Encounter for symptom"
+      }
+     ],
+     "period": {
+      "start": "2013-01-19T04:10:15+00:00",
+      "end": "2013-01-19T04:25:15+00:00"
+     },
+     "reasonCode": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "444814009",
+         "display": "Viral sinusitis (disorder)"
+        }
+       ]
+      }
+     ],
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "3e327d16-3c56-4191-966f-4034f4806b27",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "698314001",
+         "display": "Consultation for treatment"
+        }
+       ],
+       "text": "Consultation for treatment"
+      }
+     ],
+     "period": {
+      "start": "2015-03-29T04:10:15+00:00",
+      "end": "2015-03-29T04:25:15+00:00"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "b74e7d95-7815-4f4b-a936-243c3b9d721a",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Body Weight"
+       }
+      ],
+      "text": "Body Weight"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 85.1,
+      "unit": "kg",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "2fa4a96b-86e6-4db4-8bfa-81e411e5a5a9",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8302-2",
+        "display": "Body Height"
+       }
+      ],
+      "text": "Body Height"
+     },
+     "effectiveDateTime": "2018-05-07T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 167.5,
+      "unit": "cm",
+      "system": "http://unitsofmeasure.org",
+      "code": "cm"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "7ead9ff9-4507-43e1-84be-9478d48d4deb",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "140",
+        "display": "Influenza, seasonal, injectable, preservative free"
+       }
+      ],
+      "text": "Influenza, seasonal, injectable, preservative free"
+     },
+     "occurrenceDateTime": "2012-04-30T04:10:15+00:00",
+     "patient": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "10d64e98-ae3a-482b-a54b-91ee3df00947",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "survey",
+         "display": "survey"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "72166-2",
+        "display": "Tobacco smoking status NHIS"
+       }
+      ],
+      "text": "Tobacco smoking status NHIS"
+     },
+     "effectiveDateTime": "2012-04-30T04:10:15+00:00",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "8517006",
+        "display": "Former smoker"
+       }
+      ],
+      "text": "Former smoker"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "123b91b0-7132-49c2-91bb-538384c6b6c4",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2093-3",
+        "display": "Total Cholesterol"
+       }
+      ],
+      "text": "Total Cholesterol"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 181.8,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "41eef083-d9ad-46de-9758-3b93a1844d5a",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "55284-4",
+        "display": "Blood Pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "effectiveDateTime": "2012-04-30T04:10:15+00:00",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic Blood Pressure"
+         }
+        ],
+        "text": "Diastolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 107.0,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic Blood Pressure"
+         }
+        ],
+        "text": "Systolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 151.3,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ],
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "5ed877ce-a6cd-42eb-8179-05a822c57f84",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "55284-4",
+        "display": "Blood Pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "effectiveDateTime": "2018-05-07T04:10:15+00:00",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic Blood Pressure"
+         }
+        ],
+        "text": "Diastolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 116.1,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic Blood Pressure"
+         }
+        ],
+        "text": "Systolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 159.3,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ],
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "b6eebd99-3464-4acf-a7df-b064c92265cd",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "113",
+        "display": "Td (adult) preservative free"
+       }
+      ],
+      "text": "Td (adult) preservative free"
+     },
+     "occurrenceDateTime": "2012-01-02T04:10:15+00:00",
+     "patient": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "ec80b1bb-e2d8-4731-a395-38f536a900ea",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "55284-4",
+        "display": "Blood Pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "effectiveDateTime": "2012-01-02T04:10:15+00:00",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic Blood Pressure"
+         }
+        ],
+        "text": "Diastolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 103.9,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic Blood Pressure"
+         }
+        ],
+        "text": "Systolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 184.0,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ],
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "6b5cb182-b854-4871-8b40-bcc3d16d8d07",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "39156-5",
+        "display": "Body Mass Index"
+       }
+      ],
+      "text": "Body Mass Index"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 30.3,
+      "unit": "kg/m2",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg/m2"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "9775b30f-45d4-45d9-8292-0d26cce42026",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "18262-6",
+        "display": "Low Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "Low Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 81.1,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "6472f8d8-680c-4204-9d43-db9480b69179",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "survey",
+         "display": "survey"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "72166-2",
+        "display": "Tobacco smoking status NHIS"
+       }
+      ],
+      "text": "Tobacco smoking status NHIS"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "8517006",
+        "display": "Former smoker"
+       }
+      ],
+      "text": "Former smoker"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "284b12fe-7a26-4e37-94dc-41305bf0fd3d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "140",
+        "display": "Influenza, seasonal, injectable, preservative free"
+       }
+      ],
+      "text": "Influenza, seasonal, injectable, preservative free"
+     },
+     "occurrenceDateTime": "2020-05-11T04:10:15+00:00",
+     "patient": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "2fd87882-f651-4fd4-9979-61c0d1dfef7c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "39156-5",
+        "display": "Body Mass Index"
+       }
+      ],
+      "text": "Body Mass Index"
+     },
+     "effectiveDateTime": "2012-01-02T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 29.1,
+      "unit": "kg/m2",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg/m2"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "53d1fbe3-d80e-4e5f-865c-1a41162c06ac",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "140",
+        "display": "Influenza, seasonal, injectable, preservative free"
+       }
+      ],
+      "text": "Influenza, seasonal, injectable, preservative free"
+     },
+     "occurrenceDateTime": "2015-05-04T04:10:15+00:00",
+     "patient": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cfef53e3-12ba-4259-a9bb-c9768a413c38",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "55284-4",
+        "display": "Blood Pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic Blood Pressure"
+         }
+        ],
+        "text": "Diastolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 110.8,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic Blood Pressure"
+         }
+        ],
+        "text": "Systolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 174.8,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ],
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "f3cbe636-ea85-4214-b0bb-c6463e608e82",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2085-9",
+        "display": "High Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "High Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 74.3,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "5145bb3d-d085-418f-90c1-7630f7225813",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "33914-3",
+        "display": "Estimated Glomerular Filtration Rate"
+       }
+      ],
+      "text": "Estimated Glomerular Filtration Rate"
+     },
+     "effectiveDateTime": "2012-04-30T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 56.8,
+      "unit": "mL/min/{1.73_m2}",
+      "system": "http://unitsofmeasure.org",
+      "code": "mL/min/{1.73_m2}"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "d996185c-c4fe-4458-bf73-980023df5757",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "57698-3",
+        "display": "Lipid Panel"
+       }
+      ],
+      "text": "Lipid Panel"
+     },
+     "effectiveDateTime": "2012-01-02T04:10:15+00:00",
+     "result": [
+      {
+       "reference": "Observation/ec75876f-08c6-41ee-8c12-90be6e0c02d1",
+       "display": "Total Cholesterol"
+      },
+      {
+       "reference": "Observation/e5345428-d1c5-4ad5-8ec2-fbc72df0c769",
+       "display": "Triglycerides"
+      },
+      {
+       "reference": "Observation/743643bb-bbaa-4e66-b3a8-bd5581ecca8e",
+       "display": "Low Density Lipoprotein Cholesterol"
+      },
+      {
+       "reference": "Observation/eeacf557-d61c-4565-bc01-e6da7a0c74b7",
+       "display": "High Density Lipoprotein Cholesterol"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "eeacf557-d61c-4565-bc01-e6da7a0c74b7",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2085-9",
+        "display": "High Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "High Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2012-01-02T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 68.2,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "743643bb-bbaa-4e66-b3a8-bd5581ecca8e",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "18262-6",
+        "display": "Low Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "Low Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2012-01-02T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 101.5,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "e5345428-d1c5-4ad5-8ec2-fbc72df0c769",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2571-8",
+        "display": "Triglycerides"
+       }
+      ],
+      "text": "Triglycerides"
+     },
+     "effectiveDateTime": "2012-01-02T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 135.2,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "ec75876f-08c6-41ee-8c12-90be6e0c02d1",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2093-3",
+        "display": "Total Cholesterol"
+       }
+      ],
+      "text": "Total Cholesterol"
+     },
+     "effectiveDateTime": "2012-01-02T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 196.8,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cfdabe5f-4e86-4df1-bae7-2eb5f1c94c4f",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8302-2",
+        "display": "Body Height"
+       }
+      ],
+      "text": "Body Height"
+     },
+     "effectiveDateTime": "2012-04-30T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 167.5,
+      "unit": "cm",
+      "system": "http://unitsofmeasure.org",
+      "code": "cm"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "3d67211b-9049-4863-9065-6796f73fc160",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "IMP"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "305408004",
+         "display": "Admission to surgical department"
+        }
+       ],
+       "text": "Admission to surgical department"
+      }
+     ],
+     "period": {
+      "start": "2015-04-05T04:10:15+00:00",
+      "end": "2015-04-06T06:10:15+00:00"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "MedicationRequest",
+     "id": "8a204d0f-fd83-49cf-97b3-eade8bec137c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "316049",
+        "display": "Hydrochlorothiazide 25 MG"
+       }
+      ],
+      "text": "Hydrochlorothiazide 25 MG"
+     },
+     "authoredOn": "1998-08-10T04:10:15+00:00",
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Condition",
+     "id": "65df57e5-2a52-44b0-8e77-32922bd45de0",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "active"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "38341003",
+        "display": "Hypertension"
+       }
+      ],
+      "text": "Hypertension"
+     },
+     "onsetDateTime": "1998-08-10T04:10:15+00:00",
+     "recordedDate": "1998-08-10T04:10:15+00:00",
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "2bb8338a-f790-4058-9332-a2b8fb35490f",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Body Weight"
+       }
+      ],
+      "text": "Body Weight"
+     },
+     "effectiveDateTime": "2012-04-30T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 82.8,
+      "unit": "kg",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "0fa7e7ba-d977-41ba-8b04-76fa2f40869e",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "57698-3",
+        "display": "Lipid Panel"
+       }
+      ],
+      "text": "Lipid Panel"
+     },
+     "effectiveDateTime": "2018-05-07T04:10:15+00:00",
+     "result": [
+      {
+       "reference": "Observation/e027e933-48c6-4d45-8691-f676e1301138",
+       "display": "Total Cholesterol"
+      },
+      {
+       "reference": "Observation/a864e671-9391-48a4-8449-69c3741e766c",
+       "display": "Triglycerides"
+      },
+      {
+       "reference": "Observation/c3a760a0-0135-46ce-8cc9-e96a3c313145",
+       "display": "Low Density Lipoprotein Cholesterol"
+      },
+      {
+       "reference": "Observation/6a6889f3-28ad-49ee-967a-8c1ef8eab630",
+       "display": "High Density Lipoprotein Cholesterol"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "6a6889f3-28ad-49ee-967a-8c1ef8eab630",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2085-9",
+        "display": "High Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "High Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2018-05-07T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 67.9,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "a864e671-9391-48a4-8449-69c3741e766c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2571-8",
+        "display": "Triglycerides"
+       }
+      ],
+      "text": "Triglycerides"
+     },
+     "effectiveDateTime": "2018-05-07T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 105.5,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "e027e933-48c6-4d45-8691-f676e1301138",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2093-3",
+        "display": "Total Cholesterol"
+       }
+      ],
+      "text": "Total Cholesterol"
+     },
+     "effectiveDateTime": "2018-05-07T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 191.4,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "c3a760a0-0135-46ce-8cc9-e96a3c313145",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "18262-6",
+        "display": "Low Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "Low Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2018-05-07T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 102.3,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "1ae6b90c-e61e-48b5-b9e3-8bbe4f6b0884",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "58410-2",
+        "display": "Complete blood count (hemogram) panel - Blood by Automated count"
+       }
+      ],
+      "text": "Complete blood count (hemogram) panel - Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "result": [
+      {
+       "reference": "Observation/5851b806-fd13-48c2-94cc-33d334354a13",
+       "display": "Leukocytes [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/7c36d844-3e1c-4a91-a770-9eed0c84cc82",
+       "display": "Erythrocytes [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/e347995b-dd77-42df-90d4-b17a07db96b6",
+       "display": "Hemoglobin [Mass/volume] in Blood"
+      },
+      {
+       "reference": "Observation/8180409f-acaf-4c7c-ae86-048afa50911d",
+       "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+      },
+      {
+       "reference": "Observation/2b510983-3612-46da-946a-3e2d08af31ce",
+       "display": "MCV [Entitic volume] by Automated count"
+      },
+      {
+       "reference": "Observation/50a7d749-1041-49e8-b0a5-d2dd459f5960",
+       "display": "MCH [Entitic mass] by Automated count"
+      },
+      {
+       "reference": "Observation/49585cc3-9f82-4a51-9f5a-94e6cdb1e9d3",
+       "display": "MCHC [Mass/volume] by Automated count"
+      },
+      {
+       "reference": "Observation/a988417d-1e05-4b18-95df-eec34982dba4",
+       "display": "Erythrocyte distribution width [Entitic volume] by Automated count"
+      },
+      {
+       "reference": "Observation/d23929f6-91a7-479a-b0c2-0a88254518e0",
+       "display": "Platelets [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/109460af-d520-4a09-bc7b-260877138437",
+       "display": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/bd5f62a8-b406-46f5-a9f3-cff2a187d06e",
+       "display": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "109460af-d520-4a09-bc7b-260877138437",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "32207-3",
+        "display": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 273.5,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "d23929f6-91a7-479a-b0c2-0a88254518e0",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "777-3",
+        "display": "Platelets [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelets [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 438.7,
+      "unit": "10*3/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*3/uL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "a988417d-1e05-4b18-95df-eec34982dba4",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "21000-5",
+        "display": "Erythrocyte distribution width [Entitic volume] by Automated count"
+       }
+      ],
+      "text": "Erythrocyte distribution width [Entitic volume] by Automated count"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 40.1,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "49585cc3-9f82-4a51-9f5a-94e6cdb1e9d3",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "786-4",
+        "display": "MCHC [Mass/volume] by Automated count"
+       }
+      ],
+      "text": "MCHC [Mass/volume] by Automated count"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 33.0,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "50a7d749-1041-49e8-b0a5-d2dd459f5960",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "785-6",
+        "display": "MCH [Entitic mass] by Automated count"
+       }
+      ],
+      "text": "MCH [Entitic mass] by Automated count"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 31.7,
+      "unit": "pg",
+      "system": "http://unitsofmeasure.org",
+      "code": "pg"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "2b510983-3612-46da-946a-3e2d08af31ce",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "787-2",
+        "display": "MCV [Entitic volume] by Automated count"
+       }
+      ],
+      "text": "MCV [Entitic volume] by Automated count"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 89.5,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "8180409f-acaf-4c7c-ae86-048afa50911d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "4544-3",
+        "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+       }
+      ],
+      "text": "Hematocrit [Volume Fraction] of Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 42.9,
+      "unit": "%",
+      "system": "http://unitsofmeasure.org",
+      "code": "%"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "e347995b-dd77-42df-90d4-b17a07db96b6",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "718-7",
+        "display": "Hemoglobin [Mass/volume] in Blood"
+       }
+      ],
+      "text": "Hemoglobin [Mass/volume] in Blood"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 16.5,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "7c36d844-3e1c-4a91-a770-9eed0c84cc82",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "789-8",
+        "display": "Erythrocytes [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Erythrocytes [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 5.0,
+      "unit": "10*6/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*6/uL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "5851b806-fd13-48c2-94cc-33d334354a13",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "6690-2",
+        "display": "Leukocytes [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Leukocytes [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 6.9,
+      "unit": "10*3/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*3/uL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "cd7a215b-1400-4062-9753-3d0fbe1b96b9",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "698314001",
+         "display": "Consultation for treatment"
+        }
+       ],
+       "text": "Consultation for treatment"
+      }
+     ],
+     "period": {
+      "start": "2012-04-09T04:10:15+00:00",
+      "end": "2012-04-09T04:25:15+00:00"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "170b156f-4122-4c5f-aa6c-810d788829c7",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "survey",
+         "display": "survey"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "72166-2",
+        "display": "Tobacco smoking status NHIS"
+       }
+      ],
+      "text": "Tobacco smoking status NHIS"
+     },
+     "effectiveDateTime": "2018-05-07T04:10:15+00:00",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "8517006",
+        "display": "Former smoker"
+       }
+      ],
+      "text": "Former smoker"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "20d6550f-c0f6-4921-99c3-b7c20348cd5d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8302-2",
+        "display": "Body Height"
+       }
+      ],
+      "text": "Body Height"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 167.5,
+      "unit": "cm",
+      "system": "http://unitsofmeasure.org",
+      "code": "cm"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "946c82a6-b74b-4dd1-93c7-fd08b972f73d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8302-2",
+        "display": "Body Height"
+       }
+      ],
+      "text": "Body Height"
+     },
+     "effectiveDateTime": "2012-01-02T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 167.5,
+      "unit": "cm",
+      "system": "http://unitsofmeasure.org",
+      "code": "cm"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cfd4b683-91ad-49f4-8232-7145d19c0297",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8331-1",
+        "display": "Oral temperature"
+       }
+      ],
+      "text": "Oral temperature"
+     },
+     "effectiveDateTime": "2012-04-25T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 37.1,
+      "unit": "Cel",
+      "system": "http://unitsofmeasure.org",
+      "code": "Cel"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "6eeaaa63-3c6c-44c4-bb52-3f30d9482bfd",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185345009",
+         "display": "Encounter for symptom"
+        }
+       ],
+       "text": "Encounter for symptom"
+      }
+     ],
+     "period": {
+      "start": "2012-04-25T04:10:15+00:00",
+      "end": "2012-04-25T04:25:15+00:00"
+     },
+     "reasonCode": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "195662009",
+         "display": "Acute viral pharyngitis (disorder)"
+        }
+       ]
+      }
+     ],
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "9cc67be6-353f-4dcc-a539-ead80762a88d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "140",
+        "display": "Influenza, seasonal, injectable, preservative free"
+       }
+      ],
+      "text": "Influenza, seasonal, injectable, preservative free"
+     },
+     "occurrenceDateTime": "2018-05-07T04:10:15+00:00",
+     "patient": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "90096102-a339-4085-a553-e786a446e69a",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "55284-4",
+        "display": "Blood Pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic Blood Pressure"
+         }
+        ],
+        "text": "Diastolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 99.0,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic Blood Pressure"
+         }
+        ],
+        "text": "Systolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 172.9,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ],
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "8ba06a36-fc06-4a0f-b578-57d6b2aae280",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "33914-3",
+        "display": "Estimated Glomerular Filtration Rate"
+       }
+      ],
+      "text": "Estimated Glomerular Filtration Rate"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 85.5,
+      "unit": "mL/min/{1.73_m2}",
+      "system": "http://unitsofmeasure.org",
+      "code": "mL/min/{1.73_m2}"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "46d9a001-5ee8-4c83-aad4-3b74f04e722c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "39156-5",
+        "display": "Body Mass Index"
+       }
+      ],
+      "text": "Body Mass Index"
+     },
+     "effectiveDateTime": "2012-04-30T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 29.5,
+      "unit": "kg/m2",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg/m2"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "e9f773a3-baa5-4423-ae23-d714bd7b3e2c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "33914-3",
+        "display": "Estimated Glomerular Filtration Rate"
+       }
+      ],
+      "text": "Estimated Glomerular Filtration Rate"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 125.6,
+      "unit": "mL/min/{1.73_m2}",
+      "system": "http://unitsofmeasure.org",
+      "code": "mL/min/{1.73_m2}"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "bd5f62a8-b406-46f5-a9f3-cff2a187d06e",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "32623-1",
+        "display": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-05-11T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 10.7,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "d7a35d4d-ae82-4a1f-9c3a-4e6c7aeed574",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185349003",
+         "display": "Encounter for check up (procedure)"
+        }
+       ],
+       "text": "Encounter for check up (procedure)"
+      }
+     ],
+     "period": {
+      "start": "2020-05-11T04:10:15+00:00",
+      "end": "2020-05-11T04:40:15+00:00"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "72906164-f12a-4046-b403-f9cd9139ee33",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "308335008",
+         "display": "Patient encounter procedure"
+        }
+       ],
+       "text": "Patient encounter procedure"
+      }
+     ],
+     "period": {
+      "start": "2018-04-09T04:10:15+00:00",
+      "end": "2018-04-09T05:08:15+00:00"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "b7206d9e-cb83-4f9b-ae34-85ff38a05aab",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "308335008",
+         "display": "Patient encounter procedure"
+        }
+       ],
+       "text": "Patient encounter procedure"
+      }
+     ],
+     "period": {
+      "start": "2013-04-07T04:10:15+00:00",
+      "end": "2013-04-07T05:32:15+00:00"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "a723552d-af40-476d-9cde-73096b4e5c28",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "58410-2",
+        "display": "Complete blood count (hemogram) panel - Blood by Automated count"
+       }
+      ],
+      "text": "Complete blood count (hemogram) panel - Blood by Automated count"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "result": [
+      {
+       "reference": "Observation/55f9beba-f17c-4a8d-b59e-b92da0a7a869",
+       "display": "Leukocytes [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/2402456a-9a0d-49ef-b46f-358a655ac549",
+       "display": "Erythrocytes [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/9330d7e6-280f-44ae-87fc-2e667ab37e5a",
+       "display": "Hemoglobin [Mass/volume] in Blood"
+      },
+      {
+       "reference": "Observation/18f4a638-03af-4751-90b1-d8c5b7e9b905",
+       "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+      },
+      {
+       "reference": "Observation/5f9dc26a-f38c-41bb-9e71-6f0da66522a1",
+       "display": "MCV [Entitic volume] by Automated count"
+      },
+      {
+       "reference": "Observation/68abf32b-9c4c-43fd-8a78-f44109346fa7",
+       "display": "MCH [Entitic mass] by Automated count"
+      },
+      {
+       "reference": "Observation/29734bea-213f-4e75-8721-288a511b94f7",
+       "display": "MCHC [Mass/volume] by Automated count"
+      },
+      {
+       "reference": "Observation/b635815d-f7cf-43ae-9ffe-6d7c62dd5536",
+       "display": "Erythrocyte distribution width [Entitic volume] by Automated count"
+      },
+      {
+       "reference": "Observation/192fe867-c089-404c-9920-30a71c47f79f",
+       "display": "Platelets [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/9212c395-a27b-4d08-9e8d-7b826badc4fa",
+       "display": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/ec5d5e72-b554-4976-b453-987c01c30f9a",
+       "display": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "ec5d5e72-b554-4976-b453-987c01c30f9a",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "32623-1",
+        "display": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 11.3,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "9212c395-a27b-4d08-9e8d-7b826badc4fa",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "32207-3",
+        "display": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 218.1,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "192fe867-c089-404c-9920-30a71c47f79f",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "777-3",
+        "display": "Platelets [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelets [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 207.7,
+      "unit": "10*3/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*3/uL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "b635815d-f7cf-43ae-9ffe-6d7c62dd5536",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "21000-5",
+        "display": "Erythrocyte distribution width [Entitic volume] by Automated count"
+       }
+      ],
+      "text": "Erythrocyte distribution width [Entitic volume] by Automated count"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 45.1,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "29734bea-213f-4e75-8721-288a511b94f7",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "786-4",
+        "display": "MCHC [Mass/volume] by Automated count"
+       }
+      ],
+      "text": "MCHC [Mass/volume] by Automated count"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 34.9,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "68abf32b-9c4c-43fd-8a78-f44109346fa7",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "785-6",
+        "display": "MCH [Entitic mass] by Automated count"
+       }
+      ],
+      "text": "MCH [Entitic mass] by Automated count"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 29.3,
+      "unit": "pg",
+      "system": "http://unitsofmeasure.org",
+      "code": "pg"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "5f9dc26a-f38c-41bb-9e71-6f0da66522a1",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "787-2",
+        "display": "MCV [Entitic volume] by Automated count"
+       }
+      ],
+      "text": "MCV [Entitic volume] by Automated count"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 92.9,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "18f4a638-03af-4751-90b1-d8c5b7e9b905",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "4544-3",
+        "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+       }
+      ],
+      "text": "Hematocrit [Volume Fraction] of Blood by Automated count"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 37.0,
+      "unit": "%",
+      "system": "http://unitsofmeasure.org",
+      "code": "%"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "9330d7e6-280f-44ae-87fc-2e667ab37e5a",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "718-7",
+        "display": "Hemoglobin [Mass/volume] in Blood"
+       }
+      ],
+      "text": "Hemoglobin [Mass/volume] in Blood"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 14.9,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "2402456a-9a0d-49ef-b46f-358a655ac549",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "789-8",
+        "display": "Erythrocytes [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Erythrocytes [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 4.4,
+      "unit": "10*6/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*6/uL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "55f9beba-f17c-4a8d-b59e-b92da0a7a869",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "6690-2",
+        "display": "Leukocytes [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Leukocytes [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2015-05-04T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 8.2,
+      "unit": "10*3/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*3/uL"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "03b41e05-0b35-452e-bcbe-8f869ea022d0",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185349003",
+         "display": "Encounter for check up (procedure)"
+        }
+       ],
+       "text": "Encounter for check up (procedure)"
+      }
+     ],
+     "period": {
+      "start": "2012-04-30T04:10:15+00:00",
+      "end": "2012-04-30T04:25:15+00:00"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "098d9826-4855-48f1-a913-06d6be22cc1d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185349003",
+         "display": "Encounter for check up (procedure)"
+        }
+       ],
+       "text": "Encounter for check up (procedure)"
+      }
+     ],
+     "period": {
+      "start": "2015-05-04T04:10:15+00:00",
+      "end": "2015-05-04T04:25:15+00:00"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "dbf36b1e-d9a1-4036-96ff-8959cb91024d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "33914-3",
+        "display": "Estimated Glomerular Filtration Rate"
+       }
+      ],
+      "text": "Estimated Glomerular Filtration Rate"
+     },
+     "effectiveDateTime": "2012-01-02T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 122.4,
+      "unit": "mL/min/{1.73_m2}",
+      "system": "http://unitsofmeasure.org",
+      "code": "mL/min/{1.73_m2}"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "c906e44b-975b-449d-8bda-1252726b0902",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185349003",
+         "display": "Encounter for check up (procedure)"
+        }
+       ],
+       "text": "Encounter for check up (procedure)"
+      }
+     ],
+     "period": {
+      "start": "2012-01-02T04:10:15+00:00",
+      "end": "2012-01-02T04:25:15+00:00"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "20c6452b-ad59-4780-92c4-ed4fff7c7336",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Body Weight"
+       }
+      ],
+      "text": "Body Weight"
+     },
+     "effectiveDateTime": "2018-05-07T04:10:15+00:00",
+     "valueQuantity": {
+      "value": 85.1,
+      "unit": "kg",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "454c1901-49e4-4519-ad9c-484e31725c48",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185349003",
+         "display": "Encounter for check up (procedure)"
+        }
+       ],
+       "text": "Encounter for check up (procedure)"
+      }
+     ],
+     "period": {
+      "start": "2018-05-07T04:10:15+00:00",
+      "end": "2018-05-07T04:40:15+00:00"
+     },
+     "subject": {
+      "reference": "Patient/jenee-turcotte"
+     }
+    }
+   ]
+  }
+ ]
+}

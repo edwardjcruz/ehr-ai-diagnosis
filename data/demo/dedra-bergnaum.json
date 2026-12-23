@@ -1,0 +1,4207 @@
+{
+ "key": "dedra-bergnaum",
+ "anchor": "2021-08-20",
+ "patient": {
+  "resourceType": "Patient",
+  "id": "dedra-bergnaum",
+  "name": [
+   {
+    "use": "official",
+    "given": [
+     "Dedra"
+    ],
+    "family": "Bergnaum"
+   }
+  ],
+  "gender": "female",
+  "birthDate": "1980-07-22"
+ },
+ "connections": [
+  {
+   "name": "Lakeside Family Practice",
+   "specialty": "Primary care",
+   "resources": [
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "f83fc262-b7ef-4b6d-99c2-5bfe2792e5d2",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "58410-2",
+        "display": "Complete blood count (hemogram) panel - Blood by Automated count"
+       }
+      ],
+      "text": "Complete blood count (hemogram) panel - Blood by Automated count"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "result": [
+      {
+       "reference": "Observation/a13b5125-675b-439f-95e4-42748ed56f62",
+       "display": "Leukocytes [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/89fe65f9-086c-4a9e-b167-3b1e71b03286",
+       "display": "Erythrocytes [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/cbc5a284-d941-45b5-9ed7-d59f4ad69edf",
+       "display": "Hemoglobin [Mass/volume] in Blood"
+      },
+      {
+       "reference": "Observation/0be453b1-6cbc-4eda-ae2f-ed90a68b9967",
+       "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+      },
+      {
+       "reference": "Observation/75e98b73-3b08-4c38-b90f-6d33df75b1fc",
+       "display": "MCV [Entitic volume] by Automated count"
+      },
+      {
+       "reference": "Observation/029a58e7-b3f2-455c-afa1-b9ced9e78400",
+       "display": "MCH [Entitic mass] by Automated count"
+      },
+      {
+       "reference": "Observation/cd12918c-429c-45d6-8b37-7cbc458f6833",
+       "display": "MCHC [Mass/volume] by Automated count"
+      },
+      {
+       "reference": "Observation/d5d9f4d0-fc15-4dbe-a3e1-7cb302d403fb",
+       "display": "Erythrocyte distribution width [Entitic volume] by Automated count"
+      },
+      {
+       "reference": "Observation/85ddf138-4450-46dc-96c3-712d06c19b9d",
+       "display": "Platelets [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/17c7c5a6-bc08-487d-a5e1-63d2fae9e8ce",
+       "display": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/64db50ae-c1d2-40c3-a378-2f7aca1ba4ad",
+       "display": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "89fe65f9-086c-4a9e-b167-3b1e71b03286",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "789-8",
+        "display": "Erythrocytes [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Erythrocytes [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 4.2,
+      "unit": "10*6/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*6/uL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "MedicationRequest",
+     "id": "afe23d5f-7a31-4a87-9a67-ec4b38f5ae0b",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "849574",
+        "display": "Naproxen sodium 220 MG Oral Tablet"
+       }
+      ],
+      "text": "Naproxen sodium 220 MG Oral Tablet"
+     },
+     "authoredOn": "2016-07-14T03:48:16+00:00",
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "75e98b73-3b08-4c38-b90f-6d33df75b1fc",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "787-2",
+        "display": "MCV [Entitic volume] by Automated count"
+       }
+      ],
+      "text": "MCV [Entitic volume] by Automated count"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 93.9,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "b4778972-25d1-4406-a425-a113ab0bfaea",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "57698-3",
+        "display": "Lipid Panel"
+       }
+      ],
+      "text": "Lipid Panel"
+     },
+     "effectiveDateTime": "2011-10-05T03:48:16+00:00",
+     "result": [
+      {
+       "reference": "Observation/4f7bebfe-99ec-4256-979b-e5cc1e575d77",
+       "display": "Total Cholesterol"
+      },
+      {
+       "reference": "Observation/70b6b933-b417-4072-ba3f-8d5573b7f444",
+       "display": "Triglycerides"
+      },
+      {
+       "reference": "Observation/3ca5d34a-bf9d-4193-8344-db2b28f8a17d",
+       "display": "Low Density Lipoprotein Cholesterol"
+      },
+      {
+       "reference": "Observation/919c6eae-48f1-4e84-a040-75bc939e4af0",
+       "display": "High Density Lipoprotein Cholesterol"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "70b6b933-b417-4072-ba3f-8d5573b7f444",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2571-8",
+        "display": "Triglycerides"
+       }
+      ],
+      "text": "Triglycerides"
+     },
+     "effectiveDateTime": "2011-10-05T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 137.9,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "bdac68e4-2748-4012-816d-c1a433484973",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8331-1",
+        "display": "Oral temperature"
+       }
+      ],
+      "text": "Oral temperature"
+     },
+     "effectiveDateTime": "2015-01-21T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 37.7,
+      "unit": "Cel",
+      "system": "http://unitsofmeasure.org",
+      "code": "Cel"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "be5cf4ad-503c-44cd-b12c-3d87dfe5c003",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "survey",
+         "display": "survey"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "72166-2",
+        "display": "Tobacco smoking status NHIS"
+       }
+      ],
+      "text": "Tobacco smoking status NHIS"
+     },
+     "effectiveDateTime": "2011-10-05T03:48:16+00:00",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "8517006",
+        "display": "Former smoker"
+       }
+      ],
+      "text": "Former smoker"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "6452dff9-a715-4ebc-ab6d-323d8a5872ca",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "113",
+        "display": "Td (adult) preservative free"
+       }
+      ],
+      "text": "Td (adult) preservative free"
+     },
+     "occurrenceDateTime": "2011-10-05T03:48:16+00:00",
+     "patient": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "919c6eae-48f1-4e84-a040-75bc939e4af0",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2085-9",
+        "display": "High Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "High Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2011-10-05T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 65.1,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "53e5fd4e-d758-4bf2-b074-142d24050f59",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Body Weight"
+       }
+      ],
+      "text": "Body Weight"
+     },
+     "effectiveDateTime": "2011-10-05T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 69.2,
+      "unit": "kg",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "3ca5d34a-bf9d-4193-8344-db2b28f8a17d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "18262-6",
+        "display": "Low Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "Low Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2011-10-05T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 86.5,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "475e1e80-1af0-41ff-904d-ea247cf75c4c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "39156-5",
+        "display": "Body Mass Index"
+       }
+      ],
+      "text": "Body Mass Index"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 25.4,
+      "unit": "kg/m2",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg/m2"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "2e8c3749-6417-4957-9a2d-f38c9626b7fc",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Body Weight"
+       }
+      ],
+      "text": "Body Weight"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 73.6,
+      "unit": "kg",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "754f203f-7533-4174-a3d7-47ff2b8e8550",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "698314001",
+         "display": "Consultation for treatment"
+        }
+       ],
+       "text": "Consultation for treatment"
+      }
+     ],
+     "period": {
+      "start": "2020-11-18T03:48:16+00:00",
+      "end": "2020-11-18T04:16:16+00:00"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "0be453b1-6cbc-4eda-ae2f-ed90a68b9967",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "4544-3",
+        "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+       }
+      ],
+      "text": "Hematocrit [Volume Fraction] of Blood by Automated count"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 42.2,
+      "unit": "%",
+      "system": "http://unitsofmeasure.org",
+      "code": "%"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "887e582d-28a3-46b6-bc25-7c22a94cbea2",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "52",
+        "display": "Hep A, adult"
+       }
+      ],
+      "text": "Hep A, adult"
+     },
+     "occurrenceDateTime": "2020-07-29T03:48:16+00:00",
+     "patient": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "029a58e7-b3f2-455c-afa1-b9ced9e78400",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "785-6",
+        "display": "MCH [Entitic mass] by Automated count"
+       }
+      ],
+      "text": "MCH [Entitic mass] by Automated count"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 28.3,
+      "unit": "pg",
+      "system": "http://unitsofmeasure.org",
+      "code": "pg"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "8a2c76aa-7c52-498f-890d-ba0901f6a105",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "55284-4",
+        "display": "Blood Pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "effectiveDateTime": "2017-10-11T03:48:16+00:00",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic Blood Pressure"
+         }
+        ],
+        "text": "Diastolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 82.3,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic Blood Pressure"
+         }
+        ],
+        "text": "Systolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 130.8,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "85ddf138-4450-46dc-96c3-712d06c19b9d",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "777-3",
+        "display": "Platelets [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelets [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 284.1,
+      "unit": "10*3/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*3/uL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Condition",
+     "id": "5551c25d-4693-4b48-9f08-320a4f107597",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "active"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "428251008",
+        "display": "History of appendectomy"
+       }
+      ],
+      "text": "History of appendectomy"
+     },
+     "onsetDateTime": "2012-07-17T03:48:16+00:00",
+     "recordedDate": "2012-07-17T03:48:16+00:00",
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "657cec53-86fb-4fb6-93bf-0513c8538ea5",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Body Weight"
+       }
+      ],
+      "text": "Body Weight"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 81.0,
+      "unit": "kg",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "8561ef0b-5929-4e67-a68e-4536c08c755f",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "55284-4",
+        "display": "Blood Pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic Blood Pressure"
+         }
+        ],
+        "text": "Diastolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 87.4,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic Blood Pressure"
+         }
+        ],
+        "text": "Systolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 104.2,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "b5eb231e-ea96-41a3-a4c7-6f46121e871a",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "survey",
+         "display": "survey"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "72166-2",
+        "display": "Tobacco smoking status NHIS"
+       }
+      ],
+      "text": "Tobacco smoking status NHIS"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "8517006",
+        "display": "Former smoker"
+       }
+      ],
+      "text": "Former smoker"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "d5d9f4d0-fc15-4dbe-a3e1-7cb302d403fb",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "21000-5",
+        "display": "Erythrocyte distribution width [Entitic volume] by Automated count"
+       }
+      ],
+      "text": "Erythrocyte distribution width [Entitic volume] by Automated count"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 43.7,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "7d4d78ba-7a0f-46e5-9f06-af32d1d86bce",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "29463-7",
+        "display": "Body Weight"
+       }
+      ],
+      "text": "Body Weight"
+     },
+     "effectiveDateTime": "2017-10-11T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 77.6,
+      "unit": "kg",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "a13b5125-675b-439f-95e4-42748ed56f62",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "6690-2",
+        "display": "Leukocytes [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Leukocytes [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 9.2,
+      "unit": "10*3/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*3/uL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "0e338b51-2d38-4c2e-a8a1-b231f6253128",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "57698-3",
+        "display": "Lipid Panel"
+       }
+      ],
+      "text": "Lipid Panel"
+     },
+     "effectiveDateTime": "2017-10-11T03:48:16+00:00",
+     "result": [
+      {
+       "reference": "Observation/ef0e48a8-388d-45b3-b082-a6394330c83a",
+       "display": "Total Cholesterol"
+      },
+      {
+       "reference": "Observation/430e4da0-90ba-4de9-935a-47e1a2b0fb52",
+       "display": "Triglycerides"
+      },
+      {
+       "reference": "Observation/64f48998-ba72-4f74-be9b-5c1c9374f9f5",
+       "display": "Low Density Lipoprotein Cholesterol"
+      },
+      {
+       "reference": "Observation/5c4c2a0d-d9a8-42be-ac9e-1f2752b80bbd",
+       "display": "High Density Lipoprotein Cholesterol"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "cfa296bc-366f-4aa1-9cc7-32e52d7b0a9b",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "698314001",
+         "display": "Consultation for treatment"
+        }
+       ],
+       "text": "Consultation for treatment"
+      }
+     ],
+     "period": {
+      "start": "2019-11-24T03:48:16+00:00",
+      "end": "2019-11-24T04:03:16+00:00"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "1fefb072-b01f-4450-9ed2-f68de60473bd",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "55284-4",
+        "display": "Blood Pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "effectiveDateTime": "2011-10-05T03:48:16+00:00",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic Blood Pressure"
+         }
+        ],
+        "text": "Diastolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 70.7,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic Blood Pressure"
+         }
+        ],
+        "text": "Systolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 106.9,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "MedicationRequest",
+     "id": "1949aaf7-fa1a-4dbe-ae41-8194592231f6",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "stopped",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "311989",
+        "display": "Nitrofurantoin 5 MG/ML Oral Suspension"
+       }
+      ],
+      "text": "Nitrofurantoin 5 MG/ML Oral Suspension"
+     },
+     "authoredOn": "2018-08-07T03:48:16+00:00",
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "5c4c2a0d-d9a8-42be-ac9e-1f2752b80bbd",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2085-9",
+        "display": "High Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "High Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2017-10-11T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 76.8,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "64f48998-ba72-4f74-be9b-5c1c9374f9f5",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "18262-6",
+        "display": "Low Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "Low Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2017-10-11T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 73.0,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "52e17019-5d9e-4e0f-a706-b427b6753007",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "survey",
+         "display": "survey"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "72166-2",
+        "display": "Tobacco smoking status NHIS"
+       }
+      ],
+      "text": "Tobacco smoking status NHIS"
+     },
+     "effectiveDateTime": "2017-10-11T03:48:16+00:00",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "8517006",
+        "display": "Former smoker"
+       }
+      ],
+      "text": "Former smoker"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "MedicationRequest",
+     "id": "4abb88bb-d2a3-480e-bf36-8e10b97a3739",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "stopped",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1094107",
+        "display": "Phenazopyridine hydrochloride 100 MG Oral Tablet"
+       }
+      ],
+      "text": "Phenazopyridine hydrochloride 100 MG Oral Tablet"
+     },
+     "authoredOn": "2018-08-07T03:48:16+00:00",
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "3c100b4c-070d-41df-a354-cc43fca9c790",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8302-2",
+        "display": "Body Height"
+       }
+      ],
+      "text": "Body Height"
+     },
+     "effectiveDateTime": "2017-10-11T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 170.2,
+      "unit": "cm",
+      "system": "http://unitsofmeasure.org",
+      "code": "cm"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "ef0e48a8-388d-45b3-b082-a6394330c83a",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2093-3",
+        "display": "Total Cholesterol"
+       }
+      ],
+      "text": "Total Cholesterol"
+     },
+     "effectiveDateTime": "2017-10-11T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 170.4,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "d86e222c-4b5b-4e83-9094-1bfcc4d5b616",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8302-2",
+        "display": "Body Height"
+       }
+      ],
+      "text": "Body Height"
+     },
+     "effectiveDateTime": "2011-10-05T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 170.2,
+      "unit": "cm",
+      "system": "http://unitsofmeasure.org",
+      "code": "cm"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "dddc5dae-5af8-4789-bb8b-1d1353f2c7bb",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "39156-5",
+        "display": "Body Mass Index"
+       }
+      ],
+      "text": "Body Mass Index"
+     },
+     "effectiveDateTime": "2017-10-11T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 26.8,
+      "unit": "kg/m2",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg/m2"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "MedicationRequest",
+     "id": "f6356ed0-a142-474e-849e-ae8ee82b17bb",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "stopped",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "562251",
+        "display": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet"
+       }
+      ],
+      "text": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet"
+     },
+     "authoredOn": "2020-10-19T03:48:16+00:00",
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Condition",
+     "id": "995f4c3c-c21b-46f4-9eb0-313471f01180",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "resolved"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "444814009",
+        "display": "Viral sinusitis (disorder)"
+       }
+      ],
+      "text": "Viral sinusitis (disorder)"
+     },
+     "onsetDateTime": "2020-05-23T03:48:16+00:00",
+     "abatementDateTime": "2020-06-13T03:48:16+00:00",
+     "recordedDate": "2020-05-23T03:48:16+00:00",
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "cc402393-f472-4673-8c60-5a966b5b230f",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185345009",
+         "display": "Encounter for symptom"
+        }
+       ],
+       "text": "Encounter for symptom"
+      }
+     ],
+     "period": {
+      "start": "2020-05-23T03:48:16+00:00",
+      "end": "2020-05-23T04:03:16+00:00"
+     },
+     "reasonCode": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "444814009",
+         "display": "Viral sinusitis (disorder)"
+        }
+       ]
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "a1e95e61-6475-4c0c-bd51-70f3dc076790",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "survey",
+         "display": "survey"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "72166-2",
+        "display": "Tobacco smoking status NHIS"
+       }
+      ],
+      "text": "Tobacco smoking status NHIS"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "8517006",
+        "display": "Former smoker"
+       }
+      ],
+      "text": "Former smoker"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "acf791ca-2d48-4463-a644-5bfa9d1fffd5",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "140",
+        "display": "Influenza, seasonal, injectable, preservative free"
+       }
+      ],
+      "text": "Influenza, seasonal, injectable, preservative free"
+     },
+     "occurrenceDateTime": "2017-10-11T03:48:16+00:00",
+     "patient": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "64db50ae-c1d2-40c3-a378-2f7aca1ba4ad",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "32623-1",
+        "display": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 10.7,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Condition",
+     "id": "91f4268f-b5cd-4aae-8e53-87683dd6ca22",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "resolved"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "301011002",
+        "display": "Escherichia coli urinary tract infection"
+       }
+      ],
+      "text": "Escherichia coli urinary tract infection"
+     },
+     "onsetDateTime": "2018-07-14T03:48:16+00:00",
+     "abatementDateTime": "2018-08-14T03:48:16+00:00",
+     "recordedDate": "2018-07-14T03:48:16+00:00",
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "5efa83ec-1dac-437b-a143-05e8e1644738",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185345009",
+         "display": "Encounter for symptom"
+        }
+       ],
+       "text": "Encounter for symptom"
+      }
+     ],
+     "period": {
+      "start": "2018-07-14T03:48:16+00:00",
+      "end": "2018-08-07T03:48:16+00:00"
+     },
+     "reasonCode": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "301011002",
+         "display": "Escherichia coli urinary tract infection"
+        }
+       ]
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "aea01507-a02b-44d1-88bc-adf57eb45429",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8302-2",
+        "display": "Body Height"
+       }
+      ],
+      "text": "Body Height"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 170.2,
+      "unit": "cm",
+      "system": "http://unitsofmeasure.org",
+      "code": "cm"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "020b4003-33cb-4d2f-87bd-de8460cebbd4",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "39156-5",
+        "display": "Body Mass Index"
+       }
+      ],
+      "text": "Body Mass Index"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 27.9,
+      "unit": "kg/m2",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg/m2"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "2a1c6da8-e630-4568-b163-d0e8ac29f455",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "55284-4",
+        "display": "Blood Pressure"
+       }
+      ],
+      "text": "Blood Pressure"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "component": [
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic Blood Pressure"
+         }
+        ],
+        "text": "Diastolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 74.1,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      },
+      {
+       "code": {
+        "coding": [
+         {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic Blood Pressure"
+         }
+        ],
+        "text": "Systolic Blood Pressure"
+       },
+       "valueQuantity": {
+        "value": 119.1,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+       }
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "55c8afe9-e4f3-4aaa-a9a7-536645fa65b2",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "698314001",
+         "display": "Consultation for treatment"
+        }
+       ],
+       "text": "Consultation for treatment"
+      }
+     ],
+     "period": {
+      "start": "2017-12-04T03:48:16+00:00",
+      "end": "2017-12-04T04:32:16+00:00"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "efcc3c64-b0a2-4957-91a8-bf87396c585a",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "140",
+        "display": "Influenza, seasonal, injectable, preservative free"
+       }
+      ],
+      "text": "Influenza, seasonal, injectable, preservative free"
+     },
+     "occurrenceDateTime": "2014-10-08T03:48:16+00:00",
+     "patient": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "89681122-f7b9-4dab-a9ec-004186d5be16",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "8302-2",
+        "display": "Body Height"
+       }
+      ],
+      "text": "Body Height"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 170.2,
+      "unit": "cm",
+      "system": "http://unitsofmeasure.org",
+      "code": "cm"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "27a0e3b3-0c0a-4f88-9069-f47554f66c99",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "58410-2",
+        "display": "Complete blood count (hemogram) panel - Blood by Automated count"
+       }
+      ],
+      "text": "Complete blood count (hemogram) panel - Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "result": [
+      {
+       "reference": "Observation/ad804c15-5ee7-4f39-853d-6924abdb2777",
+       "display": "Leukocytes [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/57142253-6ba4-469b-a229-1af3d7fac680",
+       "display": "Erythrocytes [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/d5fdc710-e5e7-482b-9ed7-d6eda3b60b9c",
+       "display": "Hemoglobin [Mass/volume] in Blood"
+      },
+      {
+       "reference": "Observation/ebb32690-716a-4d6d-87b5-ff505d63d58f",
+       "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+      },
+      {
+       "reference": "Observation/821c01ba-2e5f-4696-ab11-1e07fd67d3d6",
+       "display": "MCV [Entitic volume] by Automated count"
+      },
+      {
+       "reference": "Observation/20501ce0-58ac-43f9-b4ee-3cc0eb3b3696",
+       "display": "MCH [Entitic mass] by Automated count"
+      },
+      {
+       "reference": "Observation/8e43d0b0-63ac-4edc-b7e7-4fe92a7adc1c",
+       "display": "MCHC [Mass/volume] by Automated count"
+      },
+      {
+       "reference": "Observation/53de5cec-84cf-4c5e-90a8-ac3ab87ce683",
+       "display": "Erythrocyte distribution width [Entitic volume] by Automated count"
+      },
+      {
+       "reference": "Observation/4dbc8127-ac96-442d-87c2-bef3ca6a9a1f",
+       "display": "Platelets [#/volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/9b08a504-0fdc-48a3-9b3d-5748cab593e6",
+       "display": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+      },
+      {
+       "reference": "Observation/0d3cf4bd-6658-44dc-b81c-c9c65b45f0ae",
+       "display": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "0d3cf4bd-6658-44dc-b81c-c9c65b45f0ae",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "32623-1",
+        "display": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelet mean volume [Entitic volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 11.5,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "4dbc8127-ac96-442d-87c2-bef3ca6a9a1f",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "777-3",
+        "display": "Platelets [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelets [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 169.7,
+      "unit": "10*3/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*3/uL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "53de5cec-84cf-4c5e-90a8-ac3ab87ce683",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "21000-5",
+        "display": "Erythrocyte distribution width [Entitic volume] by Automated count"
+       }
+      ],
+      "text": "Erythrocyte distribution width [Entitic volume] by Automated count"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 40.3,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "8e43d0b0-63ac-4edc-b7e7-4fe92a7adc1c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "786-4",
+        "display": "MCHC [Mass/volume] by Automated count"
+       }
+      ],
+      "text": "MCHC [Mass/volume] by Automated count"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 33.6,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "20501ce0-58ac-43f9-b4ee-3cc0eb3b3696",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "785-6",
+        "display": "MCH [Entitic mass] by Automated count"
+       }
+      ],
+      "text": "MCH [Entitic mass] by Automated count"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 29.4,
+      "unit": "pg",
+      "system": "http://unitsofmeasure.org",
+      "code": "pg"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "821c01ba-2e5f-4696-ab11-1e07fd67d3d6",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "787-2",
+        "display": "MCV [Entitic volume] by Automated count"
+       }
+      ],
+      "text": "MCV [Entitic volume] by Automated count"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 83.4,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "ebb32690-716a-4d6d-87b5-ff505d63d58f",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "4544-3",
+        "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+       }
+      ],
+      "text": "Hematocrit [Volume Fraction] of Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 40.9,
+      "unit": "%",
+      "system": "http://unitsofmeasure.org",
+      "code": "%"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "d5fdc710-e5e7-482b-9ed7-d6eda3b60b9c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "718-7",
+        "display": "Hemoglobin [Mass/volume] in Blood"
+       }
+      ],
+      "text": "Hemoglobin [Mass/volume] in Blood"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 16.2,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "57142253-6ba4-469b-a229-1af3d7fac680",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "789-8",
+        "display": "Erythrocytes [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Erythrocytes [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 5.4,
+      "unit": "10*6/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*6/uL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "430e4da0-90ba-4de9-935a-47e1a2b0fb52",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2571-8",
+        "display": "Triglycerides"
+       }
+      ],
+      "text": "Triglycerides"
+     },
+     "effectiveDateTime": "2017-10-11T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 102.9,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "4f7bebfe-99ec-4256-979b-e5cc1e575d77",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2093-3",
+        "display": "Total Cholesterol"
+       }
+      ],
+      "text": "Total Cholesterol"
+     },
+     "effectiveDateTime": "2011-10-05T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 179.1,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Condition",
+     "id": "7ae97f1c-2f93-495f-8b15-ac9e092da4bf",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "resolved"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "444814009",
+        "display": "Viral sinusitis (disorder)"
+       }
+      ],
+      "text": "Viral sinusitis (disorder)"
+     },
+     "onsetDateTime": "2020-10-19T03:48:16+00:00",
+     "abatementDateTime": "2020-11-02T03:48:16+00:00",
+     "recordedDate": "2020-10-19T03:48:16+00:00",
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "2ad5daee-84cc-4411-8baf-723403070b88",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185345009",
+         "display": "Encounter for symptom"
+        }
+       ],
+       "text": "Encounter for symptom"
+      }
+     ],
+     "period": {
+      "start": "2020-10-19T03:48:16+00:00",
+      "end": "2020-10-19T04:03:16+00:00"
+     },
+     "reasonCode": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "444814009",
+         "display": "Viral sinusitis (disorder)"
+        }
+       ]
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "20313881-ad5b-40bf-83ce-8f03d991dd23",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "140",
+        "display": "Influenza, seasonal, injectable, preservative free"
+       }
+      ],
+      "text": "Influenza, seasonal, injectable, preservative free"
+     },
+     "occurrenceDateTime": "2011-10-05T03:48:16+00:00",
+     "patient": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cd12918c-429c-45d6-8b37-7cbc458f6833",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "786-4",
+        "display": "MCHC [Mass/volume] by Automated count"
+       }
+      ],
+      "text": "MCHC [Mass/volume] by Automated count"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 34.5,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "17c7c5a6-bc08-487d-a5e1-63d2fae9e8ce",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "32207-3",
+        "display": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 211.4,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Condition",
+     "id": "4601c783-5bf6-4515-bb3e-67cd0f5ab986",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "active"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "239873007",
+        "display": "Osteoarthritis of knee"
+       }
+      ],
+      "text": "Osteoarthritis of knee"
+     },
+     "onsetDateTime": "2016-07-14T03:48:16+00:00",
+     "recordedDate": "2016-07-14T03:48:16+00:00",
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "0fc01dc3-bcb9-4278-b21d-a8243575b3ee",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "EMER"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "50849002",
+         "display": "Emergency Room Admission"
+        }
+       ],
+       "text": "Emergency Room Admission"
+      }
+     ],
+     "period": {
+      "start": "2012-07-17T03:48:16+00:00",
+      "end": "2012-07-17T04:48:16+00:00"
+     },
+     "reasonCode": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "74400008",
+         "display": "Appendicitis"
+        }
+       ]
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "4bac4d40-5e8e-4f23-9bab-69232ce05dbb",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "IMP"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "183452005",
+         "display": "Encounter Inpatient"
+        }
+       ],
+       "text": "Encounter Inpatient"
+      }
+     ],
+     "period": {
+      "start": "2012-07-17T03:48:16+00:00",
+      "end": "2012-07-21T04:34:16+00:00"
+     },
+     "reasonCode": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "74400008",
+         "display": "Appendicitis"
+        }
+       ]
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "f28682b3-c91d-4a59-9a85-240ddccc62ee",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185347001",
+         "display": "Encounter for problem"
+        }
+       ],
+       "text": "Encounter for problem"
+      }
+     ],
+     "period": {
+      "start": "2016-07-14T03:48:16+00:00",
+      "end": "2016-07-14T04:03:16+00:00"
+     },
+     "reasonCode": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "239873007",
+         "display": "Osteoarthritis of knee"
+        }
+       ]
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "9b08a504-0fdc-48a3-9b3d-5748cab593e6",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "32207-3",
+        "display": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Platelet distribution width [Entitic volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 152.2,
+      "unit": "fL",
+      "system": "http://unitsofmeasure.org",
+      "code": "fL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Immunization",
+     "id": "81880ee5-f7e5-4cf1-9acf-4f153a85bb93",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "completed",
+     "vaccineCode": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "140",
+        "display": "Influenza, seasonal, injectable, preservative free"
+       }
+      ],
+      "text": "Influenza, seasonal, injectable, preservative free"
+     },
+     "occurrenceDateTime": "2020-07-29T03:48:16+00:00",
+     "patient": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "cbc5a284-d941-45b5-9ed7-d59f4ad69edf",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "718-7",
+        "display": "Hemoglobin [Mass/volume] in Blood"
+       }
+      ],
+      "text": "Hemoglobin [Mass/volume] in Blood"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 14.2,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Condition",
+     "id": "57ccf5b1-5852-49ec-a303-60e59cfa883e",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "resolved"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "444814009",
+        "display": "Viral sinusitis (disorder)"
+       }
+      ],
+      "text": "Viral sinusitis (disorder)"
+     },
+     "onsetDateTime": "2016-03-16T03:48:16+00:00",
+     "abatementDateTime": "2016-04-06T03:48:16+00:00",
+     "recordedDate": "2016-03-16T03:48:16+00:00",
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "d149ddcd-037d-43b5-b9f9-5f0b90c65564",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185345009",
+         "display": "Encounter for symptom"
+        }
+       ],
+       "text": "Encounter for symptom"
+      }
+     ],
+     "period": {
+      "start": "2016-03-16T03:48:16+00:00",
+      "end": "2016-03-16T04:03:16+00:00"
+     },
+     "reasonCode": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "444814009",
+         "display": "Viral sinusitis (disorder)"
+        }
+       ]
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "7aa61c5d-9564-4e28-8e1a-ace04369932b",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "698314001",
+         "display": "Consultation for treatment"
+        }
+       ],
+       "text": "Consultation for treatment"
+      }
+     ],
+     "period": {
+      "start": "2016-12-09T03:48:16+00:00",
+      "end": "2016-12-09T04:03:16+00:00"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "ab5b58c1-9b51-4eb4-af0a-1f1a7684f53b",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "vital-signs",
+         "display": "vital-signs"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "39156-5",
+        "display": "Body Mass Index"
+       }
+      ],
+      "text": "Body Mass Index"
+     },
+     "effectiveDateTime": "2011-10-05T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 23.9,
+      "unit": "kg/m2",
+      "system": "http://unitsofmeasure.org",
+      "code": "kg/m2"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "2226d8ed-083e-4133-a68c-d7888a067953",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185349003",
+         "display": "Encounter for check up (procedure)"
+        }
+       ],
+       "text": "Encounter for check up (procedure)"
+      }
+     ],
+     "period": {
+      "start": "2011-10-05T03:48:16+00:00",
+      "end": "2011-10-05T04:03:16+00:00"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Condition",
+     "id": "af068ec8-b697-4cfa-b887-706f6169984c",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "clinicalStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "resolved"
+       }
+      ]
+     },
+     "verificationStatus": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+       }
+      ]
+     },
+     "code": {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "195662009",
+        "display": "Acute viral pharyngitis (disorder)"
+       }
+      ],
+      "text": "Acute viral pharyngitis (disorder)"
+     },
+     "onsetDateTime": "2015-01-21T03:48:16+00:00",
+     "abatementDateTime": "2015-01-29T03:48:16+00:00",
+     "recordedDate": "2015-01-21T03:48:16+00:00",
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "f8af8d66-157f-410a-9e2e-0503cbbaf2a3",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185345009",
+         "display": "Encounter for symptom"
+        }
+       ],
+       "text": "Encounter for symptom"
+      }
+     ],
+     "period": {
+      "start": "2015-01-21T03:48:16+00:00",
+      "end": "2015-01-21T04:03:16+00:00"
+     },
+     "reasonCode": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "195662009",
+         "display": "Acute viral pharyngitis (disorder)"
+        }
+       ]
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "09c0085e-0b01-46b8-a930-46e73008eeb5",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185349003",
+         "display": "Encounter for check up (procedure)"
+        }
+       ],
+       "text": "Encounter for check up (procedure)"
+      }
+     ],
+     "period": {
+      "start": "2017-10-11T03:48:16+00:00",
+      "end": "2017-10-11T04:18:16+00:00"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "ad804c15-5ee7-4f39-853d-6924abdb2777",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "6690-2",
+        "display": "Leukocytes [#/volume] in Blood by Automated count"
+       }
+      ],
+      "text": "Leukocytes [#/volume] in Blood by Automated count"
+     },
+     "effectiveDateTime": "2020-07-29T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 6.0,
+      "unit": "10*3/uL",
+      "system": "http://unitsofmeasure.org",
+      "code": "10*3/uL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "89fc37b2-94f7-4ac5-96b2-8bc508f82657",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185349003",
+         "display": "Encounter for check up (procedure)"
+        }
+       ],
+       "text": "Encounter for check up (procedure)"
+      }
+     ],
+     "period": {
+      "start": "2020-07-29T03:48:16+00:00",
+      "end": "2020-07-29T04:03:16+00:00"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "DiagnosticReport",
+     "id": "5b1329bb-a4f8-4d04-9d18-b52339b9d64e",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+         "code": "LAB",
+         "display": "Laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "57698-3",
+        "display": "Lipid Panel"
+       }
+      ],
+      "text": "Lipid Panel"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "result": [
+      {
+       "reference": "Observation/2081dcfc-8993-4934-b530-79534bedff54",
+       "display": "Total Cholesterol"
+      },
+      {
+       "reference": "Observation/6e71d73e-6d27-4c94-a950-379cad1dda6a",
+       "display": "Triglycerides"
+      },
+      {
+       "reference": "Observation/4d867b1c-f40d-4d96-9799-ece3471398b6",
+       "display": "Low Density Lipoprotein Cholesterol"
+      },
+      {
+       "reference": "Observation/5b770a92-c32f-4060-9ade-6d152ca49b9e",
+       "display": "High Density Lipoprotein Cholesterol"
+      }
+     ],
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "5b770a92-c32f-4060-9ade-6d152ca49b9e",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2085-9",
+        "display": "High Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "High Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 79.4,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "4d867b1c-f40d-4d96-9799-ece3471398b6",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "18262-6",
+        "display": "Low Density Lipoprotein Cholesterol"
+       }
+      ],
+      "text": "Low Density Lipoprotein Cholesterol"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 90.0,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "6e71d73e-6d27-4c94-a950-379cad1dda6a",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2571-8",
+        "display": "Triglycerides"
+       }
+      ],
+      "text": "Triglycerides"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 114.9,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Observation",
+     "id": "2081dcfc-8993-4934-b530-79534bedff54",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "final",
+     "category": [
+      {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+         "code": "laboratory",
+         "display": "laboratory"
+        }
+       ]
+      }
+     ],
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2093-3",
+        "display": "Total Cholesterol"
+       }
+      ],
+      "text": "Total Cholesterol"
+     },
+     "effectiveDateTime": "2014-10-08T03:48:16+00:00",
+     "valueQuantity": {
+      "value": 192.4,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "0e503ef8-32a3-4b17-9ef1-8a6b1d5ced4e",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "185349003",
+         "display": "Encounter for check up (procedure)"
+        }
+       ],
+       "text": "Encounter for check up (procedure)"
+      }
+     ],
+     "period": {
+      "start": "2014-10-08T03:48:16+00:00",
+      "end": "2014-10-08T04:18:16+00:00"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    },
+    {
+     "resourceType": "Encounter",
+     "id": "a74959b8-f994-44f9-8677-ab3c7d25ba83",
+     "meta": {
+      "tag": [
+       {
+        "system": "https://smarthealthit.org/tags",
+        "code": "synthea-5-2019"
+       }
+      ]
+     },
+     "status": "finished",
+     "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+     },
+     "type": [
+      {
+       "coding": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "698314001",
+         "display": "Consultation for treatment"
+        }
+       ],
+       "text": "Consultation for treatment"
+      }
+     ],
+     "period": {
+      "start": "2011-10-15T03:48:16+00:00",
+      "end": "2011-10-15T04:03:16+00:00"
+     },
+     "subject": {
+      "reference": "Patient/dedra-bergnaum"
+     }
+    }
+   ]
+  }
+ ]
+}
