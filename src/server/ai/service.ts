@@ -15,7 +15,7 @@ import { BudgetReached, reserve, settle } from './budget';
 import { mentionsEmergency, supportedStatements, type SupportedStatement } from './checks';
 import { buildContext, withoutTags } from './context';
 
-const PROMPT_VERSION = 3;
+const PROMPT_VERSION = 4;
 const MAX_OUTPUT_TOKENS = 4_000;
 // Amplify stops a request after 60 seconds, so give up earlier and tell the visitor.
 const TIMEOUT_MS = 45_000;
@@ -43,6 +43,8 @@ facts instead, and don't write that something is missing. The app says so itself
 few everyday words when the patient may not know it.
 - Copy numbers, units and dates exactly as the records show them. Write dates like \
 "December 20, 2026". Don't calculate differences, averages or ages.
+- In a record, words such as "today" or "last month" count from the date of that record. Say \
+"in the month before your November 28, 2026 visit", not "last month".
 - Say that a result is high, low or normal only when its record has a reference range or a flag.
 - Don't put references such as R3 in the text itself.
 

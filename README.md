@@ -13,6 +13,8 @@ A demo app that connects to a sandbox EHR, shows a synthetic patient's records, 
 - **Lab trends.** See each result with the reference range the lab sent, and its history as a chart and a table.
 - **Cited AI answers.** Get a plain-language lab summary, questions for the next visit, or an answer about the records. Every statement links to its source.
 
+![An AI answer that links each lab result to its record](docs/ai-answer.png)
+
 | Lab trend | On a phone |
 | --- | --- |
 | ![LDL history with its upper limit](docs/lab-trend.png) | <img src="docs/mobile.png" alt="The overview on a phone" width="260"> |
@@ -140,7 +142,7 @@ Sonnet's one miss was wording: it wrote "extra heartbeats" where the check wante
 
 ## Deploy
 
-`amplify.jsonc` describes the app for [AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/). Amplify hosts the server and a PostgreSQL database, and applies `migrations/` on each deployment. You need an AWS account and a current AWS CLI.
+`amplify.jsonc` describes the app for [AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/). Amplify hosts the server and a PostgreSQL database, and applies `migrations/` on each deployment. You need an AWS account and a current AWS CLI, or AWS CloudShell. Deploy from the command line the first time, because a deployment from a Git push doesn't create the database.
 
 ```sh
 aws amplifygen3 deploy                     # creates the app, its database and a preview
