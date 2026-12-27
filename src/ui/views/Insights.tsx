@@ -1,6 +1,6 @@
 import { ArrowUp, Info } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { api } from '../api';
+import { api, type Answer, type ApiError } from '../api';
 import { AiAnswer } from '../components/AiAnswer';
 import { Flag } from '../components/Flag';
 import { ErrorState, Loading } from '../components/States';
@@ -12,6 +12,8 @@ const EXAMPLES = [
   'What did my heart monitor show?',
   'What is my blood type?',
 ];
+
+type AnswerAction = { busy: boolean; error: ApiError | null; data: Answer | null };
 
 function Ask({ enabled }: { enabled: boolean }) {
   const [question, setQuestion] = useState('');
@@ -61,6 +63,20 @@ function Ask({ enabled }: { enabled: boolean }) {
     </section>
   );
 }
+
+/** The answer to a card's button. It gets the full width, so a long one doesn't stretch the cards. */
+function CardAnswer({ title, action }: { title: string; action: AnswerAction }) {
+  const { busy, error, data } = action;
+  if (!busy && !error && !data) return null;
+  return (
+    <section className="panel insight-answer" aria-label={title} ref={showOnScreen}>
+      <h2>{title}</h2>
+      <AiAnswer busy={busy} error={error} answer={data} request={title} />
+    </section>
+  );
+}
+
+const showOnScreen = (element: HTMLElement | null) => element?.scrollIntoView?.({ block: 'nearest' });
 
 export function Insights({ aiEnabled }: { aiEnabled: boolean }) {
   const { data, error, reload } = useLoad(api.overview, 'overview');
@@ -116,13 +132,8 @@ export function Insights({ aiEnabled }: { aiEnabled: boolean }) {
                 Explain my lab results
               </button>
             )}
-            <AiAnswer
-              busy={summary.busy}
-              error={summary.error}
-              answer={summary.data}
-              request="Explain my lab results"
-            />
           </article>
+          <CardAnswer title="Your lab results in plain language" action={summary} />
           <article className="panel insight-card">
             <p className="eyebrow">PREPARE FOR YOUR VISIT</p>
             <h2>Questions to bring to your next visit</h2>
@@ -132,13 +143,8 @@ export function Insights({ aiEnabled }: { aiEnabled: boolean }) {
                 Draft my questions
               </button>
             )}
-            <AiAnswer
-              busy={questions.busy}
-              error={questions.error}
-              answer={questions.data}
-              request="Draft my questions"
-            />
           </article>
+          <CardAnswer title="Questions for your next visit" action={questions} />
         </div>
       )}
       <Ask enabled={aiEnabled} />

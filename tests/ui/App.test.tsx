@@ -170,3 +170,26 @@ test('lists the sign-in steps', async () => {
   expect(await screen.findAllByRole('heading', { level: 3 })).toHaveLength(7);
   expect(screen.getByText(/GET Condition\?patient=PATIENT_ID/)).toBeTruthy();
 });
+
+test('shows a drafted answer outside its card', async () => {
+  window.location.hash = '#insights';
+  serve({
+    'GET /api/session': { body: withMaya },
+    'GET /api/overview': { body: emptyOverview },
+    'POST /api/ai/visit-questions': {
+      body: {
+        statements: [{ text: 'What does my ALT mean?', sources: [] }],
+        notices: [],
+        records_used: 1,
+        records_total: 1,
+      },
+    },
+  });
+  render(<App />);
+  expect(screen.queryByRole('region', { name: 'Questions for your next visit' })).toBeNull();
+  fireEvent.click(await screen.findByRole('button', { name: 'Draft my questions' }));
+
+  const answer = await screen.findByText('What does my ALT mean?');
+  expect(answer.closest('section')?.getAttribute('aria-label')).toBe('Questions for your next visit');
+  expect(answer.closest('.insight-card')).toBeNull();
+});
