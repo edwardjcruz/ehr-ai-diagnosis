@@ -154,7 +154,7 @@ test('shows a drafted answer outside its card', async () => {
     'GET /api/overview': { body: emptyOverview },
     'POST /api/ai/visit-questions': {
       body: {
-        statements: [{ text: 'What does my ALT mean?', sources: [] }],
+        statements: [{ text: 'What does my ALT mean?', sources: [], averages: [] }],
         notices: [],
         records_used: 1,
         records_total: 1,
