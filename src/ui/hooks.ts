@@ -63,26 +63,18 @@ export function useAction<A extends unknown[], T>(run: (...args: A) => Promise<T
   return { busy, error, data, start };
 }
 
-export type View = 'overview' | 'records' | 'connections' | 'insights' | 'how';
-const VIEWS: View[] = ['overview', 'records', 'connections', 'insights', 'how'];
-
-/** The parts of the "How this works" page. */
-export type Section = 'records' | 'sign-in' | 'ai';
-const SECTIONS: Section[] = ['records', 'sign-in', 'ai'];
+export type View = 'overview' | 'records' | 'connections' | 'insights';
+const VIEWS: View[] = ['overview', 'records', 'connections', 'insights'];
 
 export interface Route {
   view: View;
   recordId: string | null;
-  section: Section;
 }
 
 export function parseHash(hash: string): Route {
-  // "#records/<id>", or "#how/<section>/<id>".
-  const [name, ...rest] = hash.replace(/^#/, '').split('/');
+  const [name, id] = hash.replace(/^#/, '').split('/');
   const view = VIEWS.find((item) => item === name) ?? 'overview';
-  const section = SECTIONS.find((item) => view === 'how' && item === rest[0]) ?? 'records';
-  const id = view === 'how' ? rest[1] : rest[0];
-  return { view, section, recordId: (view === 'records' || view === 'how') && id ? id : null };
+  return { view, recordId: view === 'records' && id ? id : null };
 }
 
 export function useRoute(): Route {

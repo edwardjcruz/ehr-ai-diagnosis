@@ -59,7 +59,7 @@ function Ask({ enabled }: { enabled: boolean }) {
       </div>
       {!enabled && <p className="notice">AI answers aren’t set up on this copy of the demo. Everything else works.</p>}
       {asked && (answer.busy || answer.data || answer.error) && <p className="asked">{asked}</p>}
-      <AiAnswer busy={answer.busy} error={answer.error} answer={answer.data} request={asked} />
+      <AiAnswer busy={answer.busy} error={answer.error} answer={answer.data} />
     </section>
   );
 }
@@ -71,7 +71,7 @@ function CardAnswer({ title, action }: { title: string; action: AnswerAction }) 
   return (
     <section className="panel insight-answer" aria-label={title} ref={showOnScreen}>
       <h2>{title}</h2>
-      <AiAnswer busy={busy} error={error} answer={data} request={title} />
+      <AiAnswer busy={busy} error={error} answer={data} />
     </section>
   );
 }
