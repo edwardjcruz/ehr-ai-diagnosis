@@ -118,6 +118,49 @@ describe('answers', () => {
   });
 });
 
+describe('averages', () => {
+  const AVERAGE = 'Your average LDL is 105.4 mg/dL across 5 results.';
+  /** The reference of the first line that contains the text. */
+  const reference = (prompt: string, text: string) =>
+    prompt
+      .split('\n')
+      .find((line) => line.startsWith('[') && line.includes(text))!
+      .slice(1)
+      .split(']')[0]!;
+  const averageLine = 'Low Density Lipoprotein Cholesterol: average';
+  const single = 'Low Density Lipoprotein Cholesterol: 134';
+
+  test('come from the app and link to every result', async () => {
+    claude.reply = (prompt) => ({ statements: [{ text: AVERAGE, sources: [reference(prompt, averageLine)] }] });
+    const data = await (await ask('What is my average LDL?')).json();
+
+    expect(claude.prompt).toContain(`${averageLine} 105.4 mg/dL | 5 results, `);
+    const [{ sources, averages }] = data.statements;
+    expect(sources).toEqual([]);
+    expect(averages[0]).toMatchObject({ title: 'Low Density Lipoprotein Cholesterol', value_text: '105.4' });
+    expect(averages[0].results).toHaveLength(5);
+    expect((await maya.json(`/api/records/${averages[0].results.at(-1).id}`)).value_text).toBe('134');
+    expect(data.records_used).toBe(data.records_total);
+  });
+
+  test.each([
+    ['without the calculated average', 'Your average LDL is 134 mg/dL.', [single]],
+    ['with a different value', 'Your average LDL is 134 mg/dL.', [single, averageLine]],
+    ['with an invented value', 'Your average LDL is 107 mg/dL.', [averageLine]],
+  ])('are dropped %s', async (_, text, cited) => {
+    claude.reply = (prompt) => ({ statements: [{ text, sources: cited.map((line) => reference(prompt, line)) }] });
+
+    expect((await (await ask('What is my average LDL?')).json()).statements).toEqual([]);
+  });
+
+  test('allow the usual explanation of an A1c result', async () => {
+    const text = 'Your A1c, which reflects average blood sugar, was 5.3%.';
+    claude.reply = (prompt) => ({ statements: [{ text, sources: [reference(prompt, 'Hemoglobin A1c')] }] });
+
+    expect((await (await ask('What is my A1c?')).json()).statements).toHaveLength(1);
+  });
+});
+
 describe('emergencies', () => {
   test.each([true, false])('get the notice when the model says urgent=%s', async (urgent) => {
     claude.reply = () => ({ urgent });
@@ -176,6 +219,7 @@ describe('the prompt', () => {
     const panel = results.find((record: { title: string }) => record.title === 'Lipid Panel');
     expect((await maya.post('/api/ai/lab-summary', { record: panel.id })).status).toBe(200);
 
+    expect(claude.prompt.match(/^\[A\d+\].*: average /gm)).toHaveLength(4);
     const lines = recordLines(claude.prompt);
     expect(lines.length).toBeGreaterThan(4);
     expect(lines.every((line) => /holesterol|Triglycerides/.test(line))).toBe(true);

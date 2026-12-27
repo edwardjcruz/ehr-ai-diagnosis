@@ -39,15 +39,29 @@ export function AiAnswer({ busy, error, answer }: Props) {
               {answer.statements.map((statement, index) => (
                 <li key={index}>
                   <p>{statement.text}</p>
-                  <div className="sources">
-                    <span>Source:</span>
-                    {statement.sources.map((source) => (
-                      <a key={source.id} href={`#records/${source.id}`}>
-                        {source.title}
-                        {source.date && `, ${formatDate(source.date)}`}
-                      </a>
-                    ))}
-                  </div>
+                  {statement.sources.length > 0 && (
+                    <div className="sources">
+                      <span>Source:</span>
+                      {statement.sources.map((source) => (
+                        <a key={source.id} href={`#records/${source.id}`}>
+                          {source.title}
+                          {source.date && `, ${formatDate(source.date)}`}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                  {statement.averages.map((average) => (
+                    <div className="sources" key={`${average.title} ${average.unit}`}>
+                      <span>
+                        {average.title} average, calculated by Havenchart from {average.results.length} results:
+                      </span>
+                      {average.results.map((result) => (
+                        <a key={result.id} href={`#records/${result.id}`}>
+                          {formatDate(result.date)}
+                        </a>
+                      ))}
+                    </div>
+                  ))}
                 </li>
               ))}
             </ul>

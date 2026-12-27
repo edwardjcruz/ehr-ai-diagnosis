@@ -15,7 +15,7 @@ import { BudgetReached, reserve, settle } from './budget';
 import { mentionsEmergency, supportedStatements, type SupportedStatement } from './checks';
 import { buildContext, withoutTags } from './context';
 
-const PROMPT_VERSION = 4;
+const PROMPT_VERSION = 5;
 const MAX_OUTPUT_TOKENS = 4_000;
 // Amplify stops a request after 60 seconds, so give up earlier and tell the visitor.
 const TIMEOUT_MS = 45_000;
@@ -43,6 +43,10 @@ facts instead, and don't write that something is missing. The app says so itself
 few everyday words when the patient may not know it.
 - Copy numbers, units and dates exactly as the records show them. Write dates like \
 "December 20, 2026". Don't calculate differences, averages or ages.
+- A line with a reference such as [A1] is an average of the patient's own results that Havenchart \
+calculated. When you use one, cite that line, copy its value, and say how many results it covers. \
+When no such line exists for a test, leave its average out. Never call an average high, low, \
+normal, good or bad, and never compare it with a reference range.
 - In a record, words such as "today" or "last month" count from the date of that record. Say \
 "in the month before your November 28, 2026 visit", not "last month".
 - Say that a result is high, low or normal only when its record has a reference range or a flag.
@@ -87,7 +91,8 @@ const TASKS = {
   labs:
     'Summarize these lab results in plain language, in at most 6 statements. Start with ' +
     'results outside their reference range and what each test measures. Then mention how ' +
-    'they compare with earlier results of the same test. Finish with one statement that ' +
+    'they compare with earlier results of the same test, and give the average for those tests ' +
+    'when Havenchart calculated one. Finish with one statement that ' +
     'groups results within range.',
   visit:
     'Write 4 to 6 questions the patient could ask at their next appointment, as statements. ' +

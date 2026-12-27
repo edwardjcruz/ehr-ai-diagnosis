@@ -1,6 +1,6 @@
 import { aiEnabled } from '../config';
 import { ApiError, type Context } from '../http';
-import type { PatientRow } from '../presenters';
+import { averageJson, type PatientRow } from '../presenters';
 import type { StoredRecord } from '../records';
 import { mentionsEmergency } from './checks';
 import { AiUnavailable, answer, EMERGENCY, type Task } from './service';
@@ -26,9 +26,10 @@ export async function aiJson(task: Task, patient: PatientRow, records: StoredRec
     const result = await answer(task, records, { question, reuse: patient.demo_key !== null });
     return {
       ...result,
-      statements: result.statements.map(({ text, sources }) => ({
+      statements: result.statements.map(({ text, sources, averages }) => ({
         text,
         sources: sources.map(({ id, title, date_text }) => ({ id, title, date: date_text })),
+        averages: averages.map(averageJson),
       })),
     };
   } catch (error) {

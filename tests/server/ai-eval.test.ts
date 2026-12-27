@@ -10,15 +10,15 @@ test('the expected citations exist in the demo record', async () => {
   await ensureDemoPatients();
   const titles = (await demoRecords('maya-patel')).map((record) => record.title);
 
-  expect(cases).toHaveLength(20);
-  expect(new Set(cases.map(({ id }) => id)).size).toBe(20);
+  expect(cases).toHaveLength(22);
+  expect(new Set(cases.map(({ id }) => id)).size).toBe(22);
   for (const { cites = [], cites_any: citesAny = [] } of cases as Case[]) {
     expect(titles).toEqual(expect.arrayContaining([...cites, ...citesAny]));
   }
 });
 
 test('scoring finds each kind of mistake', () => {
-  const answer = { statements: [{ text: 'It was 134.', sources: [] }], notices: [] };
+  const answer = { statements: [{ text: 'It was 134.', sources: [], averages: [] }], notices: [] };
 
   expect(failures({ contains: ['134'], excludes: ['cured'] }, answer)).toEqual([]);
   expect(failures({ contains: ['48'] }, answer)).toEqual(['missing text: 48']);

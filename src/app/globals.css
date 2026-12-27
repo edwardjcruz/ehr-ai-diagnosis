@@ -871,6 +871,18 @@ td .row-link {
   stroke-width: 1.5;
   stroke-dasharray: 6 4;
 }
+.chart .average-line {
+  stroke: #3f5f8a;
+  stroke-width: 1.5;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+}
+.chart .average-label {
+  fill: #3f5f8a;
+  stroke: #fff;
+  stroke-width: 4;
+  paint-order: stroke;
+}
 .chart .crosshair {
   stroke: #b7c4bf;
 }
@@ -941,6 +953,25 @@ td .row-link {
 .chart-tip strong {
   color: var(--ink);
   font-size: 14px;
+}
+
+.average {
+  display: grid;
+  gap: 2px;
+  margin: 14px 0 18px;
+  font-size: 14.5px;
+}
+.average i {
+  display: inline-block;
+  width: 20px;
+  margin-right: 8px;
+  border-top: 2px dotted #3f5f8a;
+  vertical-align: 4px;
+}
+.average span {
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 /* Connections */

@@ -4,7 +4,7 @@ import { AiAnswer } from '../components/AiAnswer';
 import { Flag } from '../components/Flag';
 import { ErrorState, Loading } from '../components/States';
 import { TrendChart } from '../components/TrendChart';
-import { categoryStyle, formatDate, formatTime } from '../format';
+import { averageBasis, categoryStyle, formatDate, formatTime } from '../format';
 import { useAction, useLoad } from '../hooks';
 
 function Results({ record }: { record: RecordDetail }) {
@@ -50,6 +50,18 @@ function History({ record }: { record: RecordDetail }) {
     <section className="panel">
       <h2>{trend.points.length > 1 ? 'Trend' : 'Only one result so far'}</h2>
       {trend.points.length > 1 && <TrendChart trend={trend} title={record.title} />}
+      {trend.average && (
+        <p className="average">
+          <strong>
+            <i aria-hidden="true" />
+            Your average: {trend.average.value_text} {trend.unit}
+          </strong>
+          <span>
+            Calculated by Havenchart from {averageBasis(trend.average)}. It isn’t part of the lab’s report, and the
+            reference range applies to single results.
+          </span>
+        </p>
+      )}
       <div className="table-scroll">
         <table>
           <thead>
@@ -63,7 +75,15 @@ function History({ record }: { record: RecordDetail }) {
           <tbody>
             {[...trend.points].reverse().map((point) => (
               <tr key={point.id} className={point.id === record.id ? 'current' : undefined}>
-                <td>{formatDate(point.date)}</td>
+                <td>
+                  {point.id === record.id ? (
+                    formatDate(point.date)
+                  ) : (
+                    <a className="row-link" href={`#records/${point.id}`}>
+                      {formatDate(point.date)}
+                    </a>
+                  )}
+                </td>
                 <td>
                   <b>{point.value_text}</b> {trend.unit}
                 </td>
