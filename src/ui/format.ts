@@ -10,7 +10,7 @@ import {
   Syringe,
   type LucideIcon,
 } from 'lucide-react';
-import type { RecordItem } from './api';
+import type { Average, RecordItem } from './api';
 
 /** Format a FHIR date, which can be "2026-08-02", "2026-08" or "2026", without a time zone shift. */
 export function formatDate(text: string, options: { year?: boolean } = {}): string {
@@ -23,6 +23,12 @@ export function formatDate(text: string, options: { year?: boolean } = {}): stri
     day: day ? 'numeric' : undefined,
     year: showYear || !day ? 'numeric' : undefined,
   });
+}
+
+/** What an average is based on, such as "4 results, Jan 5, 2026 to Nov 28, 2026". */
+export function averageBasis({ results }: Pick<Average, 'results'>): string {
+  const [first, last] = [formatDate(results[0]!.date), formatDate(results.at(-1)!.date)];
+  return `${results.length} results, ${first === last ? first : `${first} to ${last}`}`;
 }
 
 /** Say "Today" or "Yesterday" for recent dates. */

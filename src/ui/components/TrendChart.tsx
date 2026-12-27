@@ -31,7 +31,7 @@ function useWidth() {
 export function TrendChart({ trend, title }: { trend: Trend; title: string }) {
   const { element, width } = useWidth();
   const [active, setActive] = useState<number | null>(null);
-  const { points, unit, range_low: rangeLow, range_high: rangeHigh } = trend;
+  const { points, unit, average, range_low: rangeLow, range_high: rangeHigh } = trend;
   const isPressure = points.some((point) => point.diastolic !== null);
 
   const limits = [
@@ -122,6 +122,15 @@ export function TrendChart({ trend, title }: { trend: Trend; title: string }) {
             </text>
           </g>
         ))}
+        {average && (
+          <line
+            className="average-line"
+            x1={MARGIN.left}
+            x2={MARGIN.left + plotWidth}
+            y1={y(average.value)}
+            y2={y(average.value)}
+          />
+        )}
         <text x={x(start)} y={HEIGHT - 8} textAnchor={last === 0 ? 'middle' : 'start'}>
           {formatDate(points[0]!.date)}
         </text>
@@ -150,6 +159,18 @@ export function TrendChart({ trend, title }: { trend: Trend; title: string }) {
             </text>
           </g>
         ))}
+        {average && width >= 500 && (
+          // On a narrow chart it would cover the results, so the text below names the line there.
+          // On the side of the line that the newest result isn't on, at the end the limits don't use.
+          <text
+            className="average-label"
+            x={MARGIN.left + plotWidth - 5}
+            y={y(average.value) + (points[last]!.value >= average.value ? 16 : -7)}
+            textAnchor="end"
+          >
+            Your average {average.value_text}
+          </text>
+        )}
       </svg>
       {point && (
         <div className="chart-tip" style={{ left: Math.min(Math.max(activeX, 75), width - 75) }}>

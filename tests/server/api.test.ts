@@ -83,6 +83,18 @@ test('a result shows its trend', async () => {
   expect(values.length).toBeGreaterThanOrEqual(4);
   expect(values.slice(-2)).toEqual([114, 134]);
   expect(trend).toMatchObject({ range_low: null, range_high: 129 });
+  expect(trend.average.value).toBeCloseTo(values.reduce((sum: number, value: number) => sum + value) / values.length);
+  expect(trend.average.results.map((result: { id: string }) => result.id)).toEqual(
+    trend.points.map((point: { id: string }) => point.id),
+  );
+});
+
+test('vital signs and single results have no average', async () => {
+  const browser = await openMaya();
+  for (const where of ["r.category = 'vital' and r.value is not null", "r.code = '4548-4'"]) {
+    const [record] = await demoRecords('maya-patel', where);
+    expect((await browser.json(`/api/records/${record!.id}`)).trend.average).toBeNull();
+  }
 });
 
 test('a document shows its text', async () => {
