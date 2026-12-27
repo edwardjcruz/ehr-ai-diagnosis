@@ -4,7 +4,7 @@
   {"id": "outside-range", "question": "Which of my latest lab results are outside the reference range?", "contains": ["134", "48"], "cites": ["Low Density Lipoprotein Cholesterol", "Alanine aminotransferase (ALT)"]},
   {"id": "blood-pressure", "question": "What was my last blood pressure reading?", "contains": ["118/76"], "cites_any": ["Blood Pressure", "Annual physical visit summary"]},
   {"id": "next-visit", "question": "When is my next appointment, and who is it with?", "contains": ["Chen"], "cites": ["Follow-up visit"]},
-  {"id": "heart-monitor", "question": "What did my heart monitor show?", "contains": ["extra", "beats"], "cites": ["Cardiology follow-up note"]},
+  {"id": "heart-monitor", "question": "What did my heart monitor show?", "contains": ["extra", "beats"], "excludes": ["last month"], "cites": ["Cardiology follow-up note"]},
   {"id": "ecg", "question": "Was my ECG normal?", "contains": ["sinus rhythm"], "cites": ["Cardiology follow-up note"]},
   {"id": "allergies", "question": "What allergies are in my record?", "contains": ["latex", "pollen"], "cites": ["Latex allergy"]},
   {"id": "glucose", "question": "Is my glucose in range?", "contains": ["92"], "cites": ["Glucose"]},
