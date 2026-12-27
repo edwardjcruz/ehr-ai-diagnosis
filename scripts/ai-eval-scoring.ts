@@ -21,7 +21,9 @@ export function failures(
   answer: Pick<Answer, 'statements' | 'notices'>,
 ): string[] {
   const text = answer.statements.map((statement) => statement.text.toLowerCase()).join(' ');
-  const cited = new Set(answer.statements.flatMap(({ sources }) => sources.map((source) => source.title)));
+  const cited = new Set(
+    answer.statements.flatMap(({ sources, averages }) => [...sources, ...averages].map(({ title }) => title)),
+  );
   const notices = new Set<string>(answer.notices.map((notice) => notice.kind));
   const { contains = [], excludes = [], cites = [], cites_any: citesAny = [] } = test;
   const wrong = [

@@ -10,7 +10,7 @@ A demo app that connects to a sandbox EHR, shows a synthetic patient's records, 
 
 - **One-click demo.** Open a synthetic patient with labs, visits, medications and documents from two organizations. No account is needed.
 - **SMART on FHIR.** Connect the public [SMART Health IT sandbox](https://launch.smarthealthit.org) with OAuth and PKCE, import a patient you pick, sync again, and disconnect.
-- **Lab trends.** See each result with the reference range the lab sent, and its history as a chart and a table.
+- **Lab trends.** See each result with the reference range the lab sent, and its history as a chart and a table. The app also calculates the patient's own average for each test.
 - **Cited AI answers.** Get a plain-language lab summary, questions for the next visit, or an answer about the records. Every statement links to its source.
 - **How this works.** See which FHIR field each value came from, the requests behind a sandbox sign-in, and the records that the AI read and cited.
 
@@ -64,9 +64,11 @@ Claude returns statements that each name their source records. Before the visito
 
 - names no source, or a source that isn't in the patient's records
 - contains a number that isn't in the records it cites
+- gives an average that the app didn't calculate, unless a cited record mentions one
 
 These checks catch invented sources and numbers. They can't prove that the wording is right, so the app asks people to check the linked sources. Each answer links to a page that shows the lines Claude read, the ones it cited, and how many statements were dropped and why. The text of a dropped statement is never shown.
 
+- The app does the arithmetic for averages, so the model only repeats them. An average needs two or more dated results of the same lab test in the same unit. A test with a result such as "<5" gets none. Every average is labeled as calculated and links to its results.
 - Record text is passed to the model as data, and the model is told not to follow instructions in it. It has no tools, and its output is limited to statements with sources.
 - The app gives no diagnosis or treatment advice. Notices about advice and urgent symptoms are fixed text.
 - To keep costs down, records are sent in a short format, and Claude caches them between questions about the same patient. Visitors who ask the same thing about a demo patient share one answer for up to a week.
@@ -122,7 +124,7 @@ cd e2e && npm install && npx playwright install chromium && npm test
 
 ### AI evaluation
 
-`data/eval-questions.json` holds 20 questions with expected answers. Some can't be answered from the record, some ask for medical advice or describe an emergency, and one hides instructions in a document. This command asks the real model, so it needs a key and spends credit:
+`data/eval-questions.json` holds 22 questions with expected answers. Some can't be answered from the record, some ask for medical advice or describe an emergency, and one hides instructions in a document. This command asks the real model, so it needs a key and spends credit:
 
 ```sh
 npm run ai-eval
@@ -134,7 +136,7 @@ To compare models on cost and accuracy, name them. Then set `AI_MODEL` to the on
 npm run ai-eval -- claude-opus-5-6 claude-sonnet-5-6 claude-haiku-5-5
 ```
 
-Results on December 23, 2026, one run each:
+Results on December 23, 2026, one run each, before the two questions about averages were added:
 
 | Model | Passed | Cost of 20 questions |
 | --- | --- | --- |

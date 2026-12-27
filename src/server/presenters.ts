@@ -1,5 +1,6 @@
 /** Shapes records for the API. */
 
+import { labAverages, type LabAverage } from './averages';
 import type { Database } from './db';
 import { bloodPressure, details, documentText, formatNumber, resultIds } from './fhir';
 import { fieldSources } from './fhir-paths';
@@ -91,6 +92,15 @@ export async function recordDetailJson(db: Database, patientId: string, record: 
   };
 }
 
+/** An average and what it is based on. */
+export const averageJson = ({ title, unit, value, value_text, results }: LabAverage) => ({
+  title,
+  unit,
+  value,
+  value_text,
+  results: results.map(({ id, date_text }) => ({ id, date: date_text })),
+});
+
 /** Every result of the same test in the same unit, oldest first. */
 async function trendJson(db: Database, patientId: string, record: StoredRecord) {
   if (record.resource_type !== 'Observation' || record.value === null || !record.code) return null;
@@ -100,6 +110,7 @@ async function trendJson(db: Database, patientId: string, record: StoredRecord) 
     values: [record.code, record.unit],
     order: 'r.date, r.id',
   });
+  const [average] = labAverages(history);
   const withRange = [record, ...history].find((item) => rangeText(item));
   return {
     unit: record.unit,
@@ -115,6 +126,7 @@ async function trendJson(db: Database, patientId: string, record: StoredRecord) 
     range_low: withRange?.range_low ?? null,
     range_high: withRange?.range_high ?? null,
     range_text: withRange ? rangeText(withRange) : '',
+    average: average ? averageJson(average) : null,
   };
 }
 

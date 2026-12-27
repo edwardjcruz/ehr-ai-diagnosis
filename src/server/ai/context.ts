@@ -1,5 +1,6 @@
 /** Writes a patient's records as short numbered lines for the model. */
 
+import { labAverages, type LabAverage } from '../averages';
 import { details, documentText, resultIds, type Category } from '../fhir';
 import { rangeText } from '../presenters';
 import type { StoredRecord } from '../records';
@@ -24,10 +25,14 @@ const USUAL_STATUSES = ['final', 'finished', 'completed'];
 // These lists are short and matter to most questions, so they are never cut first.
 const KEEP_FIRST: Category[] = ['condition', 'allergy', 'medication', 'appointment'];
 
+export const AVERAGES_HEADING = 'Averages calculated by Havenchart';
+
 export interface AiContext {
   text: string;
   /** A reference such as "R3", with its record and everything the model reads about it. */
   sources: Map<string, { record: StoredRecord; heading: string; line: string }>;
+  /** A reference such as "A1", with an average that the app calculated. */
+  averages: Map<string, { average: LabAverage; line: string }>;
   total: number;
 }
 
@@ -50,6 +55,12 @@ function describe(record: StoredRecord, usualSource: string): string {
   return withoutTags(parts.join(' | '));
 }
 
+function describeAverage({ title, value_text, unit, results }: LabAverage): string {
+  const [first, last] = [results[0]!, results.at(-1)!];
+  const value = `average ${value_text} ${unit}`.trim();
+  return withoutTags(`${title}: ${value} | ${results.length} results, ${first.date_text} to ${last.date_text}`);
+}
+
 function mostCommon(values: string[]): string {
   const counts = new Map<string, number>();
   for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
@@ -67,7 +78,10 @@ export function buildContext(records: StoredRecord[]): AiContext {
   const usualSource = mostCommon(useful.map((record) => record.source));
 
   const groups = new Map<string, { record: StoredRecord; line: string }[]>();
-  let size = 0;
+  const averages: AiContext['averages'] = new Map(
+    labAverages(records).map((average, index) => [`A${index + 1}`, { average, line: describeAverage(average) }]),
+  );
+  let size = [...averages.values()].reduce((total, { line }) => total + line.length + 40, 0);
   for (const record of ordered) {
     const line = describe(record, usualSource);
     size += line.length + 40;
@@ -87,5 +101,7 @@ export function buildContext(records: StoredRecord[]): AiContext {
       sources.set(reference, { record, heading, line });
     }
   }
-  return { text: lines.join('\n'), sources, total: useful.length };
+  if (averages.size > 0) lines.push('', AVERAGES_HEADING);
+  for (const [reference, { line }] of averages) lines.push(`[${reference}] ${line}`);
+  return { text: lines.join('\n'), sources, averages, total: useful.length };
 }

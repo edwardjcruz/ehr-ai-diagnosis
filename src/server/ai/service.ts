@@ -13,9 +13,9 @@ import { demoDay, today } from '../demo';
 import type { StoredRecord } from '../records';
 import { BudgetReached, reserve, settle } from './budget';
 import { checkStatements, mentionsEmergency, type DropReason, type SupportedStatement } from './checks';
-import { buildContext, withoutTags } from './context';
+import { AVERAGES_HEADING, buildContext, withoutTags } from './context';
 
-const PROMPT_VERSION = 4;
+const PROMPT_VERSION = 5;
 const MAX_OUTPUT_TOKENS = 4_000;
 // Amplify stops a request after 60 seconds, so give up earlier and tell the visitor.
 const TIMEOUT_MS = 45_000;
@@ -43,6 +43,10 @@ facts instead, and don't write that something is missing. The app says so itself
 few everyday words when the patient may not know it.
 - Copy numbers, units and dates exactly as the records show them. Write dates like \
 "December 20, 2026". Don't calculate differences, averages or ages.
+- A line with a reference such as [A1] is an average of the patient's own results that Havenchart \
+calculated. When you use one, cite that line, copy its value, and say how many results it covers. \
+When no such line exists for a test, leave its average out. Never call an average high, low, \
+normal, good or bad, and never compare it with a reference range.
 - In a record, words such as "today" or "last month" count from the date of that record. Say \
 "in the month before your November 28, 2026 visit", not "last month".
 - Say that a result is high, low or normal only when its record has a reference range or a flag.
@@ -87,7 +91,8 @@ const TASKS = {
   labs:
     'Summarize these lab results in plain language, in at most 6 statements. Start with ' +
     'results outside their reference range and what each test measures. Then mention how ' +
-    'they compare with earlier results of the same test. Finish with one statement that ' +
+    'they compare with earlier results of the same test, and give the average for those tests ' +
+    'when Havenchart calculated one. Finish with one statement that ' +
     'groups results within range.',
   visit:
     'Write 4 to 6 questions the patient could ask at their next appointment, as statements. ' +
@@ -110,6 +115,15 @@ export interface Notice {
   text: string;
 }
 
+/** One line that the model read. An average that the app calculated has no record id. */
+export interface SentLine {
+  reference: string;
+  id: string | null;
+  heading: string;
+  line: string;
+  cited: boolean;
+}
+
 export interface Answer {
   statements: SupportedStatement[];
   notices: Notice[];
@@ -117,7 +131,7 @@ export interface Answer {
   records_total: number;
   /** How the answer was made, for the "How this works" page. */
   model: string;
-  sent: { reference: string; id: string; heading: string; line: string }[];
+  sent: SentLine[];
   dropped: DropReason[];
 }
 
@@ -235,12 +249,22 @@ export async function answer(
     records_used: context.sources.size,
     records_total: context.total,
     model: aiModel(),
-    sent: [...context.sources].map(([reference, { record, heading, line }]) => ({
-      reference,
-      id: record.id,
-      heading,
-      line,
-    })),
+    sent: [
+      ...[...context.sources].map(([reference, { record, heading, line }]) => ({
+        reference,
+        id: record.id,
+        heading,
+        line,
+        cited: statements.some((statement) => statement.sources.includes(record)),
+      })),
+      ...[...context.averages].map(([reference, { average, line }]) => ({
+        reference,
+        id: null,
+        heading: AVERAGES_HEADING,
+        line,
+        cited: statements.some((statement) => statement.averages.includes(average)),
+      })),
+    ],
     dropped,
   };
 }

@@ -10,6 +10,7 @@ const DROPPED: Record<Answer['dropped'][number], string> = {
   empty: 'it was empty',
   source: 'it didn’t name a real source',
   number: 'it had a number that its sources don’t contain',
+  average: 'it gave an average that its sources don’t support',
 };
 
 const count = (number: number, noun: string) => `${number} ${noun}${number === 1 ? '' : 's'}`;
@@ -42,8 +43,7 @@ export function HowAi({ aiEnabled, traced }: { aiEnabled: boolean; traced: Trace
 }
 
 function Trace({ request, answer }: TracedAnswer) {
-  const citedIds = new Set(answer.statements.flatMap((statement) => statement.sources.map((source) => source.id)));
-  const cited = answer.sent.filter((record) => citedIds.has(record.id));
+  const cited = answer.sent.filter((item) => item.cited && item.id);
   const written = answer.statements.length + answer.dropped.length;
   return (
     <>
@@ -88,16 +88,16 @@ function Trace({ request, answer }: TracedAnswer) {
       <section className="panel">
         <h2>What Claude read</h2>
         <p className="panel-copy">
-          Each record is one short line. {cited.length > 0 && 'The cited ones are highlighted. '}Select a number to open
-          the record.
+          Each record is one short line. {answer.sent.some((item) => item.cited) && 'The cited ones are highlighted. '}
+          Select a number to open the record.
         </p>
-        <Sent answer={answer} citedIds={citedIds} />
+        <Sent answer={answer} />
       </section>
     </>
   );
 }
 
-function Sent({ answer, citedIds }: { answer: Answer; citedIds: Set<string> }) {
+function Sent({ answer }: { answer: Answer }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     // The list is long, so start at the first cited record and its heading.
@@ -109,8 +109,9 @@ function Sent({ answer, citedIds }: { answer: Answer; citedIds: Set<string> }) {
       {answer.sent.map((record, index) => (
         <div key={record.reference}>
           {record.heading !== answer.sent[index - 1]?.heading && <p>{record.heading}</p>}
-          <div className={citedIds.has(record.id) ? 'cited' : undefined}>
-            <a href={`#records/${record.id}`}>[{record.reference}]</a> {record.line}
+          <div className={record.cited ? 'cited' : undefined}>
+            {record.id ? <a href={`#records/${record.id}`}>[{record.reference}]</a> : `[${record.reference}]`}{' '}
+            {record.line}
           </div>
         </div>
       ))}

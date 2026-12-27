@@ -80,14 +80,16 @@ test('links each AI statement to its source and shows what is missing', async ()
     'GET /api/overview': { body: emptyOverview },
     'POST /api/ai/ask': {
       body: {
-        statements: [{ text: 'Your LDL was 134 mg/dL.', sources: [{ id: 'abc', title: 'LDL', date: '2026-12-20' }] }],
+        statements: [
+          { text: 'Your LDL was 134 mg/dL.', sources: [{ id: 'abc', title: 'LDL', date: '2026-12-20' }], averages: [] },
+        ],
         notices: [{ kind: 'missing', text: 'Not everything was found.' }],
         records_used: 5,
         records_total: 5,
         model: 'claude-haiku-5-5',
         sent: [
-          { reference: 'R1', id: 'abc', heading: '2026-12-20, Lab results', line: 'LDL: 134 mg/dL' },
-          { reference: 'R2', id: 'def', heading: '2026-12-20, Lab results', line: 'HDL: 50 mg/dL' },
+          { reference: 'R1', id: 'abc', heading: '2026-12-20, Lab results', line: 'LDL: 134 mg/dL', cited: true },
+          { reference: 'R2', id: 'def', heading: '2026-12-20, Lab results', line: 'HDL: 50 mg/dL', cited: false },
         ],
         dropped: ['number'],
       },
@@ -108,6 +110,43 @@ test('links each AI statement to its source and shows what is missing', async ()
   expect(screen.getByText(/dropped 1 statement because it had a number/)).toBeTruthy();
   expect(screen.getByText(/LDL: 134/).className).toBe('cited');
   expect(screen.getByText(/HDL: 50/).className).toBe('');
+});
+
+test('labels an average as calculated and links the results behind it', async () => {
+  window.location.hash = '#records/b';
+  const average = {
+    title: 'LDL',
+    unit: 'mg/dL',
+    value: 124,
+    value_text: '124',
+    results: [
+      { id: 'a', date: '2026-01-05' },
+      { id: 'b', date: '2026-11-28' },
+    ],
+  };
+  const point = { diastolic: null, flag: '', range_text: '' };
+  serve({
+    'GET /api/session': { body: withMaya },
+    'GET /api/records/b': {
+      body: {
+        id: 'b', type: 'Observation', category: 'lab', title: 'LDL', date: '2026-11-28', status: 'final',
+        source: 'Lab', value_text: '134', unit: 'mg/dL', range_text: '', flag: '', details: [], text: '', results: [],
+        trend: {
+          unit: 'mg/dL', range_low: null, range_high: null, range_text: '', average,
+          points: [
+            { ...point, id: 'a', date: '2026-01-05', value: 114, value_text: '114' },
+            { ...point, id: 'b', date: '2026-11-28', value: 134, value_text: '134' },
+          ],
+        },
+        fhir: {},
+      },
+    },
+  }); // prettier-ignore
+  render(<App />);
+
+  expect(await screen.findByText('Your average: 124 mg/dL')).toBeTruthy();
+  expect(screen.getByText(/Calculated by Havenchart from 2 results, Jan 5, 2026 to Nov 28, 2026/)).toBeTruthy();
+  expect(screen.getByRole('link', { name: 'Jan 5, 2026' }).getAttribute('href')).toBe('#records/a');
 });
 
 test('hides the AI buttons when no key is set', async () => {

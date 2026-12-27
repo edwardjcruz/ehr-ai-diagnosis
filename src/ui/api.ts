@@ -37,12 +37,23 @@ export interface TrendPoint {
   range_text: string;
 }
 
+/** An average that the app calculated from the patient's own results. */
+export interface Average {
+  title: string;
+  unit: string;
+  value: number;
+  value_text: string;
+  /** Oldest first. */
+  results: { id: string; date: string }[];
+}
+
 export interface Trend {
   unit: string;
   points: TrendPoint[];
   range_low: number | null;
   range_high: number | null;
   range_text: string;
+  average: Average | null;
 }
 
 /** Where a field of a record came from. The path is empty when the app worked the field out. */
@@ -116,14 +127,18 @@ export interface Notice {
 }
 
 export interface Answer {
-  statements: { text: string; sources: { id: string; title: string; date: string }[] }[];
+  statements: {
+    text: string;
+    sources: { id: string; title: string; date: string }[];
+    averages: Average[];
+  }[];
   notices: Notice[];
   records_used: number;
   records_total: number;
   model: string;
-  /** The lines that the model read. */
-  sent: { reference: string; id: string; heading: string; line: string }[];
-  dropped: ('empty' | 'source' | 'number')[];
+  /** The lines that the model read. An average that the app calculated has no id. */
+  sent: { reference: string; id: string | null; heading: string; line: string; cited: boolean }[];
+  dropped: ('empty' | 'source' | 'number' | 'average')[];
 }
 
 export interface SignIn {
