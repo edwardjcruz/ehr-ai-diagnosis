@@ -27,18 +27,31 @@ export interface SupportedStatement {
   sources: StoredRecord[];
 }
 
+/** Why a statement was dropped. */
+export type DropReason = 'empty' | 'source' | 'number';
+
 /** Keep statements whose sources exist and contain every number in the statement. */
-export function supportedStatements(
+export function checkStatements(
   statements: { text: string; sources: string[] }[],
   context: AiContext,
-): SupportedStatement[] {
-  return statements.flatMap((statement) => {
+): { supported: SupportedStatement[]; dropped: DropReason[] } {
+  const supported: SupportedStatement[] = [];
+  const dropped: DropReason[] = [];
+  for (const statement of statements) {
     const text = statement.text.trim();
     const sources = [...new Set(statement.sources)].map((reference) => context.sources.get(reference));
-    if (!text || sources.length === 0) return [];
-    if (!sources.every((source) => source !== undefined)) return [];
-    const evidence = new Set(sources.flatMap((source) => numbers(source.evidence)));
-    if (!numbers(text).every((number) => evidence.has(number))) return [];
-    return [{ text, sources: sources.map((source) => source.record) }];
-  });
+    if (!text) {
+      dropped.push('empty');
+    } else if (sources.length === 0 || !sources.every((source) => source !== undefined)) {
+      dropped.push('source');
+    } else {
+      const evidence = new Set(sources.flatMap(({ heading, line }) => numbers(`${heading} ${line}`)));
+      if (numbers(text).every((number) => evidence.has(number))) {
+        supported.push({ text, sources: sources.map((source) => source.record) });
+      } else {
+        dropped.push('number');
+      }
+    }
+  }
+  return { supported, dropped };
 }

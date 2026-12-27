@@ -1,5 +1,7 @@
 import { expect, test } from 'vitest';
 import { db } from '@/server/db';
+import { ensureDemoPatients } from '@/server/demo';
+import { fieldSources, valueAt } from '@/server/fhir-paths';
 import { Browser, demoRecords, openMaya } from './browser';
 
 async function findRecord(browser: Browser, title: string, category: string) {
@@ -90,4 +92,34 @@ test('a document shows its text', async () => {
 
   expect(data.text).toContain('normal sinus rhythm');
   expect(data.details).toContainEqual({ label: 'Author', value: 'Dr. Daniel Okafor' });
+});
+
+test('the path of every field leads to the value that the parser read', async () => {
+  await ensureDemoPatients();
+  for (const key of ['maya-patel', 'dedra-bergnaum', 'jenee-turcotte']) {
+    for (const record of await demoRecords(key)) {
+      const fields = new Map(fieldSources(record).map((field) => [field.label, field]));
+      const read = (label: string) => valueAt(record.raw, fields.get(label)!.path);
+
+      // The parser only shortens titles and dates.
+      expect(String(read('Title')).replace(/\s*\[[^\]]*\]/g, '')).toContain(record.title);
+      if (record.date_text) expect(String(read('Date')).startsWith(record.date_text)).toBe(true);
+      if (record.code) expect(read('Code')).toBe(record.code);
+      if (record.status) expect(read('Status')).toBe(record.status);
+      if (record.range_low !== null) expect(read('Range starts at')).toBe(record.range_low);
+      if (record.range_high !== null) expect(read('Range ends at')).toBe(record.range_high);
+      if (record.value !== null) expect(read(fields.has('Systolic') ? 'Systolic' : 'Value')).toBe(record.value);
+      if (record.unit && !fields.has('Systolic')) expect(read('Unit')).toBe(record.unit);
+      if (record.flag) expect(fields.get('Flag')!.path || fields.get('Flag')!.note).toBeTruthy();
+    }
+  }
+});
+
+test('the sign-in steps show the requests without secrets', async () => {
+  const data = await new Browser().json('/api/sign-in');
+
+  expect(data.authorize).toMatchObject({ code_challenge_method: 'S256', state: 'RANDOM_STATE' });
+  expect(data.authorize.scope).toContain('patient/Observation.rs');
+  expect(data.token.code_verifier).toBe('SECRET_VERIFIER');
+  expect(data.searches).toContain('Observation?patient=PATIENT_ID&_count=100&category=laboratory');
 });

@@ -57,7 +57,7 @@ function Ask({ enabled }: { enabled: boolean }) {
       </div>
       {!enabled && <p className="notice">AI answers aren’t set up on this copy of the demo. Everything else works.</p>}
       {asked && (answer.busy || answer.data || answer.error) && <p className="asked">{asked}</p>}
-      <AiAnswer busy={answer.busy} error={answer.error} answer={answer.data} />
+      <AiAnswer busy={answer.busy} error={answer.error} answer={answer.data} request={asked} />
     </section>
   );
 }
@@ -116,7 +116,12 @@ export function Insights({ aiEnabled }: { aiEnabled: boolean }) {
                 Explain my lab results
               </button>
             )}
-            <AiAnswer busy={summary.busy} error={summary.error} answer={summary.data} />
+            <AiAnswer
+              busy={summary.busy}
+              error={summary.error}
+              answer={summary.data}
+              request="Explain my lab results"
+            />
           </article>
           <article className="panel insight-card">
             <p className="eyebrow">PREPARE FOR YOUR VISIT</p>
@@ -127,7 +132,12 @@ export function Insights({ aiEnabled }: { aiEnabled: boolean }) {
                 Draft my questions
               </button>
             )}
-            <AiAnswer busy={questions.busy} error={questions.error} answer={questions.data} />
+            <AiAnswer
+              busy={questions.busy}
+              error={questions.error}
+              answer={questions.data}
+              request="Draft my questions"
+            />
           </article>
         </div>
       )}

@@ -12,7 +12,7 @@ import { db } from '../db';
 import { demoDay, today } from '../demo';
 import type { StoredRecord } from '../records';
 import { BudgetReached, reserve, settle } from './budget';
-import { mentionsEmergency, supportedStatements, type SupportedStatement } from './checks';
+import { checkStatements, mentionsEmergency, type DropReason, type SupportedStatement } from './checks';
 import { buildContext, withoutTags } from './context';
 
 const PROMPT_VERSION = 4;
@@ -115,6 +115,10 @@ export interface Answer {
   notices: Notice[];
   records_used: number;
   records_total: number;
+  /** How the answer was made, for the "How this works" page. */
+  model: string;
+  sent: { reference: string; id: string; heading: string; line: string }[];
+  dropped: DropReason[];
 }
 
 export class AiUnavailable extends Error {
@@ -217,14 +221,26 @@ export async function answer(
     request: `Today is ${day}.\n${TASKS[task]}`,
     question,
   });
-  const statements = supportedStatements(result.statements, context);
-  const dropped = result.statements.length - statements.length;
-  if (dropped > 0) console.warn(`Dropped ${dropped} unsupported statements`);
+  const { supported: statements, dropped } = checkStatements(result.statements, context);
+  if (dropped.length > 0) console.warn(`Dropped ${dropped.length} unsupported statements`);
 
   const notices: Notice[] = [];
   if (result.urgent || mentionsEmergency(question)) notices.push({ kind: 'emergency', text: EMERGENCY });
   if (result.asks_for_advice) notices.push({ kind: 'advice', text: NO_ADVICE });
   if (statements.length === 0) notices.push({ kind: 'missing', text: NOT_FOUND });
-  else if (result.missing || dropped > 0) notices.push({ kind: 'missing', text: PARTLY_FOUND });
-  return { statements, notices, records_used: context.sources.size, records_total: context.total };
+  else if (result.missing || dropped.length > 0) notices.push({ kind: 'missing', text: PARTLY_FOUND });
+  return {
+    statements,
+    notices,
+    records_used: context.sources.size,
+    records_total: context.total,
+    model: aiModel(),
+    sent: [...context.sources].map(([reference, { record, heading, line }]) => ({
+      reference,
+      id: record.id,
+      heading,
+      line,
+    })),
+    dropped,
+  };
 }

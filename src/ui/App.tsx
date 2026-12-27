@@ -1,5 +1,6 @@
-import { Check, ChevronsUpDown, CircleHelp, FileText, House, Menu, Plug, Sparkles, X } from 'lucide-react';
+import { Check, ChevronsUpDown, CircleHelp, FileText, House, Menu, Plug, Sparkles, Workflow, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnswerTrace, type TracedAnswer } from './answerTrace';
 import { api, type Session } from './api';
 import { AboutDialog } from './components/AboutDialog';
 import { Brand } from './components/Brand';
@@ -9,6 +10,7 @@ import { DemoBanner } from './DemoBanner';
 import { initials } from './format';
 import { useLoad, useRoute, type Route } from './hooks';
 import { Connections } from './views/Connections';
+import { HowItWorks } from './views/HowItWorks';
 import { Insights } from './views/Insights';
 import { Overview } from './views/Overview';
 import { RecordPage } from './views/RecordPage';
@@ -20,6 +22,7 @@ const NAV = [
   { view: 'records', label: 'Health records', icon: FileText },
   { view: 'connections', label: 'Connections', icon: Plug },
   { view: 'insights', label: 'AI insights', icon: Sparkles },
+  { view: 'how', label: 'How this works', icon: Workflow },
 ] as const;
 
 const CONNECTION_RESULTS: Record<string, string> = {
@@ -108,6 +111,7 @@ interface ShellProps {
 
 function Shell({ session, route, onConnect, onAbout, onSwitch, onLeave, onDisconnected }: ShellProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [traced, setTraced] = useState<TracedAnswer | null>(null);
 
   useEffect(() => setMenuOpen(false), [route.view, route.recordId]);
   useEffect(() => {
@@ -170,13 +174,24 @@ function Shell({ session, route, onConnect, onAbout, onSwitch, onLeave, onDiscon
             Viewing <b>{patient.full_name}</b>, a synthetic {patient.demo_key ? '' : 'sandbox '}patient
           </div>
         </header>
-        {route.view === 'overview' && <Overview onConnect={onConnect} />}
-        {route.view === 'records' && !route.recordId && <Records onConnect={onConnect} />}
-        {route.view === 'records' && route.recordId && (
-          <RecordPage key={route.recordId} id={route.recordId} aiEnabled={session.ai_enabled} />
-        )}
-        {route.view === 'connections' && <Connections onConnect={onConnect} onDisconnected={onDisconnected} />}
-        {route.view === 'insights' && <Insights aiEnabled={session.ai_enabled} />}
+        <AnswerTrace value={setTraced}>
+          {route.view === 'overview' && <Overview onConnect={onConnect} />}
+          {route.view === 'records' && !route.recordId && <Records onConnect={onConnect} />}
+          {route.view === 'records' && route.recordId && (
+            <RecordPage key={route.recordId} id={route.recordId} aiEnabled={session.ai_enabled} />
+          )}
+          {route.view === 'connections' && <Connections onConnect={onConnect} onDisconnected={onDisconnected} />}
+          {route.view === 'insights' && <Insights aiEnabled={session.ai_enabled} />}
+          {route.view === 'how' && (
+            <HowItWorks
+              section={route.section}
+              recordId={route.recordId}
+              aiEnabled={session.ai_enabled}
+              traced={traced}
+              onConnect={onConnect}
+            />
+          )}
+        </AnswerTrace>
         <Footer />
       </main>
     </div>

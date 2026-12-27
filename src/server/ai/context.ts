@@ -27,7 +27,7 @@ const KEEP_FIRST: Category[] = ['condition', 'allergy', 'medication', 'appointme
 export interface AiContext {
   text: string;
   /** A reference such as "R3", with its record and everything the model reads about it. */
-  sources: Map<string, { record: StoredRecord; evidence: string }>;
+  sources: Map<string, { record: StoredRecord; heading: string; line: string }>;
   total: number;
 }
 
@@ -79,11 +79,12 @@ export function buildContext(records: StoredRecord[]): AiContext {
   const sources: AiContext['sources'] = new Map();
   const lines = usualSource ? [withoutTags(`From ${usualSource}, unless a line names another source.`)] : [];
   for (const [title, group] of groups) {
-    lines.push('', withoutTags(title));
+    const heading = withoutTags(title);
+    lines.push('', heading);
     for (const { record, line } of group) {
       const reference = `R${sources.size + 1}`;
       lines.push(`[${reference}] ${line}`);
-      sources.set(reference, { record, evidence: `${title} ${line}` });
+      sources.set(reference, { record, heading, line });
     }
   }
   return { text: lines.join('\n'), sources, total: useful.length };

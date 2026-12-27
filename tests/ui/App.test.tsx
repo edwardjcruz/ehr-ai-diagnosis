@@ -84,6 +84,12 @@ test('links each AI statement to its source and shows what is missing', async ()
         notices: [{ kind: 'missing', text: 'Not everything was found.' }],
         records_used: 5,
         records_total: 5,
+        model: 'claude-haiku-5-5',
+        sent: [
+          { reference: 'R1', id: 'abc', heading: '2026-12-20, Lab results', line: 'LDL: 134 mg/dL' },
+          { reference: 'R2', id: 'def', heading: '2026-12-20, Lab results', line: 'HDL: 50 mg/dL' },
+        ],
+        dropped: ['number'],
       },
     },
   });
@@ -94,6 +100,14 @@ test('links each AI statement to its source and shows what is missing', async ()
   const source = await screen.findByRole('link', { name: 'LDL, Dec 20, 2026' });
   expect(source.getAttribute('href')).toBe('#records/abc');
   expect(screen.getByText('Not everything was found.')).toBeTruthy();
+
+  // The answer's own link explains it, with the cited record marked.
+  fireEvent.click(screen.getByRole('link', { name: 'See how this answer was made' }));
+  window.location.hash = '#how/ai';
+  expect(await screen.findByRole('heading', { name: 'LDL?' })).toBeTruthy();
+  expect(screen.getByText(/dropped 1 statement because it had a number/)).toBeTruthy();
+  expect(screen.getByText(/LDL: 134/).className).toBe('cited');
+  expect(screen.getByText(/HDL: 50/).className).toBe('');
 });
 
 test('hides the AI buttons when no key is set', async () => {
@@ -106,4 +120,53 @@ test('hides the AI buttons when no key is set', async () => {
 
   expect(await screen.findByText(/AI answers aren’t set up/)).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Draft my questions' })).toBeNull();
+});
+
+test('shows where each field came from in the FHIR resource', async () => {
+  window.location.hash = '#how/records/abc';
+  serve({
+    'GET /api/session': { body: withMaya },
+    'GET /api/records/abc': {
+      body: {
+        id: 'abc',
+        type: 'Observation',
+        title: 'LDL',
+        source: 'Maple Clinic',
+        results: [],
+        fhir: { code: { coding: [{ code: '18262-6', display: 'LDL' }] }, valueQuantity: { value: 134 } },
+        fields: [
+          { label: 'Title', shown: 'LDL', path: 'code.coding[0].display', raw: 'LDL', note: '' },
+          { label: 'Value', shown: '134', path: 'valueQuantity.value', raw: '134', note: '' },
+        ],
+      },
+    },
+  });
+  render(<App />);
+
+  const json = await screen.findByLabelText('FHIR resource');
+  expect([...json.querySelectorAll('mark')].map((mark) => mark.textContent)).toEqual(['"LDL"', '134']);
+  expect(JSON.parse(json.textContent!).valueQuantity.value).toBe(134);
+  expect(screen.getByText('code.coding[0].display')).toBeTruthy();
+});
+
+test('lists the sign-in steps', async () => {
+  window.location.hash = '#how/sign-in';
+  serve({
+    'GET /api/session': { body: withMaya },
+    'GET /api/sign-in': {
+      body: {
+        provider: 'Test sandbox',
+        base_url: 'https://ehr.example/fhir',
+        redirect_uri: 'https://app.example/callback',
+        authorize: { code_challenge_method: 'S256' },
+        token: { code_verifier: 'SECRET_VERIFIER' },
+        searches: ['Condition?patient=PATIENT_ID'],
+        launch_minutes: 10,
+      },
+    },
+  });
+  render(<App />);
+
+  expect(await screen.findAllByRole('heading', { level: 3 })).toHaveLength(7);
+  expect(screen.getByText(/GET Condition\?patient=PATIENT_ID/)).toBeTruthy();
 });

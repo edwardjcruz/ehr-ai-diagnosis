@@ -105,6 +105,27 @@ describe('answers', () => {
     expect(data.notices[0].kind).toBe('missing');
   });
 
+  test('show what was sent and why statements were dropped', async () => {
+    claude.reply = (prompt) => ({
+      statements: [
+        statement(prompt, LDL, 'Low Density', '134'),
+        statement(prompt, 'Your LDL was 987 mg/dL.', 'Low Density', '134'),
+        { text: 'You are well.', sources: ['R9999'] },
+      ],
+    });
+    const text = await (await ask()).text();
+    const data = JSON.parse(text);
+
+    expect(data.dropped).toEqual(['number', 'source']);
+    expect(text).not.toContain('987 mg/dL');
+    expect(data.model).toBe('claude-opus-5-6');
+    expect(data.sent).toHaveLength(data.records_used);
+    const lines = data.sent.map((item: { reference: string; line: string }) => `[${item.reference}] ${item.line}`);
+    expect(recordLines(claude.prompt)).toEqual(lines);
+    const cited = data.sent.find((item: { id: string }) => item.id === data.statements[0].sources[0].id);
+    expect(cited.line).toContain('134');
+  });
+
   test('say when the record has no answer', async () => {
     claude.reply = () => ({ missing: true });
 
