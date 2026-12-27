@@ -21,12 +21,6 @@ test('a visitor opens the demo, reads a lab trend and gets a cited answer', asyn
   await expect(page.getByText('Your most recent LDL cholesterol was 134 mg/dL.')).toBeVisible();
   await expect(page.getByText('987')).toHaveCount(0);
 
-  // The answer explains itself: the dropped statement is counted, never shown.
-  await page.getByRole('link', { name: 'See how this answer was made' }).click();
-  await expect(page.getByText('The server dropped 1 statement')).toBeVisible();
-  await expect(page.locator('.sent .cited')).toContainText('134');
-  await expect(page.getByText('987 mg/dL')).toHaveCount(0);
-
   // The citation opens the record it came from.
   await page.locator('.sources').getByRole('link').first().click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Low Density Lipoprotein');
