@@ -1009,6 +1009,11 @@ td .row-link {
   flex-direction: column;
   align-items: flex-start;
 }
+/* Answers go in full-width rows below both cards. */
+.insight-answer {
+  grid-column: 1 / -1;
+  order: 1;
+}
 .insight-card.featured {
   border-color: #d3e9dc;
   background: var(--mint);
@@ -1348,6 +1353,10 @@ dialog label {
   .content-grid,
   .insight-grid {
     grid-template-columns: 1fr;
+  }
+  /* In one column, each answer follows its own card. */
+  .insight-answer {
+    order: 0;
   }
   .stat-card {
     padding: 18px;
