@@ -12,8 +12,8 @@ import { db } from '../db';
 import { demoDay, today } from '../demo';
 import type { StoredRecord } from '../records';
 import { BudgetReached, reserve, settle } from './budget';
-import { mentionsEmergency, supportedStatements, type SupportedStatement } from './checks';
-import { buildContext, withoutTags } from './context';
+import { checkStatements, mentionsEmergency, type DropReason, type SupportedStatement } from './checks';
+import { AVERAGES_HEADING, buildContext, withoutTags } from './context';
 
 const PROMPT_VERSION = 5;
 const MAX_OUTPUT_TOKENS = 4_000;
@@ -115,11 +115,24 @@ export interface Notice {
   text: string;
 }
 
+/** One line that the model read. An average that the app calculated has no record id. */
+export interface SentLine {
+  reference: string;
+  id: string | null;
+  heading: string;
+  line: string;
+  cited: boolean;
+}
+
 export interface Answer {
   statements: SupportedStatement[];
   notices: Notice[];
   records_used: number;
   records_total: number;
+  /** How the answer was made, for the "How this works" page. */
+  model: string;
+  sent: SentLine[];
+  dropped: DropReason[];
 }
 
 export class AiUnavailable extends Error {
@@ -222,14 +235,36 @@ export async function answer(
     request: `Today is ${day}.\n${TASKS[task]}`,
     question,
   });
-  const statements = supportedStatements(result.statements, context);
-  const dropped = result.statements.length - statements.length;
-  if (dropped > 0) console.warn(`Dropped ${dropped} unsupported statements`);
+  const { supported: statements, dropped } = checkStatements(result.statements, context);
+  if (dropped.length > 0) console.warn(`Dropped ${dropped.length} unsupported statements`);
 
   const notices: Notice[] = [];
   if (result.urgent || mentionsEmergency(question)) notices.push({ kind: 'emergency', text: EMERGENCY });
   if (result.asks_for_advice) notices.push({ kind: 'advice', text: NO_ADVICE });
   if (statements.length === 0) notices.push({ kind: 'missing', text: NOT_FOUND });
-  else if (result.missing || dropped > 0) notices.push({ kind: 'missing', text: PARTLY_FOUND });
-  return { statements, notices, records_used: context.sources.size, records_total: context.total };
+  else if (result.missing || dropped.length > 0) notices.push({ kind: 'missing', text: PARTLY_FOUND });
+  return {
+    statements,
+    notices,
+    records_used: context.sources.size,
+    records_total: context.total,
+    model: aiModel(),
+    sent: [
+      ...[...context.sources].map(([reference, { record, heading, line }]) => ({
+        reference,
+        id: record.id,
+        heading,
+        line,
+        cited: statements.some((statement) => statement.sources.includes(record)),
+      })),
+      ...[...context.averages].map(([reference, { average, line }]) => ({
+        reference,
+        id: null,
+        heading: AVERAGES_HEADING,
+        line,
+        cited: statements.some((statement) => statement.averages.includes(average)),
+      })),
+    ],
+    dropped,
+  };
 }

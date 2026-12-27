@@ -29,9 +29,11 @@ test('uses the first and last name for initials', () => {
 });
 
 test('reads the screen and record from the address', () => {
-  expect(parseHash('#records/abc')).toEqual({ view: 'records', recordId: 'abc' });
-  expect(parseHash('#insights/abc')).toEqual({ view: 'insights', recordId: null });
-  expect(parseHash('#nonsense')).toEqual({ view: 'overview', recordId: null });
+  expect(parseHash('#records/abc')).toEqual({ view: 'records', section: 'records', recordId: 'abc' });
+  expect(parseHash('#insights/abc')).toEqual({ view: 'insights', section: 'records', recordId: null });
+  expect(parseHash('#nonsense')).toEqual({ view: 'overview', section: 'records', recordId: null });
+  expect(parseHash('#how/ai')).toEqual({ view: 'how', section: 'ai', recordId: null });
+  expect(parseHash('#how/records/abc')).toEqual({ view: 'how', section: 'records', recordId: 'abc' });
 });
 
 test('picks round axis values that cover the data', () => {

@@ -56,12 +56,22 @@ export interface Trend {
   average: Average | null;
 }
 
+/** Where a field of a record came from. The path is empty when the app worked the field out. */
+export interface FieldSource {
+  label: string;
+  shown: string;
+  path: string;
+  raw: string;
+  note: string;
+}
+
 export interface RecordDetail extends RecordItem {
   details: { label: string; value: string }[];
   text: string;
   results: RecordItem[];
   trend: Trend | null;
   fhir: unknown;
+  fields: FieldSource[];
 }
 
 export interface RecordPage {
@@ -125,6 +135,20 @@ export interface Answer {
   notices: Notice[];
   records_used: number;
   records_total: number;
+  model: string;
+  /** The lines that the model read. An average that the app calculated has no id. */
+  sent: { reference: string; id: string | null; heading: string; line: string; cited: boolean }[];
+  dropped: ('empty' | 'source' | 'number' | 'average')[];
+}
+
+export interface SignIn {
+  provider: string;
+  base_url: string;
+  redirect_uri: string;
+  authorize: Record<string, string>;
+  token: Record<string, string>;
+  searches: string[];
+  launch_minutes: number;
 }
 
 export class ApiError extends Error {
@@ -170,6 +194,7 @@ export const api = {
   record: (id: string) => request<RecordDetail>('GET', `records/${encodeURIComponent(id)}`),
   connections: () => request<Connection[]>('GET', 'connections'),
   providers: () => request<Provider[]>('GET', 'providers'),
+  signIn: () => request<SignIn>('GET', 'sign-in'),
   authorize: (provider: string) => request<{ url: string }>('POST', 'connections/authorize', { provider }),
   sync: (id: string) => request<Connection>('POST', `connections/${id}/sync`),
   disconnect: (id: string) => request<void>('DELETE', `connections/${id}`),

@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { api, type RecordDetail } from '../api';
 import { AiAnswer } from '../components/AiAnswer';
 import { Flag } from '../components/Flag';
@@ -109,7 +109,12 @@ function Explanation({ record }: { record: RecordDetail }) {
       <button className="primary small" onClick={() => summary.start()} disabled={summary.busy}>
         Explain these results
       </button>
-      <AiAnswer busy={summary.busy} error={summary.error} answer={summary.data} />
+      <AiAnswer
+        busy={summary.busy}
+        error={summary.error}
+        answer={summary.data}
+        request={`Explain these results: ${record.title}`}
+      />
     </section>
   );
 }
@@ -180,6 +185,9 @@ export function RecordPage({ id, aiEnabled }: { id: string; aiEnabled: boolean }
         <History record={record} />
         <details className="panel fhir">
           <summary>FHIR resource ({record.type})</summary>
+          <a className="link-button" href={`#how/records/${record.id}`}>
+            See how the app reads it <ArrowRight />
+          </a>
           <pre>{JSON.stringify(record.fhir, null, 2)}</pre>
         </details>
       </div>

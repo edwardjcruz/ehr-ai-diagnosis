@@ -12,8 +12,11 @@ A demo app that connects to a sandbox EHR, shows a synthetic patient's records, 
 - **SMART on FHIR.** Connect the public [SMART Health IT sandbox](https://launch.smarthealthit.org) with OAuth and PKCE, import a patient you pick, sync again, and disconnect.
 - **Lab trends.** See each result with the reference range the lab sent, and its history as a chart and a table. The app also calculates the patient's own average for each test.
 - **Cited AI answers.** Get a plain-language lab summary, questions for the next visit, or an answer about the records. Every statement links to its source.
+- **How this works.** See which FHIR field each value came from, the requests behind a sandbox sign-in, and the records that the AI read and cited.
 
 ![An AI answer that links each lab result to its record](docs/ai-answer.png)
+
+![A lab result beside the FHIR resource it came from](docs/how-this-works.png)
 
 | Lab trend | On a phone |
 | --- | --- |
@@ -63,7 +66,7 @@ Claude returns statements that each name their source records. Before the visito
 - contains a number that isn't in the records it cites
 - gives an average that the app didn't calculate, unless a cited record mentions one
 
-These checks catch invented sources and numbers. They can't prove that the wording is right, so the app asks people to check the linked sources.
+These checks catch invented sources and numbers. They can't prove that the wording is right, so the app asks people to check the linked sources. Each answer links to a page that shows the lines Claude read, the ones it cited, and how many statements were dropped and why. The text of a dropped statement is never shown.
 
 - The app does the arithmetic for averages, so the model only repeats them. An average needs two or more dated results of the same lab test in the same unit. A test with a result such as "<5" gets none. Every average is labeled as calculated and links to its results.
 - Record text is passed to the model as data, and the model is told not to follow instructions in it. It has no tools, and its output is limited to statements with sources.

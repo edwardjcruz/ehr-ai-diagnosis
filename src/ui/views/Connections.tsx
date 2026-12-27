@@ -84,6 +84,9 @@ export function Connections({ onConnect, onDisconnected }: Props) {
             Havenchart asks sandboxes for read access only. Disconnecting deletes the access tokens and the records you
             imported. Use synthetic patients only.
           </p>
+          <a className="link-button" href="#how/sign-in">
+            See the sign-in steps <ArrowRight />
+          </a>
         </div>
       </section>
       {error && <ErrorState error={error} onRetry={reload} />}

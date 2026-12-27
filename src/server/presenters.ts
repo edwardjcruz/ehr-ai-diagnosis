@@ -3,6 +3,7 @@
 import { labAverages, type LabAverage } from './averages';
 import type { Database } from './db';
 import { bloodPressure, details, documentText, formatNumber, resultIds } from './fhir';
+import { fieldSources } from './fhir-paths';
 import { findRecords, type StoredRecord } from './records';
 
 export interface PatientRow {
@@ -87,6 +88,7 @@ export async function recordDetailJson(db: Database, patientId: string, record: 
     results: results.map(recordJson),
     trend: await trendJson(db, patientId, record),
     fhir: record.raw,
+    fields: fieldSources(record),
   };
 }
 

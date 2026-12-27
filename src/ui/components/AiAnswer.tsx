@@ -1,3 +1,5 @@
+import { useContext } from 'react';
+import { AnswerTrace } from '../answerTrace';
 import type { Answer, ApiError, Notice } from '../api';
 import { formatDate } from '../format';
 
@@ -13,10 +15,13 @@ interface Props {
   busy: boolean;
   error: ApiError | null;
   answer: Answer | null;
+  /** What the visitor asked for. With it, the answer links to how it was made. */
+  request?: string;
 }
 
 /** An AI answer. Every statement links to the records it came from. */
-export function AiAnswer({ busy, error, answer }: Props) {
+export function AiAnswer({ busy, error, answer, request }: Props) {
+  const trace = useContext(AnswerTrace);
   return (
     <div className="answer" aria-live="polite">
       {busy && (
@@ -72,7 +77,12 @@ export function AiAnswer({ busy, error, answer }: Props) {
             {answer.records_used < answer.records_total
               ? `${answer.records_used} of ${answer.records_total} records`
               : `${answer.records_total} records`}
-            . Check the linked sources.
+            . Check the linked sources.{' '}
+            {request && (
+              <a href="#how/ai" onClick={() => trace({ request, answer })}>
+                See how this answer was made
+              </a>
+            )}
           </p>
         </>
       )}

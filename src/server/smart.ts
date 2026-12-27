@@ -65,6 +65,9 @@ export interface Grant {
   expires_at: Date;
 }
 
+const searchPath = (patientId: string, { type, filter }: (typeof SEARCHES)[number]) =>
+  `${type}?${new URLSearchParams({ patient: patientId, _count: String(PAGE_SIZE), ...filter })}`;
+
 const redirectUri = () => `${publicUrl()}/api/connections/callback`;
 const randomText = (bytes: number) => randomBytes(bytes).toString('base64url');
 const isHttps = (url: unknown) => URL.canParse(asText(url)) && new URL(asText(url)).protocol === 'https:';
@@ -143,9 +146,9 @@ class ProviderClient {
   }
 
   /** Read one resource type, following pages on the same server only. */
-  async search(patientId: string, accessToken: string, { type, filter }: (typeof SEARCHES)[number]): Promise<Json[]> {
-    const query = new URLSearchParams({ patient: patientId, _count: String(PAGE_SIZE), ...filter });
-    let url = `${this.provider.baseUrl}/${type}?${query}`;
+  async search(patientId: string, accessToken: string, item: (typeof SEARCHES)[number]): Promise<Json[]> {
+    const { type } = item;
+    let url = `${this.provider.baseUrl}/${searchPath(patientId, item)}`;
     const found: Json[] = [];
     for (let page = 0; page < MAX_PAGES; page += 1) {
       const bundle = await this.getJson(url, fhirHeaders(accessToken));
@@ -210,22 +213,45 @@ function scopes(config: Json): string {
   return ['launch/patient', 'offline_access', ...RESOURCE_TYPES.map((type) => `patient/${type}.${suffix}`)].join(' ');
 }
 
+const authorizeQuery = (provider: Provider, config: Json, state: string, challenge: string) => ({
+  response_type: 'code',
+  client_id: provider.clientId,
+  redirect_uri: redirectUri(),
+  scope: scopes(config),
+  state,
+  aud: provider.baseUrl,
+  code_challenge: challenge,
+  code_challenge_method: 'S256',
+});
+
+const codeForm = (code: string, verifier: string) => ({
+  grant_type: 'authorization_code',
+  code,
+  redirect_uri: redirectUri(),
+  code_verifier: verifier,
+});
+
+/** What a sign-in sends, for the "How this works" page. Names in capitals stand for secret or random values. */
+export function describeSignIn(provider: Provider) {
+  return {
+    provider: provider.name,
+    base_url: provider.baseUrl,
+    redirect_uri: redirectUri(),
+    authorize: authorizeQuery(provider, { capabilities: ['permission-v2'] }, 'RANDOM_STATE', 'HASH_OF_VERIFIER'),
+    token: codeForm('ONE_TIME_CODE', 'SECRET_VERIFIER'),
+    searches: SEARCHES.map((item) => searchPath('PATIENT_ID', item)),
+    launch_minutes: LAUNCH_LIFETIME_MS / 60_000,
+  };
+}
+
 /** The address to send the browser to, and what to remember until it comes back. */
 export async function startLaunch(provider: Provider): Promise<{ url: string; launch: Launch }> {
   const config = await new ProviderClient(provider).discover();
   const state = randomText(32);
   const verifier = randomText(64);
   const url = new URL(asText(config.authorization_endpoint));
-  const query = {
-    response_type: 'code',
-    client_id: provider.clientId,
-    redirect_uri: redirectUri(),
-    scope: scopes(config),
-    state,
-    aud: provider.baseUrl,
-    code_challenge: createHash('sha256').update(verifier).digest('base64url'),
-    code_challenge_method: 'S256',
-  };
+  const challenge = createHash('sha256').update(verifier).digest('base64url');
+  const query = authorizeQuery(provider, config, state, challenge);
   for (const [name, value] of Object.entries(query)) url.searchParams.set(name, value);
   const launch = {
     provider: provider.key,
@@ -253,12 +279,7 @@ export async function finishLaunch(visitorId: string, launch: Launch, code: stri
   const provider = getProvider(launch.provider);
   if (!provider) throw new SmartError('The provider is no longer available');
   const client = new ProviderClient(provider);
-  const token = await client.requestToken(launch.token_endpoint, {
-    grant_type: 'authorization_code',
-    code,
-    redirect_uri: redirectUri(),
-    code_verifier: launch.verifier,
-  });
+  const token = await client.requestToken(launch.token_endpoint, codeForm(code, launch.verifier));
   const patientId = asText(token.patient);
   if (!FHIR_ID.test(patientId)) throw new SmartError('The token response has no usable patient id');
   const accessToken = asText(token.access_token);

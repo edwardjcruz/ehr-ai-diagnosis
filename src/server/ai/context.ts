@@ -25,12 +25,14 @@ const USUAL_STATUSES = ['final', 'finished', 'completed'];
 // These lists are short and matter to most questions, so they are never cut first.
 const KEEP_FIRST: Category[] = ['condition', 'allergy', 'medication', 'appointment'];
 
+export const AVERAGES_HEADING = 'Averages calculated by Havenchart';
+
 export interface AiContext {
   text: string;
   /** A reference such as "R3", with its record and everything the model reads about it. */
-  sources: Map<string, { record: StoredRecord; evidence: string }>;
+  sources: Map<string, { record: StoredRecord; heading: string; line: string }>;
   /** A reference such as "A1", with an average that the app calculated. */
-  averages: Map<string, { average: LabAverage; evidence: string }>;
+  averages: Map<string, { average: LabAverage; line: string }>;
   total: number;
 }
 
@@ -77,9 +79,9 @@ export function buildContext(records: StoredRecord[]): AiContext {
 
   const groups = new Map<string, { record: StoredRecord; line: string }[]>();
   const averages: AiContext['averages'] = new Map(
-    labAverages(records).map((average, index) => [`A${index + 1}`, { average, evidence: describeAverage(average) }]),
+    labAverages(records).map((average, index) => [`A${index + 1}`, { average, line: describeAverage(average) }]),
   );
-  let size = [...averages.values()].reduce((total, { evidence }) => total + evidence.length + 40, 0);
+  let size = [...averages.values()].reduce((total, { line }) => total + line.length + 40, 0);
   for (const record of ordered) {
     const line = describe(record, usualSource);
     size += line.length + 40;
@@ -91,14 +93,15 @@ export function buildContext(records: StoredRecord[]): AiContext {
   const sources: AiContext['sources'] = new Map();
   const lines = usualSource ? [withoutTags(`From ${usualSource}, unless a line names another source.`)] : [];
   for (const [title, group] of groups) {
-    lines.push('', withoutTags(title));
+    const heading = withoutTags(title);
+    lines.push('', heading);
     for (const { record, line } of group) {
       const reference = `R${sources.size + 1}`;
       lines.push(`[${reference}] ${line}`);
-      sources.set(reference, { record, evidence: `${title} ${line}` });
+      sources.set(reference, { record, heading, line });
     }
   }
-  if (averages.size > 0) lines.push('', 'Averages calculated by Havenchart');
-  for (const [reference, { evidence }] of averages) lines.push(`[${reference}] ${evidence}`);
+  if (averages.size > 0) lines.push('', AVERAGES_HEADING);
+  for (const [reference, { line }] of averages) lines.push(`[${reference}] ${line}`);
   return { text: lines.join('\n'), sources, averages, total: useful.length };
 }

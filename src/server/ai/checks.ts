@@ -33,30 +33,45 @@ export interface SupportedStatement {
 const claimsAverage = (text: string): boolean =>
   /\baverag/i.test(text.replace(/average blood (?:sugar|glucose)/gi, '')) && /\d/.test(text);
 
+/** Why a statement was dropped. */
+export type DropReason = 'empty' | 'source' | 'number' | 'average';
+
 /**
  * Keep statements whose sources exist and contain every number in the statement.
  *
  * An average must be one that the app calculated, or one that a cited record mentions.
  */
-export function supportedStatements(
+export function checkStatements(
   statements: { text: string; sources: string[] }[],
   context: AiContext,
-): SupportedStatement[] {
-  return statements.flatMap((statement) => {
-    const text = statement.text.trim();
-    const references = [...new Set(statement.sources)];
-    if (!text || references.length === 0) return [];
-    if (!references.every((reference) => context.sources.has(reference) || context.averages.has(reference))) return [];
-    const sources = references.flatMap((reference) => context.sources.get(reference) ?? []);
-    const averages = references.flatMap((reference) => context.averages.get(reference) ?? []);
+): { supported: SupportedStatement[]; dropped: DropReason[] } {
+  const supported: SupportedStatement[] = [];
+  const dropped: DropReason[] = [];
+  for (const statement of statements) {
+    const result = check(statement, context);
+    if (typeof result === 'string') dropped.push(result);
+    else supported.push(result);
+  }
+  return { supported, dropped };
+}
 
-    const evidence = [...sources, ...averages].map((source) => source.evidence);
-    const known = new Set(evidence.flatMap(numbers));
-    const stated = numbers(text);
-    if (!stated.every((number) => known.has(number))) return [];
-    // Otherwise a single result could be presented as the average.
-    if (!averages.every(({ average }) => stated.includes(Number(average.value_text)))) return [];
-    if (claimsAverage(text) && !evidence.some((item) => /\baverag/i.test(item))) return [];
-    return [{ text, sources: sources.map((source) => source.record), averages: averages.map((item) => item.average) }];
-  });
+function check(statement: { text: string; sources: string[] }, context: AiContext): SupportedStatement | DropReason {
+  const text = statement.text.trim();
+  const references = [...new Set(statement.sources)];
+  if (!text) return 'empty';
+  if (references.length === 0) return 'source';
+  if (!references.every((reference) => context.sources.has(reference) || context.averages.has(reference))) {
+    return 'source';
+  }
+  const sources = references.flatMap((reference) => context.sources.get(reference) ?? []);
+  const averages = references.flatMap((reference) => context.averages.get(reference) ?? []);
+
+  const evidence = [...sources.map(({ heading, line }) => `${heading} ${line}`), ...averages.map(({ line }) => line)];
+  const known = new Set(evidence.flatMap(numbers));
+  const stated = numbers(text);
+  if (!stated.every((number) => known.has(number))) return 'number';
+  // Otherwise a single result could be presented as the average.
+  if (!averages.every(({ average }) => stated.includes(Number(average.value_text)))) return 'average';
+  if (claimsAverage(text) && !evidence.some((item) => /\baverag/i.test(item))) return 'average';
+  return { text, sources: sources.map((source) => source.record), averages: averages.map((item) => item.average) };
 }

@@ -137,20 +137,20 @@ export function bloodPressure(resource: Json): { systolic: number; diastolic: nu
   return systolic === null || diastolic === null ? null : { systolic, diastolic };
 }
 
-/** The normal range, only when its unit matches the result's unit. */
-function readRange(resource: Json, unit: string): { low: number | null; high: number | null } {
-  for (const item of asList(resource.referenceRange).map(asObject)) {
+/** The normal range and its position, only when its unit matches the result's unit. */
+export function readRange(resource: Json, unit: string): { low: number | null; high: number | null; index: number } {
+  for (const [index, item] of asList(resource.referenceRange).map(asObject).entries()) {
     const kind = codes(item.type);
     if (kind.length > 0 && !kind.includes('normal')) continue;
     const low = quantity(item.low);
     const high = quantity(item.high);
     if ([low.unit, high.unit].some((other) => other && unit && other !== unit)) continue;
-    if (low.number !== null || high.number !== null) return { low: low.number, high: high.number };
+    if (low.number !== null || high.number !== null) return { low: low.number, high: high.number, index };
   }
-  return { low: null, high: null };
+  return { low: null, high: null, index: -1 };
 }
 
-const INTERPRETATIONS = new Map<string, Flag>([
+export const INTERPRETATIONS = new Map<string, Flag>([
   ['N', 'normal'],
   ['H', 'high'],
   ['HH', 'high'],
